@@ -9,4 +9,5 @@
 - [Слепое сравнение решений о простоте](logs/trial-evidence-20261121-3.md)
 - [План исправления маршрута вопросов](issues/implementation-plan-20261124-1.md)
 - [Исправление и слепые испытания 0.1.3](logs/implementation-log-20261124-1.md)
+- [Журнал уточнений координации 0.1.4](logs/implementation-log-20261204-1.md)
 - [Отчёт компилятора](compile-report.md)
