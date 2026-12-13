@@ -380,9 +380,10 @@ schedule does not cover all races.
 
 Use the runner deadline or a suitable existing bounded helper with useful phase
 or participant diagnostics. It must still expire under business-clock mocking;
-do not use a frozen timer or `Date.now()` loop as the only watchdog. A new timeout
-wrapper around every await is unnecessary. A timeout reports missing completion,
-not readiness, and does not itself stop work.
+do not use a frozen timer or `Date.now()` loop as the only watchdog. A deadline
+that expires only when the test advances the fake clock does not bound a real hang.
+A new timeout wrapper around every await is unnecessary. A timeout reports missing
+completion, not readiness, and does not itself stop work.
 
 Register owned cleanup before fallible actions, using hooks or `try/finally`.
 Handle participant rejections promptly. On success, failure, or cancellation,

@@ -17,7 +17,7 @@ This skill does not define framework, platform, security, money, persistence, or
 
 - Prefer deterministic, order-agnostic tests and avoid shared mutable global state.
 - Assert observable outcomes, state transitions, errors, and side effects instead of internal call shape unless the call is itself the contract.
-- When a sourced contract forbids behavior, add negative or fail-closed coverage; for security-sensitive code, missing negative coverage is a test gap.
+- When a sourced contract forbids behavior, add negative or fail-closed coverage.
 - Use dependency injection or targeted mocks for isolation. Unit and integration tests must not make uncontrolled real network calls.
 - Test doubles must be local or test-only and impossible to select in stage or production runtime.
 - Fixtures must preserve relevant production invariants rather than invent convenient roles, sessions, tenants, profiles, readiness, or status combinations.
@@ -37,7 +37,7 @@ This skill does not define framework, platform, security, money, persistence, or
    - formal E2E for repository-defined user journeys and deployed boundaries, limited to what no cheaper layer can show;
    - browser smoke only for sampled interaction evidence and diagnostics.
 3. For specified or implied forbidden behavior, plan negative/fail-closed tests from `references/testing.md`; for security-sensitive code, treat missing negative tests as a test gap.
-4. For side-effecting/state-changing behavior, list applicable failure modes from the negative matrix in `references/testing.md`; mark irrelevant rows `N/A` with a reason in the design or review notes.
+4. For side-effecting/state-changing behavior, list applicable failure modes from the negative matrix in `references/testing.md`; mark irrelevant rows `N/A` with a reason.
 5. For replay/rate-limit regression tests, name the targeted risk or failure mode and make the exercised scenario or assertions prove that exact risk; a prose label alone is not coverage.
 6. Use Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup where relevant.
 7. Run repository-native checks for the selected contour and inspect failures, warnings, stderr, skips, hangs, and coverage differences.
@@ -69,8 +69,8 @@ Add repeated shuffle, soak, or nightly stability contours only when the reposito
 
 ## TDD opt-in
 
-Use TDD only when the user explicitly requests it. Then read `references/tdd.md`. A repository rule that requires tests to be written or to fail before the implementation is part of the repository contract: follow it without a separate TDD request. A regression test added after an already-implemented fix is valid test work but is not represented as test-first TDD. When the repository or a review requires proof of such a test, show that it fails on the earlier version for the intended reason. Never delete or rewrite existing production code merely to recreate a TDD sequence without separate destructive-change authorization.
+Use TDD only when the user explicitly requests it. Then read `references/tdd.md`. A repository rule that requires tests to be written or to fail before the implementation is part of the repository contract: follow it without a separate TDD request. Still test the clauses that the current code already satisfies: put those tests where the repository allows and report that they pass. A regression test added after an already-implemented fix is valid test work but is not represented as test-first TDD. When the repository or a review requires proof of such a test, show that it fails on the earlier version for the intended reason. Never delete or rewrite existing production code merely to recreate a TDD sequence without separate destructive-change authorization.
 
 ## Unavailable interop skills
 
-If an interop skill such as `agent-browser`, `code-reviewer`, or a domain owner is unavailable, preserve its boundary: provide the test strategy or limited finding that this skill owns and report the unperformed browser, formal-review, or domain judgment instead of inventing evidence.
+If an interop skill such as `agent-browser`, `code-reviewer`, or a domain owner is unavailable, preserve its boundary: provide the strategy or limited finding that this skill owns and report the unperformed judgment instead of inventing evidence.

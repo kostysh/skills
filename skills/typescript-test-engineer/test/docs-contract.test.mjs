@@ -202,6 +202,7 @@ test('React mutation guidance requires the combined lifetime falsifier', async (
   assert.match(reference, /unmount and remount the disposable child/);
   assert.match(reference, /switch to context B/);
   assert.match(reference, /older attempt cannot settle or overwrite/);
+  assert.match(reference, /response of the older attempt or sequence pending until the\s+newer one has started/);
   assert.match(reference, /false terminal success/);
   assert.match(reference, /worker can terminate/);
   assert.match(reference, /Mark an element `N\/A` with a sourced\s+reason/);

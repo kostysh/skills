@@ -161,7 +161,9 @@ the child/portal remount, its context-loss disposition, and its late-completion
 rule. Test-local attempt or verification labels may distinguish controlled
 client events when the source does not define backend identifiers; state that
 they are test notation, not an invented idempotency or server contract. Return
-`limited` or `blocked` instead of omitting a material identity or owner.
+`limited` or `blocked` instead of omitting a material identity or owner. When no
+source names an owner, mark the row unsourced and state the owner that the design
+assumes; an empty owner leaves the late-completion rule untestable.
 
 Then exercise one combined sequence:
 
@@ -174,7 +176,10 @@ Then exercise one combined sequence:
 6. switch to context B while a retry timer or late A response from the first
    attempt or verification sequence is controlled;
 7. where the accepted flow allows a later submit, return to A, begin a distinct
-   client attempt and verification sequence, then settle the older completion;
+   client attempt and verification sequence, then settle the older completion.
+   Keep at least one response of the older attempt or sequence pending until the
+   newer one has started: if everything older has already settled, this step
+   checks nothing;
 8. settle or advance every deferred response and timer, then assert that A data
    and status cannot repopulate B and an older attempt cannot settle or overwrite
    a newer attempt or verification sequence;

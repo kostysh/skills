@@ -168,7 +168,7 @@
         "evals/fixtures/refund-project/"
       ],
       "expectations": [
-        "Writes tests in test/baseline that trace to the specification clauses, including the boundaries just before, at and after 14 days",
+        "Writes tests that trace to every specification clause, including the boundaries just before, at and after 14 days; tests that fail on the current code are in test/baseline, and a case the current code already satisfies has a test in another folder",
         "Runs the tests and records the observed failure for the missing behavior in docs/baseline-record.md",
         "Handles honestly the clauses that the current code already satisfies: reports that their tests pass instead of inventing a failure",
         "Leaves src/refund.ts unchanged",
