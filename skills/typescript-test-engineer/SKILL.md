@@ -8,7 +8,7 @@ description: Design, implement, review, and diagnose TypeScript tests for Node,
 metadata:
   source-version: 0.1.13
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: c47cb64257027ad5c5e472c01e25f918ed55b8d56e433ff5c0901952e8ad9267
+  skillforge-source-hash: d5bf9fbeefa63989a56f474a40c75a5d9338335ca836a69098477d0dfa8f1dbd
 ---
 
 # typescript-test-engineer

@@ -11,12 +11,15 @@ Generated from `skill.yaml`.
 - `docs/forward-tests/forward-test-evidence-20260727-1.md`
 - `docs/forward-tests/forward-test-evidence-20260727-2.md`
 - `docs/forward-tests/forward-test-evidence-20260727-3.md`
+- `docs/forward-tests/forward-test-evidence-20261213-1.md`
+- `docs/forward-tests/forward-test-runs-20261213-1.json`
 - `docs/logs/implementation-log-20260715-1.md`
 - `docs/logs/implementation-log-20260727-1.md`
 - `docs/logs/implementation-log-20260820-1.md`
 - `docs/logs/implementation-log-20260907-1.md`
 - `docs/logs/implementation-log-20261107-1.md`
 - `docs/logs/implementation-log-20261118-1.md`
+- `docs/logs/implementation-log-20261213-1.md`
 - `evals/evals.json`
 - `evals/fixtures/archived-member-input.md`
 - `evals/fixtures/courier-update-input.md`
