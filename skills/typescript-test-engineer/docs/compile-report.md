@@ -20,8 +20,11 @@ Generated from `skill.yaml`.
 - `docs/logs/implementation-log-20261107-1.md`
 - `docs/logs/implementation-log-20261118-1.md`
 - `docs/logs/implementation-log-20261213-1.md`
+- `docs/logs/implementation-log-20261213-2.md`
 - `evals/evals.json`
 - `evals/fixtures/archived-member-input.md`
+- `evals/fixtures/catalog-filter-input.md`
+- `evals/fixtures/client-teardown-input.md`
 - `evals/fixtures/courier-update-input.md`
 - `evals/fixtures/discount-project/README.md`
 - `evals/fixtures/discount-project/TASK.md`
@@ -54,6 +57,10 @@ Generated from `skill.yaml`.
 - `test/docs-contract.test.mjs`
 
 ## Required references
+- `references/react-vitest.md`
+- `references/e2e-suites.md`
+- `references/tdd.md`
+- `references/testing-anti-patterns.md`
 - `references/testing.md`
 
 ## Warnings

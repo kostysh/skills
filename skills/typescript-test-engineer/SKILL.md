@@ -1,14 +1,14 @@
 ---
 name: typescript-test-engineer
 description: Design, implement, review, and diagnose TypeScript tests for Node,
-  React, and edge projects. Use for test strategy, node:test or Vitest,
-  deterministic fixtures and mocks, coverage, CI failures, hanging tests, and
-  evidence quality; keep review and diagnosis read-only unless fixes are
-  requested.
+  React, and edge projects. Use for E2E suites, node:test, Vitest, fixtures,
+  mocks, coverage, CI failures, hangs, and evidence quality. Review and
+  diagnosis are read-only unless fixes are requested. Exclude one-off browser
+  smoke.
 metadata:
   source-version: 0.1.13
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: d5bf9fbeefa63989a56f474a40c75a5d9338335ca836a69098477d0dfa8f1dbd
+  skillforge-source-hash: ce6c2dc314e582d2150592ef10159191cb1dee2eeb95e087774fdc8f6f15c935
 ---
 
 # typescript-test-engineer
@@ -185,7 +185,7 @@ Validation:
 ## Gotchas
 
 - **high** — Do not let UI tests pass against fixtures that drift from exported server schemas, route names, validation problem shapes, history payload contracts, or security boundaries.
-- **high** — Do not explain an intermittent end-to-end time-limit failure by a race or leak, or raise the limit, before comparing the ordinary duration with the limit in the failing environment.
+- **high** — For E2E timeouts, identify the expired timer. Compare only the work it covers with its limit before attributing a cause or changing limits.
 
 ## Policies
 
@@ -212,10 +212,8 @@ When a React mutation's status or verification can outlive a child, portal, rout
 
 ## Required active references
 - [Testing](references/testing.md) — Read the relevant section for Node, edge, integration, E2E, database, coverage, or hanging-test work; read Async completion, time, concurrency, and cleanup for any async, time, concurrency, polling, or cleanup decision.
-
-## Optional references
-- [React Vitest](references/react-vitest.md) — Read this for React tests using Vitest, Testing Library, jsdom, happy-dom, or Browser Mode.
-- [End-to-end suites](references/e2e-suites.md) — Read this when designing, changing, reviewing, or diagnosing browser or other end-to-end scenarios, their state preparation, waits, time limits, cost, or sharding.
+- [React Vitest](references/react-vitest.md) — Read this for React tests, including Vitest and Browser Mode.
+- [End-to-end suites](references/e2e-suites.md) — Read this when designing, changing, reviewing, or diagnosing formal end-to-end scenarios or suites.
 - [Tdd](references/tdd.md) — Read this only when the user explicitly requests TDD.
 - [Testing Anti Patterns](references/testing-anti-patterns.md) — Read this when writing or reviewing mocks, fixtures, test doubles, or test utilities.
 

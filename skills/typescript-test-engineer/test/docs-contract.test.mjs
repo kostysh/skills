@@ -87,20 +87,11 @@ test('skill publishes decision-complete outputs for every mode', async () => {
 test('references are conditional and browser handoff is not a mandatory local wrapper', async () => {
   const skill = await readSkillFile('SKILL.md');
 
-  assert.match(skill, /## Optional references/);
-  assert.match(skill, /## Required active references/);
-  const requiredReferences = skill
-    .split('## Required active references')[1]
-    .split('## Optional references')[0];
-  assert.match(requiredReferences, /Testing.*references\/testing\.md/);
-  assert.doesNotMatch(
-    requiredReferences,
-    /references\/(?:react-vitest|testing-anti-patterns|tdd)\.md/,
-  );
-  assert.match(skill, /React Vitest.*references\/react-vitest\.md/);
-  assert.match(skill, /Tdd.*references\/tdd\.md/);
-  assert.match(skill, /Testing Anti Patterns.*references\/testing-anti-patterns\.md/);
-  assert.match(skill, /Testing.*references\/testing\.md/);
+  const required = skill.split('## Required active references')[1].split('\n## ')[0];
+  assert.match(required, /Testing.*references\/testing\.md.*relevant section/);
+  assert.match(required, /React Vitest.*references\/react-vitest\.md.*for React/);
+  assert.match(required, /Tdd.*references\/tdd\.md.*only when the user explicitly requests TDD/);
+  assert.match(required, /Testing Anti Patterns.*references\/testing-anti-patterns\.md.*when writing or reviewing/);
   assert.doesNotMatch(skill, /references\/agent-browser\.md/);
   await assert.rejects(access(path.join(skillDir, 'references/agent-browser.md')));
 });
@@ -220,9 +211,10 @@ test('end-to-end guidance is conditional and its internal links resolve', async 
   const skill = await readSkillFile('SKILL.md');
   const suites = await readSkillFile('references/e2e-suites.md');
   const testing = await readSkillFile('references/testing.md');
-  const optional = skill.split('## Optional references')[1];
+  const required = skill.split('## Required active references')[1].split('\n## ')[0];
 
-  assert.match(optional, /End-to-end suites.*references\/e2e-suites\.md/);
+  assert.match(required, /End-to-end suites.*references\/e2e-suites\.md.*when .*end-to-end/);
+  assert.doesNotMatch(skill.split('## Optional references')[1] ?? '', /references\/e2e-suites\.md/);
   assert.match(testing, /\[End-to-end suites\]\(e2e-suites\.md\)/);
 
   const references = ['testing', 'e2e-suites', 'testing-anti-patterns', 'react-vitest'];

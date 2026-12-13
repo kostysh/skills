@@ -35,7 +35,8 @@ before you add a scenario.
 - Build only states that the product can reach, with every record its own
   operations would write. For each kind of state, call the product's write path
   or keep a server test that reaches the same state through product operations
-  and compares the two. Share the builders with server tests.
+  and compares the two. Apply this check to every proposed direct seed, even
+  one that fills in all known fields. Share the builders with server tests.
 - If a builder cannot create a state, use existing product operations. Do not
   add control routes to the product for tests.
 - On a shared environment, remove what a scenario leaves in bounded lists and
@@ -48,9 +49,12 @@ before you add a scenario.
   event. When the next state depends on the response body, wait for the body.
 - An assertion timeout only bounds the wait. It does not show that the server
   answered, so raising it does not establish readiness.
-- Before asserting absence, wait for a positive signal from the same part of the
-  page, supplied by the same read. A heading, a counter or another request can
-  be ready while the list is still empty.
+- Before asserting absence in the UI, prove the relevant block has applied
+  this read. A completed response, an optimistic removal, an unrelated counter
+  or a row already on screen cannot show that. After a reload, a known remaining
+  row works if it appears only with the fresh list. For a live update, use a
+  change unique to the result, rendered with the complete list. If the UI has
+  no such observable signal, report the gap.
 - When an absence check protects access, show that it fails if the forbidden
   item is returned.
 - Delaying a response on purpose is fault injection and can prove that a check
@@ -58,31 +62,51 @@ before you add a scenario.
 - Keep secrets from URL fragments and queries out of error messages, reports and
   traces. Preserve the cause of the failure.
 
+Here only the click issues this filtered GET. Each response has a unique
+revision. The app renders it in the table caption together with all rows in
+one update. Both invoices start visible. The client can hide paid invoices
+optimistically. These are example product facts, not required test hooks.
+
 ```ts
-const invoices = page.waitForResponse(
-  (response) => new URL(response.url()).pathname === '/api/invoices',
-);
-await page.getByRole('button', { name: 'Open only' }).click();
-await (await invoices).finished();
-await expect(page.getByText('INV-7')).toBeVisible(); // an open invoice
-await expect(page.getByText('INV-3')).toHaveCount(0); // a paid invoice
+const table = page.getByRole('table');
+const url = new URL('/api/invoices?status=open', page.url()).href;
+const [response] = await Promise.all([
+  page.waitForResponse(r => r.url() === url && r.request().method() === 'GET'),
+  page.getByRole('button', { name: 'Open only' }).click(),
+]);
+expect(response.ok()).toBe(true);
+const { revision } = await response.json();
+await expect(table.getByText(`Revision ${revision}`, { exact: true })).toBeVisible();
+await expect(table.getByText('INV-7', { exact: true })).toBeVisible();
+await expect(table.getByText('INV-3', { exact: true })).toHaveCount(0);
 ```
 
-Check the API against the Playwright version of the project:
+Delay applying the response. The check must wait and then fail if the paid
+invoice returns. If concurrent requests share the same URL and method, use
+the actual action or request identity to disambiguate them.
+
+Check the project's Playwright version against
 [waitForResponse](https://playwright.dev/docs/api/class-page#page-wait-for-response),
-[finished](https://playwright.dev/docs/api/class-response#response-finished).
+[response.json](https://playwright.dev/docs/api/class-response#response-json)
+and [timeouts](https://playwright.dev/docs/test-timeouts).
 
 ## Diagnose time-limit failures
 
-First compare the duration of a passing run with the limit, in the environment
-that fails. A scenario takes roughly the number of its sequential operations
-multiplied by the cost of one operation there. When that duration is close to
-the limit, small variations decide which scenario fails, often a different one
-in each run. If the margin is comfortable, follow the
-[hanging-test runbook](testing.md#runbook-hanging-tests-and-open-handles) and the
-[async rules](testing.md#async-completion-time-concurrency-and-cleanup).
+Identify the expired timer from the error and trace. Compare passing and
+failing runs in the same environment over the interval that timer covers.
 
-Recommend corrections in this order:
+- For an assertion, action or response wait, trace its start and the expected
+  signal. Locate request, response, processing and render relative to that
+  window. A late subscription can miss the signal entirely. Do not compare
+  earlier navigation or the whole test with an assertion timeout.
+- For a test timeout, compare the ordinary scenario duration (including any
+  setup charged to the test) with the test limit. Estimate sequential cost
+  from operation count and typical cost there. Near the limit, small variations
+  can change which scenario fails. With ample margin, investigate the
+  [hanging-test runbook](testing.md#runbook-hanging-tests-and-open-handles)
+  and [async rules](testing.md#async-completion-time-concurrency-and-cleanup).
+
+For a scenario short on time, recommend corrections in this order:
 
 1. Move unverified setup out of the scenario, then split independent goals.
 2. Measure the cost of one operation: queries, locks, connections and waits. The

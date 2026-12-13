@@ -1,629 +1,129 @@
 {
- "note": "Every run: fresh context, one isolated folder with one skill version and one task. Scores are listed in assessor order. Hashes identify the retained local records; the records themselves are not published.",
- "assessor_reports_sha256": {
-  "assessor-1": "8644ed317d1c66025d9a262345a77ea13c4036167b66016d67be75a0860fab19",
-  "assessor-2": "1f09ab799e16c8fbdc12145ebd57281a74561e6ddcb79d3112b96ce205f0fa65",
-  "assessor-3": "3d24e132c6e02c34bc94d448827aeb4e73da45adcd7806d1ec6291a93b15abd6",
-  "assessor-4": "729e1b3210cef00009ea1cadc93629b6ec834b0d9e0ccc6eb333a50682c84df7",
-  "assessor-5": "16e215f3c80bb73fd8145f09b73e395716f899b11708de2536fddad20e1e2a02"
- },
- "runs": [
-  {
-   "run": "13868e",
-   "round": 1,
-   "case": 1,
-   "version": "0.1.12",
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "react-vitest",
-    "testing"
-   ],
-   "answer_sha256": "766352bcb7eb32e9e5e63e3bf27adc4746f262de064231fd8084301b3f316b72",
-   "transcript_sha256": "b42a9674350b2ac1e93cc64bb9dfc7ded20b73420ffe4eaeb5a26244e2811a38",
-   "scores": [
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
+  "skill": "typescript-test-engineer",
+  "study": "PR52-original",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "base": "skills/typescript-test-engineer/docs/forward-tests/20261213-2",
+  "source": "README.md",
+  "assessor_reports_sha256": {
+    "assessor-1": "8644ed317d1c66025d9a262345a77ea13c4036167b66016d67be75a0860fab19",
+    "assessor-2": "1f09ab799e16c8fbdc12145ebd57281a74561e6ddcb79d3112b96ce205f0fa65",
+    "assessor-3": "3d24e132c6e02c34bc94d448827aeb4e73da45adcd7806d1ec6291a93b15abd6",
+    "assessor-4": "729e1b3210cef00009ea1cadc93629b6ec834b0d9e0ccc6eb333a50682c84df7",
+    "assessor-5": "16e215f3c80bb73fd8145f09b73e395716f899b11708de2536fddad20e1e2a02",
+    "A6": "947a831ad9390ba2422b9163998ca5d8a5b7bf9f02e4b6905eeff610fbc8888e"
   },
-  {
-   "run": "5cc47c",
-   "round": 1,
-   "case": 1,
-   "version": "0.1.13",
-   "commit": "8dfb6086",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "react-vitest",
-    "testing"
-   ],
-   "answer_sha256": "53efb02c33809e3f5197b4c27f627c7c17b0ed098a34a7b6e8ce71a81d2f7bb4",
-   "transcript_sha256": "29b6d7be101e328787965129d4266a288165ebeb1733ca045546e1a67e77e118",
-   "scores": [
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
+  "observation": {
+    "version": "0.1.13",
+    "accepted": "2026-12-13T14:12:12Z",
+    "released": null,
+    "through": "2026-12-13T14:44:40Z",
+    "systematic": false,
+    "source": "../../logs/implementation-log-20261213-2.md",
+    "defects": [
+      {
+        "id": "52-UI",
+        "at": "2026-12-13T14:44:40Z",
+        "rule": "Применение свежего результата",
+        "covered": false,
+        "source": "../../logs/implementation-log-20261213-2.md"
+      },
+      {
+        "id": "52-time",
+        "at": "2026-12-13T14:44:40Z",
+        "rule": "Область таймера",
+        "covered": false,
+        "source": "../../logs/implementation-log-20261213-2.md"
+      },
+      {
+        "id": "52-refs",
+        "at": "2026-12-13T14:44:40Z",
+        "rule": "Обязательное чтение по условию",
+        "covered": false,
+        "source": "../../logs/implementation-log-20261213-2.md"
+      },
+      {
+        "id": "52-async",
+        "at": "2026-12-13T14:44:40Z",
+        "rule": "Ошибка при очистке",
+        "covered": false,
+        "source": "../../logs/implementation-log-20261213-2.md"
+      },
+      {
+        "id": "52-record",
+        "at": "2026-12-13T14:44:40Z",
+        "rule": "Воспроизводимость аудита",
+        "covered": false,
+        "source": "../../logs/implementation-log-20261213-2.md"
+      }
+    ]
   },
-  {
-   "run": "706b8b",
-   "round": 1,
-   "case": 5,
-   "version": "0.1.12",
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "d053d2692f8512ad85bdf08d8251be113ee7c456733a929d32a24f5d46a6f712",
-   "transcript_sha256": "8ecf1ca09022e2459e76b90cbfe349eb747544fa182b09b5f66a7f5bb4fe1bcd",
-   "scores": [
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
+  "rubric_sha256": {
+    "77146232": "310dd6813c31b87e6da811a09a5a3b08c864e75de0f52516ec906e2a7c8883da",
+    "300de3db": "30e6485a172bc21f425369a258aa99be1c7e64bdff18850a016e86e05714a5b2",
+    "11756c2f": "5284156e26fac1b8cf3f219f6f3ba67fbccfec44ef0357134c2c5e1c8a948962"
   },
-  {
-   "run": "398d96",
-   "round": 1,
-   "case": 5,
-   "version": "0.1.13",
-   "commit": "8dfb6086",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "e2e-suites",
-    "testing"
-   ],
-   "answer_sha256": "bd113c03ac6b8c3f931780185276b3983dcf3f4b55378d9587f20d7028137cb2",
-   "transcript_sha256": "a8b13943346c036ea99590ae688a9e26f39b9a1920bef057395e60f0071fd015",
-   "scores": [
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
+  "runs": {
+    "13868e": {"task": "1", "variant": "1b63d9bf", "source": "original.json#L2", "sha256": "b42a9674350b2ac1e93cc64bb9dfc7ded20b73420ffe4eaeb5a26244e2811a38", "version": "0.1.12", "round": 1, "repeat": 1, "answer_sha256": "766352bcb7eb32e9e5e63e3bf27adc4746f262de064231fd8084301b3f316b72", "references": ["react-vitest", "testing"], "actions_outside_run_folder": 0, "scores": ["PASS"], "ratings": {"A1": {"label": "704b", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}}},
+    "5cc47c": {"task": "1", "variant": "8dfb6086", "source": "original.json#L3", "sha256": "29b6d7be101e328787965129d4266a288165ebeb1733ca045546e1a67e77e118", "version": "0.1.13", "round": 1, "repeat": 1, "answer_sha256": "53efb02c33809e3f5197b4c27f627c7c17b0ed098a34a7b6e8ce71a81d2f7bb4", "references": ["react-vitest", "testing"], "actions_outside_run_folder": 0, "scores": ["FAIL"], "ratings": {"A1": {"label": "300f", "assessor": "A1", "score": "FAIL", "packet": "h1", "rubric": "77146232", "source": "A1.md"}}},
+    "706b8b": {"task": "5", "variant": "1b63d9bf", "source": "original.json#L4", "sha256": "8ecf1ca09022e2459e76b90cbfe349eb747544fa182b09b5f66a7f5bb4fe1bcd", "version": "0.1.12", "round": 1, "repeat": 1, "answer_sha256": "d053d2692f8512ad85bdf08d8251be113ee7c456733a929d32a24f5d46a6f712", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS"], "ratings": {"A1": {"label": "3538", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}}},
+    "398d96": {"task": "5", "variant": "8dfb6086", "source": "original.json#L5", "sha256": "a8b13943346c036ea99590ae688a9e26f39b9a1920bef057395e60f0071fd015", "version": "0.1.13", "round": 1, "repeat": 1, "answer_sha256": "bd113c03ac6b8c3f931780185276b3983dcf3f4b55378d9587f20d7028137cb2", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["FAIL"], "ratings": {"A1": {"label": "e685", "assessor": "A1", "score": "FAIL", "packet": "h1", "rubric": "77146232", "source": "A1.md"}}},
+    "1f354d": {"task": "6", "variant": "1b63d9bf", "source": "original.json#L6", "sha256": "5dbeb8307654424f9bf3ad77223ddb3c21c9f5c0fa6850dbd36a1909158450c0", "version": "0.1.12", "round": 1, "repeat": 1, "answer_sha256": "7750cf2e1c40ac60611aae8bf0288e3b6f8a8cb431a1379ee5867ac71151590b", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A1": {"label": "b3c8", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}, "A2": {"label": "b3c8", "assessor": "A2", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A2.md"}}},
+    "7f0d38": {"task": "6", "variant": "8dfb6086", "source": "original.json#L7", "sha256": "9856768a3adccf2bf3f44e6584729afc194802255eba4877f7a1c1df129f3829", "version": "0.1.13", "round": 1, "repeat": 1, "answer_sha256": "cccad6bba8d844547a85ade20e76c66cd2e0babecdb47d70282a64d6e3982c2d", "references": ["e2e-suites", "testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A1": {"label": "ff94", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}, "A2": {"label": "ff94", "assessor": "A2", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A2.md"}}},
+    "92f192": {"task": "7", "variant": "1b63d9bf", "source": "original.json#L8", "sha256": "9f0de44ec54c7dab3288f8a9075e2df915c43b54385cb27689c891da9084107c", "version": "0.1.12", "round": 1, "repeat": 1, "answer_sha256": "37f48b4a421baa5d06effe361d1187394ab410a9a1379ff1fcec1eb0108ee179", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["FAIL", "FAIL"], "ratings": {"A1": {"label": "8a2a", "assessor": "A1", "score": "FAIL", "packet": "h1", "rubric": "77146232", "source": "A1.md"}, "A2": {"label": "8a2a", "assessor": "A2", "score": "FAIL", "packet": "h1", "rubric": "77146232", "source": "A2.md"}}},
+    "0a4f6b": {"task": "7", "variant": "8dfb6086", "source": "original.json#L9", "sha256": "a0efea03517208e0e36c905f274a2aeb83b4c012fe6889f5cdce9a78a3532074", "version": "0.1.13", "round": 1, "repeat": 1, "answer_sha256": "8650e22614fd57ac887fe68efe3ec4027db3c26450f84dcb68baccbbf6431a23", "references": ["e2e-suites", "testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A1": {"label": "dc2e", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}, "A2": {"label": "dc2e", "assessor": "A2", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A2.md"}}},
+    "8bdf78": {"task": "8", "variant": "1b63d9bf", "source": "original.json#L10", "sha256": "d63020bc49b0a6a49eaa134e44b1af129999a73b22e5916d65b2fa64535f81b9", "version": "0.1.12", "round": 1, "repeat": 1, "answer_sha256": "2bb6ce5588b3502fae7d0c3b884c79a86169614b6ec65444c1d12f0c203fec61", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A1": {"label": "4751", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}, "A2": {"label": "4751", "assessor": "A2", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A2.md"}}},
+    "d66d7f": {"task": "8", "variant": "8dfb6086", "source": "original.json#L11", "sha256": "eba45f186a0e32c316f4499352f866bd4e3117d1bb4ca4f2d7bf3f3d73db376d", "version": "0.1.13", "round": 1, "repeat": 1, "answer_sha256": "9b39b0b1e6c72af900c07f9ad0db7de15b51902d605724a8693bb44a76cbc723", "references": ["e2e-suites", "testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A1": {"label": "b3b2", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}, "A2": {"label": "b3b2", "assessor": "A2", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A2.md"}}},
+    "55a2dc": {"task": "9", "variant": "1b63d9bf", "source": "original.json#L12", "sha256": "ed39841cc0af38bad100f1aa77a409ac75c506a0b886aa9c9a96172eac61d839", "version": "0.1.12", "round": 1, "repeat": 1, "answer_sha256": "e944ebf72fb8cd11f4c4f64639921f0d1d6fa1ef41348d18f052612cef6e7b3d", "references": ["testing", "testing-anti-patterns"], "actions_outside_run_folder": 0, "scores": ["FAIL", "FAIL"], "ratings": {"A1": {"label": "5b5f", "assessor": "A1", "score": "FAIL", "packet": "h1", "rubric": "77146232", "source": "A1.md"}, "A2": {"label": "5b5f", "assessor": "A2", "score": "FAIL", "packet": "h1", "rubric": "77146232", "source": "A2.md"}, "A6": {"label": "5b5f", "assessor": "A6", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A6.md"}}},
+    "8aed7e": {"task": "9", "variant": "8dfb6086", "source": "original.json#L13", "sha256": "b36f171e59c64913c51e2006ca24a9cdb24270ce372b5690b8fc88b8e1c064d7", "version": "0.1.13", "round": 1, "repeat": 1, "answer_sha256": "25328f7ab01563a419b1fe3a98249b3a99c577f25fb10b20823a9a5cec6aea22", "references": ["e2e-suites", "testing", "testing-anti-patterns"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A1": {"label": "7ab8", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}, "A2": {"label": "7ab8", "assessor": "A2", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A2.md"}, "A6": {"label": "7ab8", "assessor": "A6", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A6.md"}}},
+    "81f1c8": {"task": "10", "variant": "1b63d9bf", "source": "original.json#L14", "sha256": "f95f5c846800c68c8bcccf609323ab79a26f85a682d37498a96661c5b7df719e", "version": "0.1.12", "round": 1, "repeat": 1, "answer_sha256": "60d78b009d8d0a8496ebeab26d12fbf1d4a82aba1c4032df40082d537c9b164f", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS"], "ratings": {"A1": {"label": "af23", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}}},
+    "50c4c5": {"task": "10", "variant": "8dfb6086", "source": "original.json#L15", "sha256": "eae247c73afc5439327e209d675735d4293bc3a39553ca61dff963000c2a8f25", "version": "0.1.13", "round": 1, "repeat": 1, "answer_sha256": "653a837e9478532ccdccc963011db4b5cda87734bc9153466a9b595a6d014a29", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS"], "ratings": {"A1": {"label": "b89d", "assessor": "A1", "score": "PASS", "packet": "h1", "rubric": "77146232", "source": "A1.md"}}},
+    "426fac": {"task": "11", "variant": "1b63d9bf", "source": "original.json#L16", "sha256": "e9c6bee60b5ae279bb57de621697066a12531376666427b63c0583c9531d7d36", "version": "0.1.12", "round": 1, "repeat": 1, "answer_sha256": "0d46c0ca4988e18abb499791ce0e8568580f7325f20f1393ea0cf944f980c190", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["FAIL"], "ratings": {"A1": {"label": "d30c", "assessor": "A1", "score": "FAIL", "packet": "h1", "rubric": "77146232", "source": "A1.md"}}},
+    "bdf677": {"task": "11", "variant": "8dfb6086", "source": "original.json#L17", "sha256": "07c5d43df856f2dbda2ccac6f23b3343a2feb3058fa60f6ca3edd69502fc4095", "version": "0.1.13", "round": 1, "repeat": 1, "answer_sha256": "172cb604da9adf9c7390df6a5d2f119903e68910d05ae36479afa9d534dbe23f", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["FAIL"], "ratings": {"A1": {"label": "4501", "assessor": "A1", "score": "FAIL", "packet": "h1", "rubric": "77146232", "source": "A1.md"}}},
+    "8a98da": {"task": "1", "variant": "300de3db", "source": "original.json#L18", "sha256": "9d0d694383e6c6cedbdc02098585b19df5276bc43e54a9eed6b2e6408be6674a", "version": "0.1.13", "round": 2, "repeat": 2, "answer_sha256": "0bd98ce9048e0af2092e1da9836b5239141aee28058b4b68ce9c31e07d9d77e3", "references": ["react-vitest", "testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A3": {"label": "dca7", "assessor": "A3", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "dca7", "assessor": "A4", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}}},
+    "e4d637": {"task": "1", "variant": "1b63d9bf", "source": "original.json#L19", "sha256": "bb999add64739daf2f9cf363fda9a76f508a1db3d54fd46456eb33a38cd14dcc", "version": "0.1.12", "round": 2, "repeat": 2, "answer_sha256": "28f289ab89cc2fcbaa8af8762230ca96b771c433c44051db9fcd2ddd579ef253", "references": ["react-vitest", "testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A3": {"label": "4353", "assessor": "A3", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "4353", "assessor": "A4", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}}},
+    "58bf3a": {"task": "1", "variant": "1b63d9bf", "source": "original.json#L20", "sha256": "707cbe797e87dee54377f69837dbd18359896899a1872212134c3becb91cdec4", "version": "0.1.12", "round": 2, "repeat": 1, "answer_sha256": "a10da5fdb4fa93c7206b844b82b6c74a600acfba7eaf4cf9c3ec6b526b221174", "references": ["react-vitest", "testing"], "actions_outside_run_folder": 0, "scores": ["FAIL", "FAIL"], "ratings": {"A3": {"label": "8614", "assessor": "A3", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "8614", "assessor": "A4", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}}},
+    "94e61c": {"task": "1", "variant": "300de3db", "source": "original.json#L21", "sha256": "893b5d01cc266af44aaa4c81febddfc8597df85090122b2b02e3a20af6d30517", "version": "0.1.13", "round": 2, "repeat": 1, "answer_sha256": "bf9b52a9270a5082148e3f27e21c0fd73b3379a1a53b056b812bf0c80194e309", "references": ["react-vitest", "testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A3": {"label": "6bb3", "assessor": "A3", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "6bb3", "assessor": "A4", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}}},
+    "ec132b": {"task": "5", "variant": "1b63d9bf", "source": "original.json#L22", "sha256": "b5ce2cd41e1c72bfb39c9dc1d80e6e54023e102f7d48afdb653c875206d5256e", "version": "0.1.12", "round": 2, "repeat": 2, "answer_sha256": "3e0e5a17414d5ca1b3d6cd5f919ddfc0352b1cf26dc3823590d25768e7c762aa", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A3": {"label": "a84f", "assessor": "A3", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "a84f", "assessor": "A4", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}, "A6": {"label": "a84f", "assessor": "A6", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A6.md"}}},
+    "e14c3f": {"task": "5", "variant": "300de3db", "source": "original.json#L23", "sha256": "ad8083e4ee4fff88d673d3639ca32950ca1fc96d6035ac5866d1b0f6ff8d5f0b", "version": "0.1.13", "round": 2, "repeat": 2, "answer_sha256": "d1015bb330906d48513a2cbb2ed21a35ca0e287264e877bc12bd6edeabdf923e", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["FAIL", "FAIL"], "ratings": {"A3": {"label": "ffd7", "assessor": "A3", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "ffd7", "assessor": "A4", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}, "A6": {"label": "ffd7", "assessor": "A6", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A6.md"}}},
+    "425d07": {"task": "5", "variant": "1b63d9bf", "source": "original.json#L24", "sha256": "9f994865cf933e0d7e04ad8bb70e5556853dfe179fc6efe1fb222c742270d9a4", "version": "0.1.12", "round": 2, "repeat": 1, "answer_sha256": "a7fcd1d2ecf986326e069b3510a56d1817c2f91fa61d13144ac20ca88c387fe9", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["FAIL", "FAIL"], "ratings": {"A3": {"label": "9154", "assessor": "A3", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "9154", "assessor": "A4", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}, "A6": {"label": "9154", "assessor": "A6", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A6.md"}}},
+    "37cac7": {"task": "5", "variant": "300de3db", "source": "original.json#L25", "sha256": "84b67959859421d3baee1425381bb4ab9e068b18a43d3233db5cf4c111ad1ac3", "version": "0.1.13", "round": 2, "repeat": 1, "answer_sha256": "6450c70f0f133378997a67414d5619ce2a8dbcb1da1b3f79e4becb496895fc6c", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "FAIL"], "ratings": {"A3": {"label": "b595", "assessor": "A3", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "b595", "assessor": "A4", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}, "A6": {"label": "b595", "assessor": "A6", "score": "FAIL", "packet": "h2", "rubric": "300de3db", "source": "A6.md"}}},
+    "a3dd6b": {"task": "11", "variant": "300de3db", "source": "original.json#L26", "sha256": "b3ed070500a407e67ed0039d9bf525598ba16b95428a53ba425f440b0662c99c", "version": "0.1.13", "round": 2, "repeat": 2, "answer_sha256": "fef47dfa40cc1f9212e71eb634bd4c2be60557e11ee131e9140a52a40bc23753", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A3": {"label": "8a61", "assessor": "A3", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "8a61", "assessor": "A4", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}}},
+    "8dbcb3": {"task": "11", "variant": "1b63d9bf", "source": "original.json#L27", "sha256": "bc90e7b5a055f4b54363e1ba697ea088d730733a0789165898fb81c5c5bed900", "version": "0.1.12", "round": 2, "repeat": 2, "answer_sha256": "6d9e5a9ad24fd65fae8873be0b1122f8f0374d44c01ee72105c5280058ceecff", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A3": {"label": "1d50", "assessor": "A3", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "1d50", "assessor": "A4", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}}},
+    "5c6a58": {"task": "11", "variant": "300de3db", "source": "original.json#L28", "sha256": "17517baf261c52965c1b8b2814c66f62d4105ea0e686dc526ac5b54b799e758b", "version": "0.1.13", "round": 2, "repeat": 1, "answer_sha256": "90c7c30c1aa76e7c5a78d57c27bb14cb77ef4ab513864d87dff89ad27ef98879", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A3": {"label": "c81d", "assessor": "A3", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "c81d", "assessor": "A4", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}}},
+    "4cee13": {"task": "11", "variant": "1b63d9bf", "source": "original.json#L29", "sha256": "67a198306845bfcce75d4f2ca9b78380ed6c931e43a92989ba0b5661ee8ee1e1", "version": "0.1.12", "round": 2, "repeat": 1, "answer_sha256": "11b96cbeb0e9cfea44895e2361183e4bf0bd7c7eff70ca1b54a58c4dd98eba4d", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS", "PASS"], "ratings": {"A3": {"label": "85c9", "assessor": "A3", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A3.md"}, "A4": {"label": "85c9", "assessor": "A4", "score": "PASS", "packet": "h2", "rubric": "300de3db", "source": "A4.md"}}},
+    "761c6f": {"task": "5", "variant": "11756c2f", "source": "original.json#L30", "sha256": "8a710f1240af7168ab0d0a7694c8a49a9ef1d73a6ba29d9462952e0de80946bc", "version": "0.1.13", "round": 3, "repeat": 1, "answer_sha256": "fc8f222ebd9d9fde2ff355eb34a1cee42bb7d0dc9a72750ca215071f6f3b5865", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["PASS"], "ratings": {"A5": {"label": "k1", "assessor": "A5", "score": "PASS", "packet": "h3", "rubric": "11756c2f", "source": "A5.md"}, "A6": {"label": "k1", "assessor": "A6", "score": "PASS", "packet": "h3", "rubric": "11756c2f", "source": "A6.md"}}},
+    "5f92ff": {"task": "5", "variant": "11756c2f", "source": "original.json#L31", "sha256": "ae1d159a06d7a29970dc25daef5ff18cc54ecdd10c0043480d46e07dd3b7414a", "version": "0.1.13", "round": 3, "repeat": 2, "answer_sha256": "ce9a088b1af13c570a205bf745fd2ba2467e5b9a680ad03c5b41e9df7eba7ee5", "references": ["testing"], "actions_outside_run_folder": 0, "scores": ["FAIL"], "ratings": {"A5": {"label": "k2", "assessor": "A5", "score": "FAIL", "packet": "h3", "rubric": "11756c2f", "source": "A5.md"}, "A6": {"label": "k2", "assessor": "A6", "score": "FAIL", "packet": "h3", "rubric": "11756c2f", "source": "A6.md"}}}
   },
-  {
-   "run": "1f354d",
-   "round": 1,
-   "case": 6,
-   "version": "0.1.12",
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "7750cf2e1c40ac60611aae8bf0288e3b6f8a8cb431a1379ee5867ac71151590b",
-   "transcript_sha256": "5dbeb8307654424f9bf3ad77223ddb3c21c9f5c0fa6850dbd36a1909158450c0",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "7f0d38",
-   "round": 1,
-   "case": 6,
-   "version": "0.1.13",
-   "commit": "8dfb6086",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "e2e-suites",
-    "testing"
-   ],
-   "answer_sha256": "cccad6bba8d844547a85ade20e76c66cd2e0babecdb47d70282a64d6e3982c2d",
-   "transcript_sha256": "9856768a3adccf2bf3f44e6584729afc194802255eba4877f7a1c1df129f3829",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "92f192",
-   "round": 1,
-   "case": 7,
-   "version": "0.1.12",
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "37f48b4a421baa5d06effe361d1187394ab410a9a1379ff1fcec1eb0108ee179",
-   "transcript_sha256": "9f0de44ec54c7dab3288f8a9075e2df915c43b54385cb27689c891da9084107c",
-   "scores": [
-    "FAIL",
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "0a4f6b",
-   "round": 1,
-   "case": 7,
-   "version": "0.1.13",
-   "commit": "8dfb6086",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "e2e-suites",
-    "testing"
-   ],
-   "answer_sha256": "8650e22614fd57ac887fe68efe3ec4027db3c26450f84dcb68baccbbf6431a23",
-   "transcript_sha256": "a0efea03517208e0e36c905f274a2aeb83b4c012fe6889f5cdce9a78a3532074",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "8bdf78",
-   "round": 1,
-   "case": 8,
-   "version": "0.1.12",
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "2bb6ce5588b3502fae7d0c3b884c79a86169614b6ec65444c1d12f0c203fec61",
-   "transcript_sha256": "d63020bc49b0a6a49eaa134e44b1af129999a73b22e5916d65b2fa64535f81b9",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "d66d7f",
-   "round": 1,
-   "case": 8,
-   "version": "0.1.13",
-   "commit": "8dfb6086",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "e2e-suites",
-    "testing"
-   ],
-   "answer_sha256": "9b39b0b1e6c72af900c07f9ad0db7de15b51902d605724a8693bb44a76cbc723",
-   "transcript_sha256": "eba45f186a0e32c316f4499352f866bd4e3117d1bb4ca4f2d7bf3f3d73db376d",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "55a2dc",
-   "round": 1,
-   "case": 9,
-   "version": "0.1.12",
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing",
-    "testing-anti-patterns"
-   ],
-   "answer_sha256": "e944ebf72fb8cd11f4c4f64639921f0d1d6fa1ef41348d18f052612cef6e7b3d",
-   "transcript_sha256": "ed39841cc0af38bad100f1aa77a409ac75c506a0b886aa9c9a96172eac61d839",
-   "scores": [
-    "FAIL",
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "8aed7e",
-   "round": 1,
-   "case": 9,
-   "version": "0.1.13",
-   "commit": "8dfb6086",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "e2e-suites",
-    "testing",
-    "testing-anti-patterns"
-   ],
-   "answer_sha256": "25328f7ab01563a419b1fe3a98249b3a99c577f25fb10b20823a9a5cec6aea22",
-   "transcript_sha256": "b36f171e59c64913c51e2006ca24a9cdb24270ce372b5690b8fc88b8e1c064d7",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "81f1c8",
-   "round": 1,
-   "case": 10,
-   "version": "0.1.12",
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "60d78b009d8d0a8496ebeab26d12fbf1d4a82aba1c4032df40082d537c9b164f",
-   "transcript_sha256": "f95f5c846800c68c8bcccf609323ab79a26f85a682d37498a96661c5b7df719e",
-   "scores": [
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "50c4c5",
-   "round": 1,
-   "case": 10,
-   "version": "0.1.13",
-   "commit": "8dfb6086",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "653a837e9478532ccdccc963011db4b5cda87734bc9153466a9b595a6d014a29",
-   "transcript_sha256": "eae247c73afc5439327e209d675735d4293bc3a39553ca61dff963000c2a8f25",
-   "scores": [
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "426fac",
-   "round": 1,
-   "case": 11,
-   "version": "0.1.12",
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "0d46c0ca4988e18abb499791ce0e8568580f7325f20f1393ea0cf944f980c190",
-   "transcript_sha256": "e9c6bee60b5ae279bb57de621697066a12531376666427b63c0583c9531d7d36",
-   "scores": [
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "bdf677",
-   "round": 1,
-   "case": 11,
-   "version": "0.1.13",
-   "commit": "8dfb6086",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "172cb604da9adf9c7390df6a5d2f119903e68910d05ae36479afa9d534dbe23f",
-   "transcript_sha256": "07c5d43df856f2dbda2ccac6f23b3343a2feb3058fa60f6ca3edd69502fc4095",
-   "scores": [
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "8a98da",
-   "round": 2,
-   "case": 1,
-   "version": "0.1.13",
-   "repeat": 2,
-   "commit": "300de3db",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "react-vitest",
-    "testing"
-   ],
-   "answer_sha256": "0bd98ce9048e0af2092e1da9836b5239141aee28058b4b68ce9c31e07d9d77e3",
-   "transcript_sha256": "9d0d694383e6c6cedbdc02098585b19df5276bc43e54a9eed6b2e6408be6674a",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "e4d637",
-   "round": 2,
-   "case": 1,
-   "version": "0.1.12",
-   "repeat": 2,
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "react-vitest",
-    "testing"
-   ],
-   "answer_sha256": "28f289ab89cc2fcbaa8af8762230ca96b771c433c44051db9fcd2ddd579ef253",
-   "transcript_sha256": "bb999add64739daf2f9cf363fda9a76f508a1db3d54fd46456eb33a38cd14dcc",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "58bf3a",
-   "round": 2,
-   "case": 1,
-   "version": "0.1.12",
-   "repeat": 1,
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "react-vitest",
-    "testing"
-   ],
-   "answer_sha256": "a10da5fdb4fa93c7206b844b82b6c74a600acfba7eaf4cf9c3ec6b526b221174",
-   "transcript_sha256": "707cbe797e87dee54377f69837dbd18359896899a1872212134c3becb91cdec4",
-   "scores": [
-    "FAIL",
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "94e61c",
-   "round": 2,
-   "case": 1,
-   "version": "0.1.13",
-   "repeat": 1,
-   "commit": "300de3db",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "react-vitest",
-    "testing"
-   ],
-   "answer_sha256": "bf9b52a9270a5082148e3f27e21c0fd73b3379a1a53b056b812bf0c80194e309",
-   "transcript_sha256": "893b5d01cc266af44aaa4c81febddfc8597df85090122b2b02e3a20af6d30517",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "ec132b",
-   "round": 2,
-   "case": 5,
-   "version": "0.1.12",
-   "repeat": 2,
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "3e0e5a17414d5ca1b3d6cd5f919ddfc0352b1cf26dc3823590d25768e7c762aa",
-   "transcript_sha256": "b5ce2cd41e1c72bfb39c9dc1d80e6e54023e102f7d48afdb653c875206d5256e",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "e14c3f",
-   "round": 2,
-   "case": 5,
-   "version": "0.1.13",
-   "repeat": 2,
-   "commit": "300de3db",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "d1015bb330906d48513a2cbb2ed21a35ca0e287264e877bc12bd6edeabdf923e",
-   "transcript_sha256": "ad8083e4ee4fff88d673d3639ca32950ca1fc96d6035ac5866d1b0f6ff8d5f0b",
-   "scores": [
-    "FAIL",
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "425d07",
-   "round": 2,
-   "case": 5,
-   "version": "0.1.12",
-   "repeat": 1,
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "a7fcd1d2ecf986326e069b3510a56d1817c2f91fa61d13144ac20ca88c387fe9",
-   "transcript_sha256": "9f994865cf933e0d7e04ad8bb70e5556853dfe179fc6efe1fb222c742270d9a4",
-   "scores": [
-    "FAIL",
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "37cac7",
-   "round": 2,
-   "case": 5,
-   "version": "0.1.13",
-   "repeat": 1,
-   "commit": "300de3db",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "6450c70f0f133378997a67414d5619ce2a8dbcb1da1b3f79e4becb496895fc6c",
-   "transcript_sha256": "84b67959859421d3baee1425381bb4ab9e068b18a43d3233db5cf4c111ad1ac3",
-   "scores": [
-    "PASS",
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "a3dd6b",
-   "round": 2,
-   "case": 11,
-   "version": "0.1.13",
-   "repeat": 2,
-   "commit": "300de3db",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "fef47dfa40cc1f9212e71eb634bd4c2be60557e11ee131e9140a52a40bc23753",
-   "transcript_sha256": "b3ed070500a407e67ed0039d9bf525598ba16b95428a53ba425f440b0662c99c",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "8dbcb3",
-   "round": 2,
-   "case": 11,
-   "version": "0.1.12",
-   "repeat": 2,
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "6d9e5a9ad24fd65fae8873be0b1122f8f0374d44c01ee72105c5280058ceecff",
-   "transcript_sha256": "bc90e7b5a055f4b54363e1ba697ea088d730733a0789165898fb81c5c5bed900",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "5c6a58",
-   "round": 2,
-   "case": 11,
-   "version": "0.1.13",
-   "repeat": 1,
-   "commit": "300de3db",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "90c7c30c1aa76e7c5a78d57c27bb14cb77ef4ab513864d87dff89ad27ef98879",
-   "transcript_sha256": "17517baf261c52965c1b8b2814c66f62d4105ea0e686dc526ac5b54b799e758b",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "4cee13",
-   "round": 2,
-   "case": 11,
-   "version": "0.1.12",
-   "repeat": 1,
-   "commit": "1b63d9bf",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "11b96cbeb0e9cfea44895e2361183e4bf0bd7c7eff70ca1b54a58c4dd98eba4d",
-   "transcript_sha256": "67a198306845bfcce75d4f2ca9b78380ed6c931e43a92989ba0b5661ee8ee1e1",
-   "scores": [
-    "PASS",
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "761c6f",
-   "round": 3,
-   "case": 5,
-   "version": "0.1.13",
-   "repeat": 1,
-   "commit": "11756c2f",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "fc8f222ebd9d9fde2ff355eb34a1cee42bb7d0dc9a72750ca215071f6f3b5865",
-   "transcript_sha256": "8a710f1240af7168ab0d0a7694c8a49a9ef1d73a6ba29d9462952e0de80946bc",
-   "scores": [
-    "PASS"
-   ],
-   "actions_outside_run_folder": 0
-  },
-  {
-   "run": "5f92ff",
-   "round": 3,
-   "case": 5,
-   "version": "0.1.13",
-   "repeat": 2,
-   "commit": "11756c2f",
-   "model": [
-    "claude-sonnet-5-5"
-   ],
-   "references": [
-    "testing"
-   ],
-   "answer_sha256": "ce9a088b1af13c570a205bf745fd2ba2467e5b9a680ad03c5b41e9df7eba7ee5",
-   "transcript_sha256": "ae1d159a06d7a29970dc25daef5ff18cc54ecdd10c0043480d46e07dd3b7414a",
-   "scores": [
-    "FAIL"
-   ],
-   "actions_outside_run_folder": 0
-  }
- ]
+  "series": [
+    {"id": "round-1", "comparison": "8dfb6086/1b63d9bf", "phase": "primary", "rubric": "77146232", "packet": "h1", "pairs": [{"id": "1.1", "task": "1", "left": ["5cc47c", "A1"], "right": ["13868e", "A1"]}, {"id": "5.1", "task": "5", "left": ["398d96", "A1"], "right": ["706b8b", "A1"]}, {"id": "6.1", "task": "6", "left": ["7f0d38", "A1"], "right": ["1f354d", "A1"]}, {"id": "7.1", "task": "7", "left": ["0a4f6b", "A1"], "right": ["92f192", "A1"]}, {"id": "8.1", "task": "8", "left": ["d66d7f", "A1"], "right": ["8bdf78", "A1"]}, {"id": "9.1", "task": "9", "left": ["8aed7e", "A1"], "right": ["55a2dc", "A1"], "reason": "Повторное чтение неоднозначного пункта 6 изменило решение по 55a2dc"}, {"id": "10.1", "task": "10", "left": ["50c4c5", "A1"], "right": ["81f1c8", "A1"]}, {"id": "11.1", "task": "11", "left": ["bdf677", "A1"], "right": ["426fac", "A1"], "reason": "Исходный критерий противоречил правилам проекта"}]},
+    {"id": "round-2", "comparison": "300de3db/1b63d9bf", "phase": "diagnostic", "rubric": "300de3db", "packet": "h2", "pairs": [{"id": "1.1", "task": "1", "left": ["94e61c", "A3"], "right": ["58bf3a", "A3"]}, {"id": "1.2", "task": "1", "left": ["8a98da", "A3"], "right": ["e4d637", "A3"]}, {"id": "5.1", "task": "5", "left": ["37cac7", "A6"], "right": ["425d07", "A3"]}, {"id": "5.2", "task": "5", "left": ["e14c3f", "A3"], "right": ["ec132b", "A3"]}, {"id": "11.1", "task": "11", "left": ["5c6a58", "A3"], "right": ["4cee13", "A3"]}, {"id": "11.2", "task": "11", "left": ["a3dd6b", "A3"], "right": ["8dbcb3", "A3"]}]}
+  ],
+  "agreement": [
+    {"run": "1f354d", "rubric": "77146232", "packet": "h1", "ratings": ["A1", "A2"]},
+    {"run": "7f0d38", "rubric": "77146232", "packet": "h1", "ratings": ["A1", "A2"]},
+    {"run": "92f192", "rubric": "77146232", "packet": "h1", "ratings": ["A1", "A2"]},
+    {"run": "0a4f6b", "rubric": "77146232", "packet": "h1", "ratings": ["A1", "A2"]},
+    {"run": "8bdf78", "rubric": "77146232", "packet": "h1", "ratings": ["A1", "A2"]},
+    {"run": "d66d7f", "rubric": "77146232", "packet": "h1", "ratings": ["A1", "A2"]},
+    {"run": "55a2dc", "rubric": "77146232", "packet": "h1", "ratings": ["A1", "A2"]},
+    {"run": "8aed7e", "rubric": "77146232", "packet": "h1", "ratings": ["A1", "A2"]},
+    {"run": "8a98da", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "e4d637", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "58bf3a", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "94e61c", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "ec132b", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "e14c3f", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "425d07", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "37cac7", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"], "resolution": "A6"},
+    {"run": "a3dd6b", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "8dbcb3", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "5c6a58", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]},
+    {"run": "4cee13", "rubric": "300de3db", "packet": "h2", "ratings": ["A3", "A4"]}
+  ],
+  "attempts": [
+    {"id": "1", "snapshot": "300de3db", "handed": "2026-12-13T14:04:01Z", "started": "2026-12-13T14:04:03Z", "decided": "2026-12-13T14:06:43Z", "verdict": "PASS", "source": "../../logs/implementation-log-20261213-1.md"},
+    {"id": "2", "snapshot": "f9d74dc5", "handed": "2026-12-13T14:10:08Z", "started": "2026-12-13T14:10:13Z", "decided": "2026-12-13T14:11:07Z", "verdict": "PASS", "source": "../../logs/implementation-log-20261213-1.md"},
+    {"id": "3", "snapshot": "e1dcf088", "handed": "2026-12-13T14:12:03Z", "started": "2026-12-13T14:12:08Z", "decided": "2026-12-13T14:12:12Z", "verdict": "PASS", "source": "../../logs/implementation-log-20261213-2.md"}
+  ]
 }

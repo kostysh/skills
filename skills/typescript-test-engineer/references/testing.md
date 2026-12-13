@@ -253,7 +253,7 @@ describe("GET /v1/profile", () => {
 ## Result interpretation
 - A failing test should point to the observable behavior that regressed. If the name is unclear, rename it.
 - Assertion errors: read the expected vs actual diff first; fix the behavior or the assertion, not both. Leave protected tests unchanged and follow the protected-test policy in the skill root.
-- Timeouts/hangs: first inspect missed completion signals, subscription order, lock/barrier cycles, frozen deadlines, shared state, and leaked resources. Preserve timers/IO that own the tested invariant. Only after diagnosis may an authorized environment-based adjustment centralize runner-level timeouts; a larger timeout or retry does not fix a race or leak. Use per-test overrides only as rare exceptions with rationale, and never for one scenario of an end-to-end suite. For end-to-end time-limit failures, start with [the margin check](e2e-suites.md#diagnose-time-limit-failures).
+- Timeouts/hangs: for E2E, first [identify the timer and its scope](e2e-suites.md#diagnose-time-limit-failures). For unexplained hangs inspect missed completion signals, subscription order, lock/barrier cycles, frozen deadlines, shared state, and leaked resources. Preserve timers/IO that own the tested invariant. Only after diagnosis may an authorized environment-based adjustment centralize runner-level timeouts; a larger timeout or retry does not fix a race or leak. Use per-test overrides only as rare exceptions with rationale, and never for one scenario of an end-to-end suite.
 - Skips/TODOs: use sparingly; always leave a short reason in the test name or comment.
 
 ## Async completion, time, concurrency, and cleanup
@@ -382,21 +382,27 @@ Use the runner deadline or a suitable existing bounded helper with useful phase
 or participant diagnostics. It must still expire under business-clock mocking;
 do not use a frozen timer or `Date.now()` loop as the only watchdog. A deadline
 that expires only when the test advances the fake clock does not bound a real hang.
+Verify expiry with the business clock frozen and no manual advancement.
 A new timeout wrapper around every await is unnecessary. A timeout reports missing
-completion, not readiness, and does not itself stop work.
+completion and does not itself stop work.
 
-Register owned cleanup before fallible actions, using hooks or `try/finally`.
-Attach rejection handling to every participant when it starts, not at cleanup. On success, failure, or cancellation,
-release barriers and request cancellation through supported APIs, including
-resource closure if that is how the resource stops work. Await all started work
-and finish disposing its clients, servers, connections, or processes in the
-resource's supported lifecycle order.
-`Promise.all` with early rejection and `Promise.race` do not cancel other
-participants or a pending deadline timer; `Promise.allSettled` observes them but cannot unblock a deferred.
-Settle or cancel every owned deferred and listener wait so it can terminate;
-do not leave hidden unhandled rejections. Restore clocks, mocks, listeners and
-globals even if assertions fail. Keep shared clock/global replacements away from
-parallel tests, using scoped injection or the runner's isolation/serial policy.
+Register cleanup before fallible actions. Observe each started promise promptly.
+Immediate `Promise.all` and `Promise.race` already attach rejection handlers to
+their inputs. Handle the aggregate too. A later input rejection alone does not
+explain an unhandled rejection. Look for detached work or a synchronous throw
+during setup that prevented the handlers from being attached.
+
+Early rejection or a race winner cancels neither peers nor deadline timers.
+On every exit, cancel owned timers, release gates or abort pending work, join
+all started participants, then dispose their resources. Close first if that is
+how a resource stops work. `Promise.allSettled` observes results but cannot
+unblock a deferred or listener wait.
+
+A failing cleanup step must not skip the others. Protect listener removal and
+clock, mock and global restoration independently (e.g. nested `finally`).
+Surface cleanup errors alongside the original failure. Exercise a rejecting
+close as well as a failed participant. Isolate shared fake clocks and globals
+from concurrent tests through scoped injection or the runner's serial policy.
 If work cannot be cancelled or joined, retain the independent deadline and
 report the cleanup limitation instead of claiming a clean exit.
 

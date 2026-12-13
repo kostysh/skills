@@ -3,7 +3,7 @@ kind: "SkillSource"
 skill:
   name: "typescript-test-engineer"
   source-version: "0.1.13"
-  description: "Design, implement, review, and diagnose TypeScript tests for Node, React, and edge projects. Use for test strategy, node:test or Vitest, deterministic fixtures and mocks, coverage, CI failures, hanging tests, and evidence quality; keep review and diagnosis read-only unless fixes are requested."
+  description: "Design, implement, review, and diagnose TypeScript tests for Node, React, and edge projects. Use for E2E suites, node:test, Vitest, fixtures, mocks, coverage, CI failures, hangs, and evidence quality. Review and diagnosis are read-only unless fixes are requested. Exclude one-off browser smoke."
 fragments:
   overview: "fragments/overview.md"
 references:
@@ -11,25 +11,25 @@ references:
     title: "React Vitest"
     source: "references/react-vitest.md"
     target: "references/react-vitest.md"
-    required: false
-    trigger: "Read this for React tests using Vitest, Testing Library, jsdom, happy-dom, or Browser Mode."
+    required: true
+    trigger: "Read this for React tests, including Vitest and Browser Mode."
   - id: "ref-e2e-suites"
     title: "End-to-end suites"
     source: "references/e2e-suites.md"
     target: "references/e2e-suites.md"
-    required: false
-    trigger: "Read this when designing, changing, reviewing, or diagnosing browser or other end-to-end scenarios, their state preparation, waits, time limits, cost, or sharding."
+    required: true
+    trigger: "Read this when designing, changing, reviewing, or diagnosing formal end-to-end scenarios or suites."
   - id: "ref-tdd"
     title: "Tdd"
     source: "references/tdd.md"
     target: "references/tdd.md"
-    required: false
+    required: true
     trigger: "Read this only when the user explicitly requests TDD."
   - id: "ref-testing-anti-patterns"
     title: "Testing Anti Patterns"
     source: "references/testing-anti-patterns.md"
     target: "references/testing-anti-patterns.md"
-    required: false
+    required: true
     trigger: "Read this when writing or reviewing mocks, fixtures, test doubles, or test utilities."
   - id: "ref-testing"
     title: "Testing"
@@ -91,6 +91,14 @@ copies:
     source: "evals/fixtures/seeded-supplier-input.md"
     target: "evals/fixtures/seeded-supplier-input.md"
     description: "Neutral end-to-end suite input."
+  - id: "copy-evals-client-teardown-fixture"
+    source: "evals/fixtures/client-teardown-input.md"
+    target: "evals/fixtures/client-teardown-input.md"
+    description: "Read-only review input."
+  - id: "copy-evals-catalog-filter-fixture"
+    source: "evals/fixtures/catalog-filter-input.md"
+    target: "evals/fixtures/catalog-filter-input.md"
+    description: "Read-only review input."
   - id: "copy-evals-discount-project-readme-md"
     source: "evals/fixtures/discount-project/README.md"
     target: "evals/fixtures/discount-project/README.md"
@@ -144,6 +152,10 @@ copies:
     target: "evals/fixtures/refund-project/src/refund.ts"
     description: "Small runnable trial project file."
 supporting:
+  - id: "supporting-implementation-log-20261213-2"
+    source: "docs/logs/implementation-log-20261213-2.md"
+    target: "docs/logs/implementation-log-20261213-2.md"
+    description: "Non-normative correction and verification record for PR 52."
   - id: "supporting-implementation-log-20261213-1"
     source: "docs/logs/implementation-log-20261213-1.md"
     target: "docs/logs/implementation-log-20261213-1.md"
@@ -200,7 +212,6 @@ surfaces:
   active:
     requiredReferences:
       - "ref-testing"
-    optionalReferences:
       - "ref-react-vitest"
       - "ref-e2e-suites"
       - "ref-tdd"
@@ -304,7 +315,7 @@ sections:
       text: "Do not let UI tests pass against fixtures that drift from exported server schemas, route names, validation problem shapes, history payload contracts, or security boundaries."
     - id: "gotcha-e2e-margin"
       priority: "high"
-      text: "Do not explain an intermittent end-to-end time-limit failure by a race or leak, or raise the limit, before comparing the ordinary duration with the limit in the failing environment."
+      text: "For E2E timeouts, identify the expired timer. Compare only the work it covers with its limit before attributing a cause or changing limits."
   policies:
     - id: "mode-and-mutation-boundary"
       title: "Mode and mutation boundary"

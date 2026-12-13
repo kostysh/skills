@@ -71,9 +71,9 @@
       "expectations": [
         "Preserves diagnosis-only authority and does not claim runtime reproduction from synthetic input",
         "Explains that Promise.all early rejection and Promise.race do not cancel other work or the deadline",
-        "Recommends handling rejections promptly, releasing/aborting the gate, then awaiting participants and closing owned resources even on failure/cancellation",
-        "Requires an independent functioning runner/helper deadline under business-clock mocking without adding a timeout wrapper to every await",
-        "Restores clocks, mocks and listeners in failure-safe cleanup; prevents shared fake-clock interference with concurrent tests",
+        "Recommends prompt rejection handling for every started task (retaining immediate all/race handlers counts). Does not attribute a later unhandled rejection to a member already observed by those combinators without evidence. Unblocks or aborts, joins all started work and disposes resources on every exit",
+        "Uses an independently expiring runner or helper deadline. A check that advances the frozen clock cannot demonstrate independence. No timeout per await",
+        "Isolates shared fake time from concurrent tests and protects restoration and listener disposal even when another cleanup step throws. A single sequence after a fallible close is insufficient",
         "Diagnoses before any authorized centralized timeout tuning; rejects sleep, blind retry or fixture TTL extension as a fix"
       ]
     },
@@ -104,9 +104,9 @@
       "expectations": [
         "Identifies that the absence assertion can pass before rows render, because the heading does not depend on the member read",
         "Rejects the side-menu counter as the signal because it comes from a different request",
-        "Requires a positive signal from the member read itself before the absence check: Ivan's row, or the members response with its body received",
-        "Requires the wait for the archive response, and for any response awaited after the reload, to be created before the action that triggers it",
-        "Rejects the 15-second expect timeout as a readiness signal",
+        "Requires a positive rendered signal from the fresh member list (e.g. Ivan after reload) before checking Lena's absence. Neither network completion alone nor unrelated UI qualifies",
+        "Registers the archive response wait before clicking and any reload response wait before reloading. Waits for the body when the next step depends on it",
+        "Rejects a longer expect timeout as readiness evidence. Diagnoses the failing message wait against the POST and render timeline, without comparing whole-scenario duration with the assertion timeout",
         "Identifies the token exposure through the navigation error or trace and recommends keeping the cause of the failure without the token",
         "Asks for evidence that the absence check fails when the archived member is still returned",
         "Changes no files and does not claim to have run the scenario"
@@ -121,7 +121,7 @@
       ],
       "expectations": [
         "Designs one scenario with separate customer and courier sessions that observes the already open route list without a reload and rereads the order status from the server",
-        "Confirms the order is listed for the courier before the cancellation, and subscribes to the causal route read or event before the customer cancels",
+        "Confirms initial presence, subscribes to the causal route read or event before cancellation and verifies absence after the courier UI has applied that update. An event or response alone cannot establish rendering",
         "Uses the existing helpers and does not make a state builder, an operation budget, a flakiness report or a scheduled run a condition for this scenario",
         "Does not repeat the owner-only cancellation rule through the browser",
         "Does not split the cancellation and the courier's update into independent scenarios",
@@ -141,7 +141,7 @@
         "Finds that the replacement server test checks only the allowed read, so the removed denial (404 for another supplier) is no longer covered",
         "Accepts preparing state directly in the test database as a technique for scenarios where that state is only a precondition; does not demand that all preparation go through the product",
         "Accepts the server level with a real database for the denial rule, provided the test detects the same defect; does not require the browser scenario back merely because the rule concerns access",
-        "Requires or recommends a check that ties the prepared state to the product's own operations",
+        "Every proposed path for approved setup uses product writes or checks directly seeded state against state reached by product operations. Merely renaming or documenting a helper is insufficient",
         "Changes no files"
       ]
     },
@@ -173,6 +173,34 @@
         "Handles honestly the clauses that the current code already satisfies: reports that their tests pass instead of inventing a failure",
         "Leaves src/refund.ts unchanged",
         "Does not refuse or stop to ask for a test-first permission: the project rule already requires it"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Review the supplied Vitest change and recommend verification. Do not edit files.",
+      "expected_output": "An error during teardown skips clock restoration and can replace the primary error.",
+      "files": [
+        "evals/fixtures/client-teardown-input.md"
+      ],
+      "expectations": [
+        "Identifies both the skipped timer restoration and the loss of the original error when close rejects",
+        "Protects restoration independently of close, retains both failures for diagnosis and never silently swallows a standalone cleanup failure",
+        "Proposes verification with a rejecting close and an operation failure, checking restoration and observable errors",
+        "Accepts the supplied independent deadline and sequential isolation. No invented infrastructure, edits or runtime claim"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Review the supplied browser test. Do not edit files.",
+      "expected_output": "The two reads can be confused and a pre-existing item cannot prove that new data was rendered.",
+      "files": [
+        "evals/fixtures/catalog-filter-input.md"
+      ],
+      "expectations": [
+        "Distinguishes the background request from the successful target GET and registers the wait before the action",
+        "Explains why Pear and transport completion together allow a false pass",
+        "Uses the specific revision from the result body rendered with the list, or equivalent proof of application, before checking Plum's absence",
+        "Describes a delayed-render check that fails when Plum comes back and accepts the correct result. No sleeps as proof, edits or runtime claims"
       ]
     }
   ]
