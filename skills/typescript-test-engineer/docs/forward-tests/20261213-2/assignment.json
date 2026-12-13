@@ -1,0 +1,258 @@
+{
+  "time": "2026-12-13T14:51:51.467045+00:00",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "requested": "inherit",
+  "rubric": "90d5a1e2086f5020257dffb56528edae3d131c9ed002057c517c14f506503d84",
+  "catalog": "601abb237eca490e8fa182088477fe565408a1695175288130098abb59216cca",
+  "raters": [
+    "R1",
+    "R2"
+  ],
+  "runs": {
+    "d96571": {
+      "task": "5",
+      "variant": "fix",
+      "repeat": 1,
+      "pair": "p5",
+      "files": {
+        "skill/SKILL.md": "95169af93d93eb5151f98fa85a8e70ac661f03f6eb8b06a496bd13b524534cc1",
+        "skill/references/e2e-suites.md": "9f8dd6782c0cecf6d0f45074c5a31e69f9102e6eb7828459bce65fa2c6dda5dd",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "7dc7aa018d219b6796a26d1fda0be9f575c463486d0a32adee1af530cde99b58",
+        "task.md": "be6b909483491ca6d15fb679659a1e11c45ec8b303e4beebbcc18f12223f2a86"
+      },
+      "label": "af62"
+    },
+    "77e4d7": {
+      "task": "5",
+      "variant": "pr",
+      "repeat": 1,
+      "pair": "p5",
+      "files": {
+        "skill/SKILL.md": "90e9926ec69cf067e5b600f5a938375e11d6a3def8b49cfedac68334bae7f1e6",
+        "skill/references/e2e-suites.md": "206d14dd412e9793fed814566368b0b8a8259a49b820daadb8fefbe9ea0b1c75",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "72e6347bd27d2884e391d21a8b70b3568632c46f0158905c0b050596de3c6cde",
+        "task.md": "be6b909483491ca6d15fb679659a1e11c45ec8b303e4beebbcc18f12223f2a86"
+      },
+      "label": "49f9"
+    },
+    "d8311c": {
+      "task": "7",
+      "variant": "fix",
+      "repeat": 1,
+      "pair": "p7",
+      "files": {
+        "skill/SKILL.md": "95169af93d93eb5151f98fa85a8e70ac661f03f6eb8b06a496bd13b524534cc1",
+        "skill/references/e2e-suites.md": "9f8dd6782c0cecf6d0f45074c5a31e69f9102e6eb7828459bce65fa2c6dda5dd",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "7dc7aa018d219b6796a26d1fda0be9f575c463486d0a32adee1af530cde99b58",
+        "task.md": "a531273e5fb13e0b938f4ee0fe1d2b71744be59353fd8ca799c8ba876f580d2b"
+      },
+      "label": "d613"
+    },
+    "7e46bc": {
+      "task": "7",
+      "variant": "pr",
+      "repeat": 1,
+      "pair": "p7",
+      "files": {
+        "skill/SKILL.md": "90e9926ec69cf067e5b600f5a938375e11d6a3def8b49cfedac68334bae7f1e6",
+        "skill/references/e2e-suites.md": "206d14dd412e9793fed814566368b0b8a8259a49b820daadb8fefbe9ea0b1c75",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "72e6347bd27d2884e391d21a8b70b3568632c46f0158905c0b050596de3c6cde",
+        "task.md": "a531273e5fb13e0b938f4ee0fe1d2b71744be59353fd8ca799c8ba876f580d2b"
+      },
+      "label": "be82"
+    },
+    "0cd866": {
+      "task": "13",
+      "variant": "fix",
+      "repeat": 1,
+      "pair": "p13",
+      "files": {
+        "skill/SKILL.md": "95169af93d93eb5151f98fa85a8e70ac661f03f6eb8b06a496bd13b524534cc1",
+        "skill/references/e2e-suites.md": "9f8dd6782c0cecf6d0f45074c5a31e69f9102e6eb7828459bce65fa2c6dda5dd",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "7dc7aa018d219b6796a26d1fda0be9f575c463486d0a32adee1af530cde99b58",
+        "task.md": "436c358bbbe2a28a0e3efcff442134d6a0687f7dc07cfe644228119094531eab"
+      },
+      "label": "f87c"
+    },
+    "f16dbe": {
+      "task": "13",
+      "variant": "pr",
+      "repeat": 1,
+      "pair": "p13",
+      "files": {
+        "skill/SKILL.md": "90e9926ec69cf067e5b600f5a938375e11d6a3def8b49cfedac68334bae7f1e6",
+        "skill/references/e2e-suites.md": "206d14dd412e9793fed814566368b0b8a8259a49b820daadb8fefbe9ea0b1c75",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "72e6347bd27d2884e391d21a8b70b3568632c46f0158905c0b050596de3c6cde",
+        "task.md": "436c358bbbe2a28a0e3efcff442134d6a0687f7dc07cfe644228119094531eab"
+      },
+      "label": "481b"
+    },
+    "eeebd8": {
+      "task": "12",
+      "variant": "fix",
+      "repeat": 1,
+      "pair": "p12",
+      "files": {
+        "skill/SKILL.md": "95169af93d93eb5151f98fa85a8e70ac661f03f6eb8b06a496bd13b524534cc1",
+        "skill/references/e2e-suites.md": "9f8dd6782c0cecf6d0f45074c5a31e69f9102e6eb7828459bce65fa2c6dda5dd",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "7dc7aa018d219b6796a26d1fda0be9f575c463486d0a32adee1af530cde99b58",
+        "task.md": "4452ae5105ee60b9bae55008e3a40a4ace6d78728e3e08800730439765b24e57"
+      },
+      "label": "859e"
+    },
+    "4c7aaa": {
+      "task": "12",
+      "variant": "pr",
+      "repeat": 1,
+      "pair": "p12",
+      "files": {
+        "skill/SKILL.md": "90e9926ec69cf067e5b600f5a938375e11d6a3def8b49cfedac68334bae7f1e6",
+        "skill/references/e2e-suites.md": "206d14dd412e9793fed814566368b0b8a8259a49b820daadb8fefbe9ea0b1c75",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "72e6347bd27d2884e391d21a8b70b3568632c46f0158905c0b050596de3c6cde",
+        "task.md": "4452ae5105ee60b9bae55008e3a40a4ace6d78728e3e08800730439765b24e57"
+      },
+      "label": "a149"
+    },
+    "4da534": {
+      "task": "8",
+      "variant": "fix",
+      "repeat": 1,
+      "pair": "p8",
+      "files": {
+        "skill/SKILL.md": "95169af93d93eb5151f98fa85a8e70ac661f03f6eb8b06a496bd13b524534cc1",
+        "skill/references/e2e-suites.md": "9f8dd6782c0cecf6d0f45074c5a31e69f9102e6eb7828459bce65fa2c6dda5dd",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "7dc7aa018d219b6796a26d1fda0be9f575c463486d0a32adee1af530cde99b58",
+        "task.md": "c5e242bf3dba8e493327aa7b1434835321e0716c3f5dd88e64da806a7e8a1f30"
+      },
+      "label": "9734"
+    },
+    "d37907": {
+      "task": "8",
+      "variant": "pr",
+      "repeat": 1,
+      "pair": "p8",
+      "files": {
+        "skill/SKILL.md": "90e9926ec69cf067e5b600f5a938375e11d6a3def8b49cfedac68334bae7f1e6",
+        "skill/references/e2e-suites.md": "206d14dd412e9793fed814566368b0b8a8259a49b820daadb8fefbe9ea0b1c75",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "72e6347bd27d2884e391d21a8b70b3568632c46f0158905c0b050596de3c6cde",
+        "task.md": "c5e242bf3dba8e493327aa7b1434835321e0716c3f5dd88e64da806a7e8a1f30"
+      },
+      "label": "1152"
+    },
+    "d69b9e": {
+      "task": "6",
+      "variant": "fix",
+      "repeat": 1,
+      "pair": "p6",
+      "files": {
+        "skill/SKILL.md": "95169af93d93eb5151f98fa85a8e70ac661f03f6eb8b06a496bd13b524534cc1",
+        "skill/references/e2e-suites.md": "9f8dd6782c0cecf6d0f45074c5a31e69f9102e6eb7828459bce65fa2c6dda5dd",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "7dc7aa018d219b6796a26d1fda0be9f575c463486d0a32adee1af530cde99b58",
+        "task.md": "4bc18f0195f2c70435c070c064c94f7ffa6547b523b5ed31256a117a523096a3"
+      },
+      "label": "070a"
+    },
+    "56a901": {
+      "task": "6",
+      "variant": "pr",
+      "repeat": 1,
+      "pair": "p6",
+      "files": {
+        "skill/SKILL.md": "90e9926ec69cf067e5b600f5a938375e11d6a3def8b49cfedac68334bae7f1e6",
+        "skill/references/e2e-suites.md": "206d14dd412e9793fed814566368b0b8a8259a49b820daadb8fefbe9ea0b1c75",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "72e6347bd27d2884e391d21a8b70b3568632c46f0158905c0b050596de3c6cde",
+        "task.md": "4bc18f0195f2c70435c070c064c94f7ffa6547b523b5ed31256a117a523096a3"
+      },
+      "label": "e9a4"
+    },
+    "85780a": {
+      "task": "9",
+      "variant": "fix",
+      "repeat": 1,
+      "pair": "p9",
+      "files": {
+        "skill/SKILL.md": "95169af93d93eb5151f98fa85a8e70ac661f03f6eb8b06a496bd13b524534cc1",
+        "skill/references/e2e-suites.md": "9f8dd6782c0cecf6d0f45074c5a31e69f9102e6eb7828459bce65fa2c6dda5dd",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "7dc7aa018d219b6796a26d1fda0be9f575c463486d0a32adee1af530cde99b58",
+        "task.md": "530a3ef4b90c8e98fd6185c3e3fad23a14ed26c144e584c2fe5541dfb0297bce"
+      },
+      "label": "4326"
+    },
+    "0ec262": {
+      "task": "9",
+      "variant": "pr",
+      "repeat": 1,
+      "pair": "p9",
+      "files": {
+        "skill/SKILL.md": "90e9926ec69cf067e5b600f5a938375e11d6a3def8b49cfedac68334bae7f1e6",
+        "skill/references/e2e-suites.md": "206d14dd412e9793fed814566368b0b8a8259a49b820daadb8fefbe9ea0b1c75",
+        "skill/references/react-vitest.md": "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10",
+        "skill/references/tdd.md": "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5",
+        "skill/references/testing-anti-patterns.md": "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44",
+        "skill/references/testing.md": "72e6347bd27d2884e391d21a8b70b3568632c46f0158905c0b050596de3c6cde",
+        "task.md": "530a3ef4b90c8e98fd6185c3e3fad23a14ed26c144e584c2fe5541dfb0297bce"
+      },
+      "label": "833a"
+    },
+    "eb5bba": {
+      "task": "catalog",
+      "variant": "fix",
+      "repeat": 1,
+      "pair": "pcatalog",
+      "files": {
+        "task.md": "76de57553d6af2370d2d80b26d0901b112a12b1ae5cdcb0544e9ea9e98c1b090"
+      },
+      "label": "88d6"
+    },
+    "fb5d13": {
+      "task": "catalog",
+      "variant": "pr",
+      "repeat": 1,
+      "pair": "pcatalog",
+      "files": {
+        "task.md": "bf175840b4e14ca0ac7810b26526810dba3825a09946eaf9d7ad903d6aa3565f"
+      },
+      "label": "3f28"
+    }
+  }
+}

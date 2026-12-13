@@ -151,7 +151,7 @@ Notes:
 
 ## Patterns
 - Unit tests: pure helpers (env parsing, redaction, small utilities).
-- Unit tests for error-mapping helpers are mandatory when logic branches on status/problem codes (do not rely only on integration tests for these paths).
+- Error-mapping helpers that branch on status/problem codes: cover each branch at the cheapest level that observes the mapped result. Add a unit test for a branch that integration tests do not reach.
 - Integration: for API flow, use a local app factory or HTTP harness with test config and isolated deps; retain the real boundary when its invariant is the claim.
 - Edge runtime tests: use the repository harness. For Cloudflare Workers without one, prefer the current Workers Vitest integration for local runtime unit and integration tests.
 - Formal E2E: use the repository-defined deployed or black-box harness; do not relabel a local runtime integration test as deployed E2E.
@@ -168,10 +168,10 @@ Notes:
 
 ## E2E test specifics
 - Scope: runtime or deployed behavior in the repository's formal harness.
-- Treat it as a black box: assert only via HTTP and responses, not internal internals.
-- Keep concurrency low and isolate ports/resources; clean up processes and temp data.
+- Read [End-to-end suites](e2e-suites.md) for scenario scope, state preparation, browser readiness, time-limit failures and suite cost.
+- Assert through public surfaces: HTTP responses, the screen and fresh reads. This limits assertions; it does not require preparing state through the product.
+- Isolate ports/resources and keep concurrency within what the shared environment supports; clean up processes and temp data.
 - Use test-only bindings/secrets; avoid production credentials.
-- Prefer a small number of high-signal scenarios over many brittle ones.
 - Avoid mocks in E2E; use real external systems or dedicated test instances/sandboxes with deterministic data.
 - For edge runtimes, distinguish local dev harness behavior from deployed runtime; verify both when it matters.
 - For Cloudflare Workers without a project harness, use `@cloudflare/vitest-plugin` for local runtime tests. Check its Vitest peer range against the project runner. Keep a working `@cloudflare/vitest-pool-workers` harness on a compatible Vitest version unless migration is requested. Treat `unstable_dev` only as a legacy migration case. [Cloudflare setup](https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/).
@@ -252,8 +252,8 @@ describe("GET /v1/profile", () => {
 
 ## Result interpretation
 - A failing test should point to the observable behavior that regressed. If the name is unclear, rename it.
-- Assertion errors: read the expected vs actual diff first; fix the behavior or the assertion, not both.
-- Timeouts/hangs: first inspect missed completion signals, subscription order, lock/barrier cycles, frozen deadlines, shared state, and leaked resources. Preserve timers/IO that own the tested invariant. Only after diagnosis may an authorized environment-based adjustment centralize runner-level timeouts; a larger timeout or retry does not fix a race or leak. Use per-test overrides only as rare exceptions with rationale.
+- Assertion errors: read the expected vs actual diff first; fix the behavior or the assertion, not both. Leave protected tests unchanged and follow the protected-test policy in the skill root.
+- Timeouts/hangs: for E2E, first [identify the timer and its scope](e2e-suites.md#diagnose-time-limit-failures). For unexplained hangs inspect missed completion signals, subscription order, lock/barrier cycles, frozen deadlines, shared state, and leaked resources. Preserve timers/IO that own the tested invariant. Only after diagnosis may an authorized environment-based adjustment centralize runner-level timeouts; a larger timeout or retry does not fix a race or leak. Use per-test overrides only as rare exceptions with rationale, and never for one scenario of an end-to-end suite.
 - Skips/TODOs: use sparingly; always leave a short reason in the test name or comment.
 
 ## Async completion, time, concurrency, and cleanup
@@ -380,22 +380,29 @@ schedule does not cover all races.
 
 Use the runner deadline or a suitable existing bounded helper with useful phase
 or participant diagnostics. It must still expire under business-clock mocking;
-do not use a frozen timer or `Date.now()` loop as the only watchdog. A new timeout
-wrapper around every await is unnecessary. A timeout reports missing completion,
-not readiness, and does not itself stop work.
+do not use a frozen timer or `Date.now()` loop as the only watchdog. A deadline
+that expires only when the test advances the fake clock does not bound a real hang.
+Verify expiry with the business clock frozen and no manual advancement.
+A new timeout wrapper around every await is unnecessary. A timeout reports missing
+completion and does not itself stop work.
 
-Register owned cleanup before fallible actions, using hooks or `try/finally`.
-Handle participant rejections promptly. On success, failure, or cancellation,
-release barriers and request cancellation through supported APIs, including
-resource closure if that is how the resource stops work. Await all started work
-and finish disposing its clients, servers, connections, or processes in the
-resource's supported lifecycle order.
-`Promise.all` with early rejection and `Promise.race` do not cancel other
-participants; `Promise.allSettled` observes them but cannot unblock a deferred.
-Settle or cancel every owned deferred and listener wait so it can terminate;
-do not leave hidden unhandled rejections. Restore clocks, mocks, listeners and
-globals even if assertions fail. Keep shared clock/global replacements away from
-parallel tests, using scoped injection or the runner's isolation/serial policy.
+Register cleanup before fallible actions. Observe each started promise promptly.
+Immediate `Promise.all` and `Promise.race` already attach rejection handlers to
+their inputs. Handle the aggregate too. A later input rejection alone does not
+explain an unhandled rejection. Look for detached work or a synchronous throw
+during setup that prevented the handlers from being attached.
+
+Early rejection or a race winner cancels neither peers nor deadline timers.
+On every exit, cancel owned timers, release gates or abort pending work, join
+all started participants, then dispose their resources. Close first if that is
+how a resource stops work. `Promise.allSettled` observes results but cannot
+unblock a deferred or listener wait.
+
+A failing cleanup step must not skip the others. Protect listener removal and
+clock, mock and global restoration independently (e.g. nested `finally`).
+Surface cleanup errors alongside the original failure. Exercise a rejecting
+close as well as a failed participant. Isolate shared fake clocks and globals
+from concurrent tests through scoped injection or the runner's serial policy.
 If work cannot be cancelled or joined, retain the independent deadline and
 report the cleanup limitation instead of claiming a clean exit.
 

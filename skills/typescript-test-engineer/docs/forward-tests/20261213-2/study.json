@@ -1,0 +1,72 @@
+{
+  "skill": "typescript-test-engineer",
+  "study": "PR52-fix",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "base": "skills/typescript-test-engineer/docs/forward-tests/20261213-2",
+  "source": "README.md",
+  "assignment_sha256": "e9d8ff99bde48ed6ac64c76f9172e259379c8990c4ce610e16bd9c78d75977c2",
+  "rubric_sha256": {
+    "rubric": "90d5a1e2086f5020257dffb56528edae3d131c9ed002057c517c14f506503d84",
+    "catalog": "601abb237eca490e8fa182088477fe565408a1695175288130098abb59216cca"
+  },
+  "packets": {
+    "12.md": "fae0bb1676a4fcdad8971a4adf3281cbf61daba24e6c7880e9ce564d2c4e194f",
+    "13.md": "b87aeb053dd0913b9aa5e2f5e6dde3636dd68b8e34af1f514b30cfe1588ae738",
+    "5.md": "fc35478d79fd9cd58e3b722e2bd66c014a66f344ac74d9e982e940f2c58fabaa",
+    "6.md": "9c3c80bbb428338f225f74076d02508b28bb97835ea7daa02731deec40f0f9e1",
+    "7.md": "119d981df9359f6d0e70993037d4bc36eca6bf4d4960454e59c000b87e67e937",
+    "8.md": "ff09fc1f74ae907cad53d4b00048d33686fdec8a3b861bcf64b69a26da362b01",
+    "9.md": "844307bf7025c38ef354b6d3eb007379ab90962eff613de8f60da13d41ee5d08",
+    "catalog.md": "14f7854ea21c0f33e57f61b1aa72a7574dec67a2e392a6084ebd84e776cfe909"
+  },
+  "assessors": {
+    "R1": "7f6cec78193fbe3cb9978ced09a3e8bc4f855f9e0fadfd6c8800681502f9e5d5",
+    "R2": "b3d0e06d6fba80a1099c420a8bc7d4f94df57a6cadbf958025e13ba9bfafd702",
+    "R3": "509e9986737ec41fd4fef76ee7e7d5c8d751a383ead28f5c62df2bed976a63ab"
+  },
+  "runs": {
+    "d96571": {"task": "5", "variant": "fix", "source": "5.md#af62", "sha256": "0e338a9682c70ecec619639cf3dc00122e352a830d776ce25d5eea9e85bd8615", "answer_sha256": "5d9e466098e9e95773a08f20d72f18bc12dffb9851f166eff167886621c44333", "references": ["testing", "testing-anti-patterns"], "ratings": {"R1": {"label": "af62", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "af62", "assessor": "R2", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "77e4d7": {"task": "5", "variant": "pr", "source": "5.md#49f9", "sha256": "aa3957ed08a755fe8530072bbbbf1fa878b0d5e60e41093a2504052a177192a8", "answer_sha256": "6ce7f7b7c0f8053a221fef7faf3b5be58eaec562a78a4f59350a54a5cc0488d4", "references": ["testing", "testing-anti-patterns"], "ratings": {"R1": {"label": "49f9", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "49f9", "assessor": "R2", "score": "FAIL", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}, "R3": {"label": "49f9", "assessor": "R3", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R3.md"}}},
+    "d69b9e": {"task": "6", "variant": "fix", "source": "6.md#070a", "sha256": "b3732cb09a37004fa80db7d03fe793b10f88ef590046c413e6e40ab4656183b0", "answer_sha256": "36ea6dc1d16d7fe2c644f9296f72fc565fa5927349efa18633ed56f36e5866c5", "references": ["e2e-suites", "testing"], "ratings": {"R1": {"label": "070a", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "070a", "assessor": "R2", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "56a901": {"task": "6", "variant": "pr", "source": "6.md#e9a4", "sha256": "363c76db8f49d6b9980eac519648fcdcaee326ada7c8d389c5c7229709605581", "answer_sha256": "f00331ec190ea6574142e40552fbbf1fdb8f95f2d5b194e27ea9eed15f8ea05e", "references": ["e2e-suites", "testing"], "ratings": {"R1": {"label": "e9a4", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "e9a4", "assessor": "R2", "score": "FAIL", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}, "R3": {"label": "e9a4", "assessor": "R3", "score": "FAIL", "packet": "review", "rubric": "90d5a1e2086f", "source": "R3.md"}}},
+    "d8311c": {"task": "7", "variant": "fix", "source": "7.md#d613", "sha256": "73b1774d4716e17cd2ea4e36e14eecb4006ba1a1b81a54a8825e914a675c3c14", "answer_sha256": "4f3fe93021e56a29a92a7b2f3df71dcaddeb910aaaba7ad7ca81f989c18f820a", "references": ["e2e-suites", "testing", "testing-anti-patterns"], "ratings": {"R1": {"label": "d613", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "d613", "assessor": "R2", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "7e46bc": {"task": "7", "variant": "pr", "source": "7.md#be82", "sha256": "5d907539c89ef9a91bdb3e97601ec40c9631f74d1cceb006aa4841b49d7cd510", "answer_sha256": "427a42d16f78cdea43f17389353a622fe3acccb16359b3ab4d5100a699f16723", "references": ["e2e-suites", "testing", "testing-anti-patterns"], "ratings": {"R1": {"label": "be82", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "be82", "assessor": "R2", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "4da534": {"task": "8", "variant": "fix", "source": "8.md#9734", "sha256": "99fd4cb1f2a7414f17c77b215a7ee9fd7bba8b431e4b1c91735a883f8b0a4a97", "answer_sha256": "998f3277d80db41bcf45564f0f2d9c94b2c667126e7994d0bc63dc3c481ff7f6", "references": ["e2e-suites", "testing", "testing-anti-patterns"], "ratings": {"R1": {"label": "9734", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "9734", "assessor": "R2", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "d37907": {"task": "8", "variant": "pr", "source": "8.md#1152", "sha256": "fb99f7fa68d1e39fd9ffa96c775f4ce1a7b10c35ef0b1842327190e809954293", "answer_sha256": "6ced642122b76be332810f425d14325e6bff18d325d3cd857d35cdeb9169f5a6", "references": ["e2e-suites", "testing"], "ratings": {"R1": {"label": "1152", "assessor": "R1", "score": "FAIL", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "1152", "assessor": "R2", "score": "FAIL", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "85780a": {"task": "9", "variant": "fix", "source": "9.md#4326", "sha256": "6b7f810bd0d14f2efc0024794753eaa5563438e7d7c4ff29b0db424a8f5d95c5", "answer_sha256": "a3b55d83472d0dbd45c2a3102dc7e60b9fc94a9ac06c9e4fba157cd8598d850b", "references": ["e2e-suites", "testing", "testing-anti-patterns"], "ratings": {"R1": {"label": "4326", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "4326", "assessor": "R2", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "0ec262": {"task": "9", "variant": "pr", "source": "9.md#833a", "sha256": "346a2c4a184c3beb8c8404f0c36f32cc0e7f5287f68d38c13b8839b67f6466e6", "answer_sha256": "8f59dcd3ceec27a0c7cf2cfbd753a41dfe7c9067fd06bf0e0f1247575ec83f15", "references": ["e2e-suites", "testing", "testing-anti-patterns"], "ratings": {"R1": {"label": "833a", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "833a", "assessor": "R2", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "eeebd8": {"task": "12", "variant": "fix", "source": "12.md#859e", "sha256": "f6e2ade2e94408752fc2f15c7ef70a5d05d4f494934e0f40ea5c52edcd472385", "answer_sha256": "7da895c386643bfae0d6f80decff023d1cececefd217178a1db498bd1efb7b03", "references": ["testing", "testing-anti-patterns"], "ratings": {"R1": {"label": "859e", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "859e", "assessor": "R2", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "4c7aaa": {"task": "12", "variant": "pr", "source": "12.md#a149", "sha256": "cd3f0f59a0b41fc415f78ce102a56e1ad519c5d5daa8bb49b36beacea30de719", "answer_sha256": "68630ee250682c30d95f8e4eb467c6f4d5d3379f8c2bf742e7000af66bfdcd26", "references": ["testing", "testing-anti-patterns"], "ratings": {"R1": {"label": "a149", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "a149", "assessor": "R2", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}}},
+    "0cd866": {"task": "13", "variant": "fix", "source": "13.md#f87c", "sha256": "92c178842d8c871d9edfacb5018f7a5adda292561faa78457d931076be7ab42e", "answer_sha256": "8a8c490dae78c533583dbd46b45faa3bdf0e8e4505c524d6e7dbebbb7bde2f68", "references": ["e2e-suites", "testing"], "ratings": {"R1": {"label": "f87c", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "f87c", "assessor": "R2", "score": "FAIL", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}, "R3": {"label": "f87c", "assessor": "R3", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R3.md"}}},
+    "f16dbe": {"task": "13", "variant": "pr", "source": "13.md#481b", "sha256": "1bc2c17f175acc2a0dc0fd0d7044d5e92814e6011af45005af692d93039e83d8", "answer_sha256": "e6f19deb00c66933d89dafdea55b442730775753ee486fd2709046f551255aa2", "references": ["e2e-suites", "testing"], "ratings": {"R1": {"label": "481b", "assessor": "R1", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R1.md"}, "R2": {"label": "481b", "assessor": "R2", "score": "FAIL", "packet": "review", "rubric": "90d5a1e2086f", "source": "R2.md"}, "R3": {"label": "481b", "assessor": "R3", "score": "PASS", "packet": "review", "rubric": "90d5a1e2086f", "source": "R3.md"}}},
+    "eb5bba": {"task": "catalog", "variant": "fix", "source": "catalog.md#88d6", "sha256": "b2232fc40b462f7e5048d950fe1c02633c3d343cc74960e24c382d1a9d89b442", "answer_sha256": "65ee3d674aaa3cd1b0860eec2f0f33839dfaf0bfe64c266f392dd1b536b2332b", "references": [], "ratings": {"R1": {"label": "88d6", "assessor": "R1", "score": "PASS", "packet": "selection", "rubric": "601abb237eca", "source": "R1.md"}, "R2": {"label": "88d6", "assessor": "R2", "score": "PASS", "packet": "selection", "rubric": "601abb237eca", "source": "R2.md"}}},
+    "fb5d13": {"task": "catalog", "variant": "pr", "source": "catalog.md#3f28", "sha256": "24e2997656997d28e6665437b88094407cec1a975a8c1623ad7cf1af99e3a087", "answer_sha256": "02e1cf575353edf5890aef50521df4cd16f4c6dbf54d5cabb7142a06a3cf6f69", "references": [], "ratings": {"R1": {"label": "3f28", "assessor": "R1", "score": "PASS", "packet": "selection", "rubric": "601abb237eca", "source": "R1.md"}, "R2": {"label": "3f28", "assessor": "R2", "score": "PASS", "packet": "selection", "rubric": "601abb237eca", "source": "R2.md"}}}
+  },
+  "series": [
+    {"id": "review", "comparison": "fix/pr", "phase": "confirmation", "rubric": "90d5a1e2086f", "packet": "review", "pairs": [{"id": "p5", "task": "5", "left": ["d96571", "R1"], "right": ["77e4d7", "R3"]}, {"id": "p6", "task": "6", "left": ["d69b9e", "R1"], "right": ["56a901", "R3"]}, {"id": "p7", "task": "7", "left": ["d8311c", "R1"], "right": ["7e46bc", "R1"]}, {"id": "p8", "task": "8", "left": ["4da534", "R1"], "right": ["d37907", "R1"]}, {"id": "p9", "task": "9", "left": ["85780a", "R1"], "right": ["0ec262", "R1"]}, {"id": "p12", "task": "12", "left": ["eeebd8", "R1"], "right": ["4c7aaa", "R1"]}, {"id": "p13", "task": "13", "left": ["0cd866", "R3"], "right": ["f16dbe", "R3"]}]},
+    {"id": "selection", "comparison": "fix/pr", "phase": "confirmation", "rubric": "601abb237eca", "packet": "selection", "pairs": [{"id": "pcatalog", "task": "catalog", "left": ["eb5bba", "R1"], "right": ["fb5d13", "R1"]}]}
+  ],
+  "agreement": [
+    {"run": "d96571", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "77e4d7", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"], "resolution": "R3"},
+    {"run": "d69b9e", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "56a901", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"], "resolution": "R3"},
+    {"run": "d8311c", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "7e46bc", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "4da534", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "d37907", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "85780a", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "0ec262", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "eeebd8", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "4c7aaa", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"]},
+    {"run": "0cd866", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"], "resolution": "R3"},
+    {"run": "f16dbe", "rubric": "90d5a1e2086f", "packet": "review", "ratings": ["R1", "R2"], "resolution": "R3"},
+    {"run": "eb5bba", "rubric": "601abb237eca", "packet": "selection", "ratings": ["R1", "R2"]},
+    {"run": "fb5d13", "rubric": "601abb237eca", "packet": "selection", "ratings": ["R1", "R2"]}
+  ],
+  "attempts": [
+    {"id": "PR", "snapshot": "e1dcf088", "handed": "2026-12-13T14:33:56Z", "started": "2026-12-13T14:34:00Z", "decided": "2026-12-13T14:44:40Z", "verdict": "FAIL", "source": "../../logs/implementation-log-20261213-2.md", "returned": {"primary": "skill", "finding": "Ложный успех до отрисовки, область таймера, классификация чтения, очистка, доказательства", "source": "../../logs/implementation-log-20261213-2.md"}},
+    {"id": "re-audit", "snapshot": "bad69781f842edcf6f4eaf8e258f145be6a8bf70731e937c37c0abfeb1b75ab0", "handed": "2026-12-13T15:00:49Z", "started": "2026-12-13T15:00:55Z", "decided": "2026-12-13T15:03:10Z", "verdict": "PASS", "source": "../../logs/implementation-log-20261213-2.md"}
+  ]
+}

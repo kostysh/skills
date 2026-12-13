@@ -105,7 +105,7 @@ afterEach(() => cleanupSession(session));
 
 ```
 BEFORE adding any method to production class:
-  Ask: "Is this only used by tests?"
+  Ask: "Is this only used by tests?" (the same applies to HTTP control routes)
 
   IF yes:
     STOP - Don't add it
@@ -257,7 +257,7 @@ For state machines, the contract table usually covers:
 - conflict behavior;
 - replay behavior.
 
-Do this only when the fixture/model/test double replaces a production state-changing component. Simple value builders, static response objects, and pure stubs do not need a contract suite unless they encode state-changing behavior.
+Do this only when the fixture/model/test double replaces a production state-changing component. Simple value builders, static response objects, and pure stubs do not need a contract suite unless they encode state-changing behavior. A builder that writes persistent state directly to a test database is not a simple value builder: tie each kind of state to the product's own operations as described in [End-to-end suites](e2e-suites.md#prepare-state-outside-the-path-under-test).
 
 ### Gate Function
 
