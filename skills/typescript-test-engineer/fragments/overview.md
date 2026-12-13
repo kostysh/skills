@@ -39,7 +39,7 @@ This skill does not define framework, platform, security, money, persistence, or
 3. For specified or implied forbidden behavior, plan negative/fail-closed tests from `references/testing.md`; for security-sensitive code, treat missing negative tests as a test gap.
 4. For side-effecting/state-changing behavior, list applicable failure modes from the negative matrix in `references/testing.md`; mark irrelevant rows `N/A` with a reason.
 5. For replay/rate-limit regression tests, name the targeted risk or failure mode and make the exercised scenario or assertions prove that exact risk; a prose label alone is not coverage.
-6. Use Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup where relevant.
+6. Use Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup.
 7. Run repository-native checks for the selected contour and inspect failures, warnings, stderr, skips, hangs, and coverage differences.
 
 ## Confidence contours
@@ -64,7 +64,7 @@ Add repeated shuffle, soak, or nightly stability contours only when the reposito
 
 - Fix warnings introduced by the current change. For pre-existing or upstream-blocked warnings, record the exact warning, ownership, blocker, and next evidence instead of silently broadening the mutation scope.
 - Use the repository coverage command when it exists.
-- When normal tests pass but coverage fails, diagnose by rerunning the exact coverage command, comparing flags and environment, and isolating under instrumentation. Recommend the root-cause fix without editing; only an explicitly authorized implementation may apply it before changing thresholds or timeouts.
+- When normal tests pass but coverage fails, rerun the exact coverage command, compare flags and environment, and isolate under instrumentation. Recommend the root-cause fix without editing; only an explicitly authorized implementation may apply it before changing thresholds or timeouts.
 - After diagnosis, when timeout changes are explicitly authorized and justified by the environment, centralize integration timeouts in runner configuration or repository scripts; never use increases or retries to hide a race, unresolved async work, open handles, or long polling.
 
 ## TDD opt-in

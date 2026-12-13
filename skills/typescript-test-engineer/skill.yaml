@@ -302,7 +302,7 @@ sections:
       text: "Use explicit user decisions, accepted specifications or acceptance criteria, and repository contracts as behavior authority in that order. Treat current implementation and existing tests as evidence, not authority when sources conflict. Inspect callers and sources first, then return blocked or limited rather than inventing expected behavior."
     - id: "protected-tests"
       title: "Protected tests"
-      text: "Do not edit a test or its inputs when the repository freezes them or assigns them to another author, even to make a suite pass. When a protected assertion conflicts with the accepted specification, record the test, the clause, and the conflict where the repository requires, continue the independent work, and report the remaining failure to the owner."
+      text: "Without the owner's authorization, do not edit a test or its inputs that the repository freezes or assigns to another author, even to make a suite pass. When a protected assertion conflicts with the accepted specification, record the test, the clause, and the conflict where the repository requires, continue the independent work, and report the remaining failure to the owner."
     - id: "completion-evidence"
       title: "Completion evidence"
       text: "When reporting completion, name the relevant test, coverage, or CI validation commands that ran; state whether warnings and stderr were clean or documented; and call out any check that could not run with the exact blocker and next-best evidence. Do not imply completion while required validation is missing or still failing."

@@ -170,7 +170,7 @@ Notes:
 - Scope: runtime or deployed behavior in the repository's formal harness.
 - Read [End-to-end suites](e2e-suites.md) for scenario scope, state preparation, browser readiness, time-limit failures and suite cost.
 - Assert through public surfaces: HTTP responses, the screen and fresh reads. This limits assertions; it does not require preparing state through the product.
-- Isolate ports/resources; clean up processes and temp data.
+- Isolate ports/resources and keep concurrency within what the shared environment supports; clean up processes and temp data.
 - Use test-only bindings/secrets; avoid production credentials.
 - Avoid mocks in E2E; use real external systems or dedicated test instances/sandboxes with deterministic data.
 - For edge runtimes, distinguish local dev harness behavior from deployed runtime; verify both when it matters.
@@ -386,13 +386,13 @@ A new timeout wrapper around every await is unnecessary. A timeout reports missi
 completion, not readiness, and does not itself stop work.
 
 Register owned cleanup before fallible actions, using hooks or `try/finally`.
-Handle participant rejections promptly. On success, failure, or cancellation,
+Attach rejection handling to every participant when it starts, not at cleanup. On success, failure, or cancellation,
 release barriers and request cancellation through supported APIs, including
 resource closure if that is how the resource stops work. Await all started work
 and finish disposing its clients, servers, connections, or processes in the
 resource's supported lifecycle order.
 `Promise.all` with early rejection and `Promise.race` do not cancel other
-participants; `Promise.allSettled` observes them but cannot unblock a deferred.
+participants or a pending deadline timer; `Promise.allSettled` observes them but cannot unblock a deferred.
 Settle or cancel every owned deferred and listener wait so it can terminate;
 do not leave hidden unhandled rejections. Restore clocks, mocks, listeners and
 globals even if assertions fail. Keep shared clock/global replacements away from

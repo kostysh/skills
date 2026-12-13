@@ -8,7 +8,7 @@ description: Design, implement, review, and diagnose TypeScript tests for Node,
 metadata:
   source-version: 0.1.13
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: f39639286fce4d11dfd2d53c1e5fccc1dfd085f586d656b691e8b5a5fe631089
+  skillforge-source-hash: c47cb64257027ad5c5e472c01e25f918ed55b8d56e433ff5c0901952e8ad9267
 ---
 
 # typescript-test-engineer
@@ -80,7 +80,7 @@ This skill does not define framework, platform, security, money, persistence, or
 3. For specified or implied forbidden behavior, plan negative/fail-closed tests from `references/testing.md`; for security-sensitive code, treat missing negative tests as a test gap.
 4. For side-effecting/state-changing behavior, list applicable failure modes from the negative matrix in `references/testing.md`; mark irrelevant rows `N/A` with a reason.
 5. For replay/rate-limit regression tests, name the targeted risk or failure mode and make the exercised scenario or assertions prove that exact risk; a prose label alone is not coverage.
-6. Use Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup where relevant.
+6. Use Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup.
 7. Run repository-native checks for the selected contour and inspect failures, warnings, stderr, skips, hangs, and coverage differences.
 
 ## Confidence contours
@@ -105,7 +105,7 @@ Add repeated shuffle, soak, or nightly stability contours only when the reposito
 
 - Fix warnings introduced by the current change. For pre-existing or upstream-blocked warnings, record the exact warning, ownership, blocker, and next evidence instead of silently broadening the mutation scope.
 - Use the repository coverage command when it exists.
-- When normal tests pass but coverage fails, diagnose by rerunning the exact coverage command, comparing flags and environment, and isolating under instrumentation. Recommend the root-cause fix without editing; only an explicitly authorized implementation may apply it before changing thresholds or timeouts.
+- When normal tests pass but coverage fails, rerun the exact coverage command, compare flags and environment, and isolate under instrumentation. Recommend the root-cause fix without editing; only an explicitly authorized implementation may apply it before changing thresholds or timeouts.
 - After diagnosis, when timeout changes are explicitly authorized and justified by the environment, centralize integration timeouts in runner configuration or repository scripts; never use increases or retries to hide a race, unresolved async work, open handles, or long polling.
 
 ## TDD opt-in
@@ -196,7 +196,7 @@ Classify every task as design, implementation, review, or diagnose. Design retur
 Use explicit user decisions, accepted specifications or acceptance criteria, and repository contracts as behavior authority in that order. Treat current implementation and existing tests as evidence, not authority when sources conflict. Inspect callers and sources first, then return blocked or limited rather than inventing expected behavior.
 
 ### Protected tests
-Do not edit a test or its inputs when the repository freezes them or assigns them to another author, even to make a suite pass. When a protected assertion conflicts with the accepted specification, record the test, the clause, and the conflict where the repository requires, continue the independent work, and report the remaining failure to the owner.
+Without the owner's authorization, do not edit a test or its inputs that the repository freezes or assigns to another author, even to make a suite pass. When a protected assertion conflicts with the accepted specification, record the test, the clause, and the conflict where the repository requires, continue the independent work, and report the remaining failure to the owner.
 
 ### Completion evidence
 When reporting completion, name the relevant test, coverage, or CI validation commands that ran; state whether warnings and stderr were clean or documented; and call out any check that could not run with the exact blocker and next-best evidence. Do not imply completion while required validation is missing or still failing.
