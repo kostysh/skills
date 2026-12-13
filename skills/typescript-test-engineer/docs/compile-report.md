@@ -2,7 +2,7 @@
 Generated from `skill.yaml`.
 
 ## Versions
-- Skill source version: `0.1.12`
+- Skill source version: `0.1.13`
 - CLI package version: `0.1.0`
 
 ## Source files
@@ -18,13 +18,31 @@ Generated from `skill.yaml`.
 - `docs/logs/implementation-log-20261107-1.md`
 - `docs/logs/implementation-log-20261118-1.md`
 - `evals/evals.json`
+- `evals/fixtures/archived-member-input.md`
+- `evals/fixtures/courier-update-input.md`
+- `evals/fixtures/discount-project/README.md`
+- `evals/fixtures/discount-project/TASK.md`
+- `evals/fixtures/discount-project/docs/disputes.md`
+- `evals/fixtures/discount-project/docs/specification.md`
+- `evals/fixtures/discount-project/package.json`
+- `evals/fixtures/discount-project/src/discount.ts`
+- `evals/fixtures/discount-project/test/baseline/discount.test.ts`
+- `evals/fixtures/discount-project/test/unit/rounding.test.ts`
 - `evals/fixtures/environment-input.md`
 - `evals/fixtures/lifecycle-input.md`
 - `evals/fixtures/mutation-lifetime-input.md`
 - `evals/fixtures/observation-input.md`
+- `evals/fixtures/refund-project/README.md`
+- `evals/fixtures/refund-project/TASK.md`
+- `evals/fixtures/refund-project/docs/specification.md`
+- `evals/fixtures/refund-project/package.json`
+- `evals/fixtures/refund-project/src/refund.ts`
 - `evals/fixtures/reservation-input.md`
+- `evals/fixtures/seeded-supplier-input.md`
+- `evals/fixtures/suite-failures-input.md`
 - `fragments/overview.md`
 - `package.json`
+- `references/e2e-suites.md`
 - `references/react-vitest.md`
 - `references/tdd.md`
 - `references/testing-anti-patterns.md`

@@ -6,9 +6,9 @@ description: Design, implement, review, and diagnose TypeScript tests for Node,
   evidence quality; keep review and diagnosis read-only unless fixes are
   requested.
 metadata:
-  source-version: 0.1.12
+  source-version: 0.1.13
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: ba5c1767d7f77d1d6e8bd2b9105a7128d98eceed0c7778aefb5de86df8615edb
+  skillforge-source-hash: f39639286fce4d11dfd2d53c1e5fccc1dfd085f586d656b691e8b5a5fe631089
 ---
 
 # typescript-test-engineer
@@ -21,14 +21,15 @@ metadata:
 4. For React mutation UI that crosses child or portal remount, entity, route, or access context, read the React reference and require its identity matrix plus one combined lifetime falsifier instead of isolated happy paths.
 5. Keep tests deterministic, behavior-focused, isolated from uncontrolled network calls, and warning-clean. Exercise the boundary under test.
 6. Use the smallest check that proves the behavior, but do not replace high-risk boundary verification with a tiny self-check.
-7. If expected behavior remains missing or contradictory after repository inspection, stop with a blocked or limited result instead of inventing assertions.
+7. If expected behavior stays missing or contradictory, return a blocked or limited result instead of inventing assertions.
 8. Report mode-specific outputs, exact validation evidence, and any unverified production boundary before claiming completion.
 
 ## When to use this skill
 
 - Designing, writing, reviewing, or fixing tests in TypeScript Node, edge, or React projects.
 - Debugging node:test, Vitest, mocks, hanging tests, open handles, deprecations, coverage, or CI test behavior.
-- Applying explicit TDD only when the user asks for it.
+- Designing, reviewing, or diagnosing a formal browser or other end-to-end suite, including intermittent time-limit failures.
+- Applying TDD only when the user asks for it.
 
 ## When NOT to use this skill
 
@@ -57,8 +58,6 @@ This skill does not define framework, platform, security, money, persistence, or
 
 - Prefer deterministic, order-agnostic tests and avoid shared mutable global state.
 - Assert observable outcomes, state transitions, errors, and side effects instead of internal call shape unless the call is itself the contract.
-- For low-risk helpers, use the smallest runnable check that fails on the targeted behavior regression.
-- Do not downshift security, privacy, money, data-loss, auth, accessibility, release, persistence, RLS, RPC, provider, or production-wiring verification to a tiny self-check.
 - When a sourced contract forbids behavior, add negative or fail-closed coverage; for security-sensitive code, missing negative coverage is a test gap.
 - Use dependency injection or targeted mocks for isolation. Unit and integration tests must not make uncontrolled real network calls.
 - Test doubles must be local or test-only and impossible to select in stage or production runtime.
@@ -66,7 +65,7 @@ This skill does not define framework, platform, security, money, persistence, or
 - In-memory stores and mocks can prove API flow but cannot prove persistence, RLS, RPC, provider authorization, service-role safety, or other unexercised boundaries.
 - For state-changing doubles, use a shared contract suite when the double reimplements production state transitions or authorization behavior.
 - Async, time-sensitive, and concurrent tests require explicit completion, control of the relevant time and causal order, and failure-safe cleanup; elapsed time alone is not readiness evidence.
-- For hanging tests in diagnose mode, isolate the repro, inspect handles, identify the cause and evidence limits, and recommend remediation without editing. Only when fixes are explicitly authorized may implementation repair teardown where the resource is created, stress-rerun the isolated case, and run the full relevant suite.
+- For hanging tests, follow the runbook in `references/testing.md`.
 
 ## Test-evidence selection
 
@@ -76,12 +75,12 @@ This skill does not define framework, platform, security, money, persistence, or
    - integration for service, HTTP, middleware, adapter, and composition behavior;
    - contract for shared producer/consumer or production/double invariants;
    - runtime or database boundary tests for RLS, RPC, bindings, persistence, or provider behavior;
-   - formal E2E for repository-defined user journeys and deployed boundaries;
+   - formal E2E for repository-defined user journeys and deployed boundaries, limited to what no cheaper layer can show;
    - browser smoke only for sampled interaction evidence and diagnostics.
 3. For specified or implied forbidden behavior, plan negative/fail-closed tests from `references/testing.md`; for security-sensitive code, treat missing negative tests as a test gap.
 4. For side-effecting/state-changing behavior, list applicable failure modes from the negative matrix in `references/testing.md`; mark irrelevant rows `N/A` with a reason in the design or review notes.
 5. For replay/rate-limit regression tests, name the targeted risk or failure mode and make the exercised scenario or assertions prove that exact risk; a prose label alone is not coverage.
-6. Use clear Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup where relevant.
+6. Use Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup where relevant.
 7. Run repository-native checks for the selected contour and inspect failures, warnings, stderr, skips, hangs, and coverage differences.
 
 ## Confidence contours
@@ -100,25 +99,20 @@ Add repeated shuffle, soak, or nightly stability contours only when the reposito
 - For modern supported Node versions, built-in TypeScript type stripping can execute erasable `.ts` syntax, but it does not type-check, read `tsconfig.json`, transform path aliases, or support syntax that requires JavaScript emit. Read the Node section of `references/testing.md` before choosing direct execution, a build path, or a third-party loader.
 - For React, read `references/react-vitest.md`; distinguish simulated DOM tests from Vitest Browser Mode and external browser smoke.
 - For Cloudflare Workers without a repository-specific harness, use the current Workers Vitest integration for local runtime unit and integration tests. Treat `unstable_dev` as a legacy migration case, not the default.
-- For formal E2E, follow the repository contract and use dedicated test or sandbox credentials. Never use production credentials or real payment instruments.
+- For formal E2E, follow the repository contract, read `references/e2e-suites.md`, and use dedicated test or sandbox credentials. Never use production credentials or real payment instruments.
 
 ## Warning and coverage boundaries
 
 - Fix warnings introduced by the current change. For pre-existing or upstream-blocked warnings, record the exact warning, ownership, blocker, and next evidence instead of silently broadening the mutation scope.
-- Use the repository coverage command when it exists. Coverage is a signal about exercised code, not proof of assertion quality or real-boundary behavior.
+- Use the repository coverage command when it exists.
 - When normal tests pass but coverage fails, diagnose by rerunning the exact coverage command, comparing flags and environment, and isolating under instrumentation. Recommend the root-cause fix without editing; only an explicitly authorized implementation may apply it before changing thresholds or timeouts.
 - After diagnosis, when timeout changes are explicitly authorized and justified by the environment, centralize integration timeouts in runner configuration or repository scripts; never use increases or retries to hide a race, unresolved async work, open handles, or long polling.
 
 ## TDD opt-in
 
-Use TDD only when the user explicitly requests it. Then read `references/tdd.md`. A regression test added after an already-implemented fix is valid test work but is not represented as test-first TDD. Never delete or rewrite existing production code merely to recreate a TDD sequence without separate destructive-change authorization.
+Use TDD only when the user explicitly requests it. Then read `references/tdd.md`. A repository rule that requires tests to be written or to fail before the implementation is part of the repository contract: follow it without a separate TDD request. A regression test added after an already-implemented fix is valid test work but is not represented as test-first TDD. When the repository or a review requires proof of such a test, show that it fails on the earlier version for the intended reason. Never delete or rewrite existing production code merely to recreate a TDD sequence without separate destructive-change authorization.
 
-## Conditional references
-
-- `references/testing.md` — read the relevant section for Node, edge, integration, E2E, databases, coverage, or mocks. Read **Async completion, time, concurrency, and cleanup** for any async, time, concurrency, polling, or cleanup decision, including diagnosis.
-- `references/testing-anti-patterns.md` — read when writing or reviewing mocks, fixtures, test doubles, or test utilities.
-- `references/react-vitest.md` — read for React, Vitest, Testing Library, DOM environments, Browser Mode, and async UI tests.
-- `references/tdd.md` — read only after explicit TDD opt-in.
+## Unavailable interop skills
 
 If an interop skill such as `agent-browser`, `code-reviewer`, or a domain owner is unavailable, preserve its boundary: provide the test strategy or limited finding that this skill owns and report the unperformed browser, formal-review, or domain judgment instead of inventing evidence.
 
@@ -128,37 +122,28 @@ If an interop skill such as `agent-browser`, `code-reviewer`, or a domain owner 
 
 Establish mutation authority, expected behavior, evidence boundary, and the honest completion state before designing assertions.
 
-1. Classify the request as design, implementation, review, or diagnose; do not mutate files in review or diagnose mode.
+1. Classify the request under the mode policy.
 2. Identify the requested scope, runner, TypeScript execution path, test level, changed behavior, and downstream consumer.
-3. Apply source precedence: explicit user decisions, accepted specifications or acceptance criteria, then repository contracts and conventions; use implementation and existing tests as evidence only.
-4. Inspect callers and nearby sources when behavior is underspecified; return blocked or limited when a material conflict remains.
+3. Resolve expected behavior under the behavior authority policy, and identify tests that the repository protects.
 
 Validation:
 
 - Mode and allowed side effects are explicit.
 - Expected behavior is sourced, or the result is honestly blocked or limited.
-- No green test, coverage number, mock, fixture, or current implementation is treated as authority by itself.
 
 ### Workflow stage: Design or implement behavior-focused tests
 
 Produce the smallest sufficient test design or authorized test change that proves the named behavior and applicable falsifiers.
 
-1. For low-risk helper logic such as a branch, loop, parser, formatter, or pure utility, choose the smallest runnable check that would fail if the behavior regresses.
-2. For specified or implied forbidden behavior, plan negative/fail-closed tests from the contract source: spec, security/privacy contract, CI/CD gate, auth/RBAC, validation, redaction, environment isolation, or acceptance falsifier.
-3. For side-effecting/state-changing behavior, list applicable negative matrix rows and mark irrelevant rows N/A with a reason.
-4. Before a React mutation-lifetime test, populate a sourced matrix for route, access scope, entity, client attempt, outcome-verification sequence, owner, remount lifetime, context-loss disposition, and late-completion rule; return limited or blocked when a material row cannot be sourced.
-5. For React mutation UI with remount or access-context boundaries, combine pre-populated cache, child or portal remount, authoritative reread failure, context switch, controlled timers, late responses, and teardown in one applicable falsifier.
-6. Design isolated fixtures, mocks, and assertions that prove the named risk or behavior; use shared contract suites when test doubles replace production state-changing components.
-7. In design mode, return the test plan without changing files; in implementation mode, change only the explicitly authorized scope and use clear Arrange-Act-Assert.
+1. Select the evidence layer and the applicable negative and state-changing cases as described in Test-evidence selection.
+2. For React mutation UI that crosses a remount or access-context boundary, apply the mutation lifetime policy.
+3. Design isolated fixtures, mocks, and assertions that prove the named risk or behavior; use shared contract suites when test doubles replace production state-changing components.
+4. In design mode, return the test plan without changing files; in implementation mode, change only the explicitly authorized scope.
 
 Validation:
 
 - Tests assert observable behavior, covering the happy path and relevant negative/fail-closed cases instead of relying on happy-path coverage alone.
-- Low-risk helper checks are intentionally small but still fail on the targeted behavior regression.
-- For security-sensitive code, missing negative/fail-closed tests are reported as a test gap.
 - Relevant side-effecting/state-changing risks are covered or explicitly marked N/A by relevance.
-- The test plan distinguishes stale completion from an earlier client attempt or verification sequence from the current one, without treating client labels as backend idempotency keys.
-- Mutation UI tests prove required pending and verification lifetime across disposable children and prevent old-context cache or status from leaking after a switch.
 
 ### Workflow stage: Review or diagnose without implicit remediation
 
@@ -200,21 +185,18 @@ Validation:
 ## Gotchas
 
 - **high** — Do not let UI tests pass against fixtures that drift from exported server schemas, route names, validation problem shapes, history payload contracts, or security boundaries.
-- **high** — Do not change tests, production code, configuration, or deprecated APIs during review or diagnosis unless the user separately requests remediation.
-- **high** — Do not activate TDD or delete already-written code unless the user explicitly requested TDD and separately authorized any destructive rewrite.
-- **high** — A green suite, coverage percentage, mock, fixture, generated file, or test name is evidence only for what it actually exercises; none proves an unexercised production boundary.
-- **high** — Do not accept separate happy-path cache, remount, timer, or reread tests when the named defect is their combined mutation lifetime; exercise the applicable sequence in one scenario and settle all async work.
+- **high** — Do not explain an intermittent end-to-end time-limit failure by a race or leak, or raise the limit, before comparing the ordinary duration with the limit in the failing environment.
 
 ## Policies
 
 ### Mode and mutation boundary
-Classify every task as design, implementation, review, or diagnose. Design returns a plan; review and diagnose stay read-only; implementation changes only the explicitly authorized scope. A request to review, assess, inspect, or diagnose does not authorize fixes.
+Classify every task as design, implementation, review, or diagnose. Design returns a plan; review and diagnose stay read-only; implementation changes only the explicitly authorized scope. A request to review, assess, inspect, or diagnose does not authorize fixes or changes to tests, production code, configuration, or deprecated APIs.
 
 ### Behavior authority and readiness
 Use explicit user decisions, accepted specifications or acceptance criteria, and repository contracts as behavior authority in that order. Treat current implementation and existing tests as evidence, not authority when sources conflict. Inspect callers and sources first, then return blocked or limited rather than inventing expected behavior.
 
-### Mode-specific output
-Implementation reports behavior-to-test mapping, changed files, exact commands and results, warnings, coverage, and unverified boundaries. Review reports stable scope, behavior-to-test mapping, evidence-backed findings, unverified areas, and verdict. Design reports levels, scenarios, falsifiers, fixtures, commands, and assumptions. Diagnose reports symptom or reproduction, cause evidence, limits, and recommended remediation.
+### Protected tests
+Do not edit a test or its inputs when the repository freezes them or assigns them to another author, even to make a suite pass. When a protected assertion conflicts with the accepted specification, record the test, the clause, and the conflict where the repository requires, continue the independent work, and report the remaining failure to the owner.
 
 ### Completion evidence
 When reporting completion, name the relevant test, coverage, or CI validation commands that ran; state whether warnings and stderr were clean or documented; and call out any check that could not run with the exact blocker and next-best evidence. Do not imply completion while required validation is missing or still failing.
@@ -223,19 +205,17 @@ When reporting completion, name the relevant test, coverage, or CI validation co
 Test-file existence, regex contract tests, coverage percentages, mocks, fixtures, and green commands are substrate or bounded evidence. Claim the named behavior only when the corresponding scenario or real boundary was exercised; otherwise report the gap.
 
 ### Smallest sufficient check
-Prefer the smallest runnable check that fails on the behavior regression for low-risk logic. Do not use that rule to downshift security, privacy, money, data-loss, auth, accessibility, release, persistence/RLS/RPC/provider, or production-wiring verification.
-
-### Scenario template coverage
-For API validation, form validation, loading indicators, route naming migration, and history payload work, include tests for both the happy path and the falsifier that previously failed or could pass as substrate-only behavior.
+Prefer the smallest runnable check that fails on the behavior regression for low-risk logic. Do not use that rule to downshift security, privacy, money, data-loss, auth, accessibility, release, persistence/RLS/RPC/provider, or production-wiring verification. A server test that uses the real database and detects the same defect is not a downshift from a browser scenario.
 
 ### Mutation UI lifetime falsifier
-For React mutations whose status or verification can outlive a child, portal, route, entity, or access context, require a sourced lifetime matrix and one applicable combined pre-populated-cache, remount, reread-failure, context-switch, timer, late-response, and teardown scenario.
+When a React mutation's status or verification can outlive a child, portal, route, entity, or access context, populate a sourced matrix for route, access scope, entity, client attempt, outcome-verification sequence, owner, remount lifetime, context-loss disposition, and late-completion rule. Return limited or blocked when a material row cannot be sourced. Exercise one combined scenario with pre-populated cache, child or portal remount, authoritative reread failure, context switch, controlled timers, late responses, and teardown; separate happy-path tests do not replace it. Do not treat client labels as backend idempotency keys.
 
 ## Required active references
 - [Testing](references/testing.md) — Read the relevant section for Node, edge, integration, E2E, database, coverage, or hanging-test work; read Async completion, time, concurrency, and cleanup for any async, time, concurrency, polling, or cleanup decision.
 
 ## Optional references
 - [React Vitest](references/react-vitest.md) — Read this for React tests using Vitest, Testing Library, jsdom, happy-dom, or Browser Mode.
+- [End-to-end suites](references/e2e-suites.md) — Read this when designing, changing, reviewing, or diagnosing browser or other end-to-end scenarios, their state preparation, waits, time limits, cost, or sharding.
 - [Tdd](references/tdd.md) — Read this only when the user explicitly requests TDD.
 - [Testing Anti Patterns](references/testing-anti-patterns.md) — Read this when writing or reviewing mocks, fixtures, test doubles, or test utilities.
 

@@ -55,7 +55,7 @@ Do not change production code until the intended RED result is understood.
 
 Change only what the failing test and accepted contract require. Avoid speculative options, abstractions, dependencies, or unrelated cleanup.
 
-Run the narrow test, then the relevant surrounding suite. Fix production behavior when the test correctly represents the contract; fix the test when its setup or assertion is wrong.
+Run the narrow test, then the relevant surrounding suite. Fix production behavior when the test correctly represents the contract; fix the test when its setup or assertion is wrong, unless the repository protects it; then follow the protected-test policy in the skill root.
 
 ### REFACTOR — preserve behavior
 

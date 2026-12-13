@@ -151,7 +151,7 @@ Notes:
 
 ## Patterns
 - Unit tests: pure helpers (env parsing, redaction, small utilities).
-- Unit tests for error-mapping helpers are mandatory when logic branches on status/problem codes (do not rely only on integration tests for these paths).
+- Error-mapping helpers that branch on status/problem codes: cover each branch at the cheapest level that observes the mapped result. Add a unit test for a branch that integration tests do not reach.
 - Integration: for API flow, use a local app factory or HTTP harness with test config and isolated deps; retain the real boundary when its invariant is the claim.
 - Edge runtime tests: use the repository harness. For Cloudflare Workers without one, prefer the current Workers Vitest integration for local runtime unit and integration tests.
 - Formal E2E: use the repository-defined deployed or black-box harness; do not relabel a local runtime integration test as deployed E2E.
@@ -168,10 +168,10 @@ Notes:
 
 ## E2E test specifics
 - Scope: runtime or deployed behavior in the repository's formal harness.
-- Treat it as a black box: assert only via HTTP and responses, not internal internals.
-- Keep concurrency low and isolate ports/resources; clean up processes and temp data.
+- Read [End-to-end suites](e2e-suites.md) for scenario scope, state preparation, browser readiness, time-limit failures and suite cost.
+- Assert through public surfaces: HTTP responses, the screen and fresh reads. This limits assertions; it does not require preparing state through the product.
+- Isolate ports/resources; clean up processes and temp data.
 - Use test-only bindings/secrets; avoid production credentials.
-- Prefer a small number of high-signal scenarios over many brittle ones.
 - Avoid mocks in E2E; use real external systems or dedicated test instances/sandboxes with deterministic data.
 - For edge runtimes, distinguish local dev harness behavior from deployed runtime; verify both when it matters.
 - For Cloudflare Workers without a project harness, use `@cloudflare/vitest-plugin` for local runtime tests. Check its Vitest peer range against the project runner. Keep a working `@cloudflare/vitest-pool-workers` harness on a compatible Vitest version unless migration is requested. Treat `unstable_dev` only as a legacy migration case. [Cloudflare setup](https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/).
@@ -252,8 +252,8 @@ describe("GET /v1/profile", () => {
 
 ## Result interpretation
 - A failing test should point to the observable behavior that regressed. If the name is unclear, rename it.
-- Assertion errors: read the expected vs actual diff first; fix the behavior or the assertion, not both.
-- Timeouts/hangs: first inspect missed completion signals, subscription order, lock/barrier cycles, frozen deadlines, shared state, and leaked resources. Preserve timers/IO that own the tested invariant. Only after diagnosis may an authorized environment-based adjustment centralize runner-level timeouts; a larger timeout or retry does not fix a race or leak. Use per-test overrides only as rare exceptions with rationale.
+- Assertion errors: read the expected vs actual diff first; fix the behavior or the assertion, not both. Leave protected tests unchanged and follow the protected-test policy in the skill root.
+- Timeouts/hangs: first inspect missed completion signals, subscription order, lock/barrier cycles, frozen deadlines, shared state, and leaked resources. Preserve timers/IO that own the tested invariant. Only after diagnosis may an authorized environment-based adjustment centralize runner-level timeouts; a larger timeout or retry does not fix a race or leak. Use per-test overrides only as rare exceptions with rationale, and never for one scenario of an end-to-end suite. For end-to-end time-limit failures, start with [the margin check](e2e-suites.md#diagnose-time-limit-failures).
 - Skips/TODOs: use sparingly; always leave a short reason in the test name or comment.
 
 ## Async completion, time, concurrency, and cleanup

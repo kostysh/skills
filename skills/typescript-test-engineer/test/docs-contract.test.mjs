@@ -43,9 +43,7 @@ test('hanging-test guidance preserves diagnose-only read-only behavior across re
   const react = await readSkillFile('references/react-vitest.md');
   const antiPatterns = await readSkillFile('references/testing-anti-patterns.md');
 
-  assert.match(skill, /For hanging tests in diagnose mode/);
-  assert.match(skill, /recommend remediation without editing/);
-  assert.match(skill, /Only when fixes are explicitly authorized/);
+  assert.match(skill, /For hanging tests, follow the runbook in `references\/testing\.md`/);
   assert.match(skill, /Recommend the root-cause fix without editing/);
   assert.match(skill, /only an explicitly authorized implementation may apply it/);
   assert.doesNotMatch(
@@ -68,14 +66,10 @@ test('skill defines behavior authority and blocked readiness instead of implemen
 
   assert.match(
     skill,
-    /explicit user decisions, accepted specifications or acceptance criteria, then repository contracts/,
+    /explicit user decisions, accepted specifications or acceptance criteria, and repository contracts as behavior authority in that order/,
   );
-  assert.match(skill, /implementation and existing tests as evidence only/);
+  assert.match(skill, /Treat current implementation and existing tests as evidence, not authority/);
   assert.match(skill, /return blocked or limited/);
-  assert.match(
-    skill,
-    /No green test, coverage number, mock, fixture, or current implementation is treated as authority by itself/,
-  );
 });
 
 test('skill publishes decision-complete outputs for every mode', async () => {
@@ -219,6 +213,48 @@ test('UI metadata matches the activation contract', async () => {
   assert.match(metadata, /display_name: "TypeScript Test Engineer"/);
   assert.match(metadata, /short_description: "Design, review, and debug TypeScript tests"/);
   assert.match(metadata, /default_prompt: "Use \$typescript-test-engineer/);
+});
+
+test('end-to-end guidance is conditional and its internal links resolve', async () => {
+  const skill = await readSkillFile('SKILL.md');
+  const suites = await readSkillFile('references/e2e-suites.md');
+  const testing = await readSkillFile('references/testing.md');
+  const optional = skill.split('## Optional references')[1];
+
+  assert.match(optional, /End-to-end suites.*references\/e2e-suites\.md/);
+  assert.match(testing, /\[End-to-end suites\]\(e2e-suites\.md\)/);
+
+  const references = ['testing', 'e2e-suites', 'testing-anti-patterns', 'react-vitest'];
+  const anchors = new Map();
+  for (const name of references) {
+    const headings = (await readSkillFile(`references/${name}.md`)).matchAll(/^#+ (.+)$/gm);
+    anchors.set(
+      `${name}.md`,
+      new Set(
+        [...headings].map(([, heading]) =>
+          heading.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s/g, '-'),
+        ),
+      ),
+    );
+  }
+  for (const name of references) {
+    const text = await readSkillFile(`references/${name}.md`);
+    for (const [, file, anchor] of text.matchAll(/\]\(([\w-]+\.md)#([^)]+)\)/g)) {
+      assert.ok(anchors.get(file)?.has(anchor), `${name}.md links to missing ${file}#${anchor}`);
+    }
+  }
+  assert.doesNotMatch(testing, /Prefer a small number of high-signal scenarios/);
+  assert.match(suites, /Do not\s+raise it for one scenario/);
+});
+
+test('protected tests and required failing runs keep their repository owner', async () => {
+  const skill = await readSkillFile('SKILL.md');
+  const testing = await readSkillFile('references/testing.md');
+  const tdd = await readSkillFile('references/tdd.md');
+
+  assert.match(skill, /### Protected tests/);
+  assert.match(skill, /follow it without a separate TDD request/);
+  for (const reference of [testing, tdd]) assert.match(reference, /protected-test policy in the skill root/);
 });
 
 test('structural checks cannot close a broader behavioral claim', async () => {
