@@ -39,7 +39,7 @@ This skill does not define framework, platform, security, money, persistence, or
 3. For specified or implied forbidden behavior, plan negative/fail-closed tests from `references/testing.md`; for security-sensitive code, treat missing negative tests as a test gap.
 4. For side-effecting/state-changing behavior, list applicable failure modes from the negative matrix in `references/testing.md`; mark irrelevant rows `N/A` with a reason.
 5. For replay/rate-limit regression tests, name the targeted risk or failure mode and make the exercised scenario or assertions prove that exact risk; a prose label alone is not coverage.
-6. Use Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup.
+6. Use Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup where relevant.
 7. Run repository-native checks for the selected contour and inspect failures, warnings, stderr, skips, hangs, and coverage differences.
 
 ## Confidence contours

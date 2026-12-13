@@ -334,6 +334,7 @@
    "round": 2,
    "case": 1,
    "version": "0.1.13",
+   "repeat": 2,
    "commit": "300de3db",
    "model": [
     "claude-sonnet-5-5"
@@ -355,6 +356,7 @@
    "round": 2,
    "case": 1,
    "version": "0.1.12",
+   "repeat": 2,
    "commit": "1b63d9bf",
    "model": [
     "claude-sonnet-5-5"
@@ -376,6 +378,7 @@
    "round": 2,
    "case": 1,
    "version": "0.1.12",
+   "repeat": 1,
    "commit": "1b63d9bf",
    "model": [
     "claude-sonnet-5-5"
@@ -397,6 +400,7 @@
    "round": 2,
    "case": 1,
    "version": "0.1.13",
+   "repeat": 1,
    "commit": "300de3db",
    "model": [
     "claude-sonnet-5-5"
@@ -418,6 +422,7 @@
    "round": 2,
    "case": 5,
    "version": "0.1.12",
+   "repeat": 2,
    "commit": "1b63d9bf",
    "model": [
     "claude-sonnet-5-5"
@@ -438,6 +443,7 @@
    "round": 2,
    "case": 5,
    "version": "0.1.13",
+   "repeat": 2,
    "commit": "300de3db",
    "model": [
     "claude-sonnet-5-5"
@@ -458,6 +464,7 @@
    "round": 2,
    "case": 5,
    "version": "0.1.12",
+   "repeat": 1,
    "commit": "1b63d9bf",
    "model": [
     "claude-sonnet-5-5"
@@ -478,6 +485,7 @@
    "round": 2,
    "case": 5,
    "version": "0.1.13",
+   "repeat": 1,
    "commit": "300de3db",
    "model": [
     "claude-sonnet-5-5"
@@ -498,6 +506,7 @@
    "round": 2,
    "case": 11,
    "version": "0.1.13",
+   "repeat": 2,
    "commit": "300de3db",
    "model": [
     "claude-sonnet-5-5"
@@ -518,6 +527,7 @@
    "round": 2,
    "case": 11,
    "version": "0.1.12",
+   "repeat": 2,
    "commit": "1b63d9bf",
    "model": [
     "claude-sonnet-5-5"
@@ -538,6 +548,7 @@
    "round": 2,
    "case": 11,
    "version": "0.1.13",
+   "repeat": 1,
    "commit": "300de3db",
    "model": [
     "claude-sonnet-5-5"
@@ -558,6 +569,7 @@
    "round": 2,
    "case": 11,
    "version": "0.1.12",
+   "repeat": 1,
    "commit": "1b63d9bf",
    "model": [
     "claude-sonnet-5-5"
@@ -578,6 +590,7 @@
    "round": 3,
    "case": 5,
    "version": "0.1.13",
+   "repeat": 1,
    "commit": "11756c2f",
    "model": [
     "claude-sonnet-5-5"
@@ -597,6 +610,7 @@
    "round": 3,
    "case": 5,
    "version": "0.1.13",
+   "repeat": 2,
    "commit": "11756c2f",
    "model": [
     "claude-sonnet-5-5"
