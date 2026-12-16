@@ -2,19 +2,25 @@
 Generated from `skill.yaml`.
 
 ## Versions
-- Skill source version: `0.1.1`
+- Skill source version: `0.2.1`
 
 ## Source files
 - `agents/openai.yaml`
 - `docs/README.md`
 - `docs/compounding-value.md`
 - `docs/logs/audit-20261216-1.json`
+- `docs/logs/audit-20261216-2.json`
 - `docs/logs/implementation-log-20261216-1.md`
+- `docs/logs/implementation-log-20261216-2.md`
 - `docs/logs/trials-20261216-1.md`
+- `docs/logs/trials-20261216-2.md`
+- `references/competitive-advantage.md`
+- `references/value-mechanisms.md`
 - `skill.yaml`
 
 ## Required references
-- none
+- `references/value-mechanisms.md`
+- `references/competitive-advantage.md`
 
 ## Warnings
 - none
