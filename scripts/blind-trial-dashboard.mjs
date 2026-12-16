@@ -32,11 +32,12 @@ function readCatalog() {
   return catalog;
 }
 
-function readRecords() {
+export function readRecords() {
   const patterns = [
     'docs/reviews/audit-metrics-*/history/*.json',
     '{docs/reviews,skills/*/docs/reviews}/**/{metrics,metrics-*,study}.json',
     'skills/*/docs/logs/audit-*.json',
+    'skills/*/docs/forward-tests/**/{forward-test-runs-*,study,metrics,metrics-*}.json',
   ];
   const records = new Map();
   for (const file of globSync(patterns, { cwd: root }).sort()) {

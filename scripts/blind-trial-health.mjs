@@ -49,7 +49,7 @@ export function assessSkill(version, studies, indexedReview) {
   for (const { doc } of studies) {
     const defect = doc.observation?.version === version && doc.observation.defects?.[0];
     if (defect) {
-      return assessment('Needs attention', 'Check the recorded defect and verify its repair.', {
+      return assessment('Needs attention', 'A defect was recorded after acceptance. See the audit history for any subsequent repair.', {
         doc, source: defect.source,
       });
     }

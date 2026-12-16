@@ -184,9 +184,12 @@
     "snapshot": "67eb46a3aa617e8bcf22a5d4733c283b8124f2b2"
   },
   "typescript-test-engineer": {
-    "version": "0.1.12",
-    "source": "docs/reviews/gpt-6-2/16/independent-audit.md",
-    "snapshot": "2d36a9880cf779a7f42ea7226dc78ee62ef85b3d"
+    "version": "0.1.13",
+    "source": "skills/typescript-test-engineer/docs/logs/implementation-log-20261213-2.md",
+    "study": "PR52-fix",
+    "variants": ["fix"],
+    "summary": "Both candidates carried version 0.1.13. The indicator reflects five findings recorded after the first acceptance. The independent re-audit passed the corrected candidate before release, with no open P1 or P2 findings.",
+    "snapshot": "bad69781f842edcf6f4eaf8e258f145be6a8bf70731e937c37c0abfeb1b75ab0"
   },
   "web-ui-reviewer": {
     "version": "0.2.7",
