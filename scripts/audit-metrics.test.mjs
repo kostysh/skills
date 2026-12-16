@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { analyzeStudies, summarize } from './audit-metrics.mjs';
-import { renderDashboard } from './blind-trial-dashboard.mjs';
+import { readRecords, renderDashboard } from './blind-trial-dashboard.mjs';
 import { assessSkill } from './blind-trial-health.mjs';
 
 const source = 'scripts/audit-metrics.test.mjs';
@@ -217,6 +217,24 @@ test('Исторические контрольные случаи через CL
   assert.match(fromHistory, /Исполнений 11, оценок 15, технических стартов 1/);
   assert.match(fromHistory, /b7c2c8[^\n]+FAIL/);
   assert.match(fromHistory, /3a6239[^\n]+b7c2c8[^\n]+PASS/);
+});
+
+test('Dashboard counts both forward-test records from PR 52 once', () => {
+  const skill = 'typescript-test-engineer';
+  const records = new Map(
+    [...readRecords()].filter(
+      ([doc]) => doc.skill === skill && ['PR52-original', 'PR52-fix'].includes(doc.study),
+    ),
+  );
+  assert.equal(records.size, 2);
+  const report = renderDashboard(new Map([[skill, '0.1.13']]), records);
+  assert.match(report, /forward-tests\/forward-test-runs-20261213-1\.json/);
+  assert.match(report, /forward-tests\/20261213-2\/study\.json/);
+  assert.match(report, /\| 22 \| 4 \| 3 \| 12 \| 1 \| 2 \|/);
+  assert.match(report, /8dfb6086\/1b63d9bf \| primary \| 8 \|/);
+  assert.match(report, /300de3db\/1b63d9bf \| diagnostic \| 6 \|/);
+  assert.match(report, /fix\/pr \| confirmation \| 7 \| 2 \| 0 \| 5 \|/);
+  assert.match(report, /fix\/pr \| confirmation \| 1 \| 0 \| 0 \| 1 \|/);
 });
 
 test('Catalog coverage distinguishes missing studies, insufficient pairs and reassessments', () => {

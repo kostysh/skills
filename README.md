@@ -48,6 +48,11 @@ Open a skill to read its scope and prerequisites. Some workflows require tools
 or connected services; the installer installs skill files, and you configure
 those tools separately.
 
+For a product review, ask `compounding-reviewer` what a new teammate could
+do better on their first task thanks to the team's previous work. See the
+[review method and worked example in Russian](skills/compounding-reviewer/docs/compounding-value.md)
+and the [blind trial results](docs/reviews/blind-trial-dashboard.md#compounding-reviewer).
+
 Retired skills are kept in [deprecated/](deprecated/). The
 [Pencil skill](deprecated/pencil-dev/SKILL.archived.md) was retired on
 2026-11-19. [web-ui-reviewer](deprecated/web-ui-reviewer/SKILL.archived.md) was
@@ -132,23 +137,28 @@ describes how to register incomplete pairs, repeated ratings and review times.
 The [pilot log](docs/reviews/implementation-log-20261119-1.md) links the
 registered tasks, original decisions and limits of the results.
 
-After a full catalog review, finalize the audit JSON records and any version
-bindings they need, then rebuild the dashboard from the repository root.
+The dashboard is a snapshot. To reflect a new or retired skill, a version
+change or a completed review, finalize the audit records and version bindings,
+then rebuild it from the repository root.
 
 ```sh
 node scripts/blind-trial-dashboard.mjs
 ```
 
 The command reads `skills/*/SKILL.md` and writes the linked dashboard in place.
-It collects audit-metrics study records named `metrics.json`, `metrics-*.json`
-or `study.json` under `docs/reviews/` and `skills/*/docs/reviews/`. It also reads
+It looks for `metrics.json`, `metrics-*.json` and `study.json` under
+`docs/reviews/`, `skills/*/docs/reviews/` and `skills/*/docs/forward-tests/`.
+In `forward-tests/` it also reads `forward-test-runs-*.json`. Other sources are
 `skills/*/docs/logs/audit-*.json` and `docs/reviews/audit-metrics-*/history/*.json`.
-A file can contain one study or an array of studies.
+A file can contain one study or an array of studies. Raw assignments in
+`study.json` without a study or series are skipped.
 
 In **Results by skill**, the indicator and linked health status apply to the
 current catalog version. An individual `PASS` closes the trials covered by
 that audit. An open audit decision, an outstanding check, or a failed trial
-outside an accepted audit still triggers **Recheck**. All original outcomes
+outside an accepted audit still triggers **Recheck**. A defect recorded after
+acceptance keeps **Needs attention** visible for that version, even if a later
+audit confirms a repair under the same version number. All original outcomes
 and diagnostic repeats remain in the comparison series and pair counts.
 
 The generator recognizes version labels in comparisons and audit snapshots,
