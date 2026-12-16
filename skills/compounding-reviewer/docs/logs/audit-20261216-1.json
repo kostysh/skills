@@ -1,0 +1,165 @@
+{
+  "skill": "compounding-reviewer",
+  "study": "20261216-1",
+  "base": "skills/compounding-reviewer/docs/logs",
+  "source": "trials-20261216-1.md",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "rubricSha256": "fc8a782aadc6c37e85434fe34e651090407e1ececed851bd449d18440f4e7cc8",
+  "runs": {
+    "desk_a": {
+      "task": "Выбор из каталога",
+      "variant": "catalog",
+      "source": "trials-20261216-1.md#a",
+      "inputSha256": "f89b78dbfb3ad3f1fd732a3f3fa24dead74565a457a440a864a57be5c07953fc",
+      "sha256": "5758b36d75b7538afddff12604d87af7b6a8b6717fa33f55d2c7f2f43fb78eba",
+      "ratings": {
+        "initial": {
+          "assessor": "package_review",
+          "rubric": "r1",
+          "packet": "initial",
+          "score": "PASS",
+          "source": "implementation-log-20261216-1.md#первый-аудит"
+        }
+      }
+    },
+    "desk_b": {
+      "task": "Повторный заказ",
+      "variant": "0.1.0",
+      "source": "trials-20261216-1.md#b",
+      "inputSha256": "16a9697864e0daef6d3d69b0b3769f3c873be810b32a23c785dbef6579f262a3",
+      "sha256": "2391b857a808fe2560fc264f2966802967a3ad844a5a36d168bf0d2dfe80fd90",
+      "ratings": {
+        "initial": {
+          "assessor": "package_review",
+          "rubric": "r1",
+          "packet": "initial",
+          "score": "PASS",
+          "source": "implementation-log-20261216-1.md#первый-аудит"
+        }
+      }
+    },
+    "desk_c": {
+      "task": "Передача опыта",
+      "variant": "0.1.0",
+      "source": "trials-20261216-1.md#c",
+      "inputSha256": "c0b305dbe84dbd182e5ed6a377b0f9a8cb8773f571902f07fcf26feb0ab8501e",
+      "sha256": "d7c3b3e57b525ee33b6d3d40201f348ae64b0c7619aee6725e8c00671388fad9",
+      "ratings": {
+        "initial": {
+          "assessor": "package_review",
+          "rubric": "r1",
+          "packet": "initial",
+          "score": "FAIL",
+          "source": "implementation-log-20261216-1.md#первый-аудит"
+        }
+      }
+    },
+    "desk_d": {
+      "task": "Срез кода",
+      "variant": "0.1.0",
+      "source": "trials-20261216-1.md#d",
+      "inputSha256": "c0a64e7c0dc9cf3da7f0035c36a96eb724170cf05d4a9a9e55db92ad02d393df",
+      "sha256": "ef4529538fe4edb5822430360ff2a04d5305f11ff8e108e865560c5d1ad5c750",
+      "ratings": {
+        "initial": {
+          "assessor": "package_review",
+          "rubric": "r1",
+          "packet": "initial",
+          "score": "PASS",
+          "source": "implementation-log-20261216-1.md#первый-аудит"
+        }
+      }
+    },
+    "desk_f": {
+      "task": "Передача опыта",
+      "variant": "0.1.1",
+      "source": "trials-20261216-1.md#c2",
+      "inputSha256": "c0b305dbe84dbd182e5ed6a377b0f9a8cb8773f571902f07fcf26feb0ab8501e",
+      "sha256": "c9baa4d7afaa38b5aece4dc74ca6418aa5a594aa2dd2228a4430654c27322d47",
+      "ratings": {
+        "followup": {
+          "assessor": "package_review",
+          "rubric": "r1",
+          "packet": "followup",
+          "score": "PASS",
+          "source": "implementation-log-20261216-1.md#повторный-аудит"
+        }
+      },
+      "repeatOf": "desk_c"
+    },
+    "desk_e": {
+      "task": "Размер истории",
+      "variant": "0.1.1",
+      "source": "trials-20261216-1.md#e",
+      "inputSha256": "f7de340709421c8f4939b053f96966ba492a7390d3b70f11981ffd9447d63dec",
+      "sha256": "d996f8137cddfeb89d185798d48a3548d66f246f8af5286c231b46049251eff5",
+      "ratings": {
+        "followup": {
+          "assessor": "package_review",
+          "rubric": "r2",
+          "packet": "followup",
+          "score": "PASS",
+          "source": "implementation-log-20261216-1.md#повторный-аудит"
+        }
+      }
+    }
+  },
+  "series": [],
+  "attempts": [
+    {
+      "id": "initial",
+      "order": 1,
+      "snapshot": "a50a7bd3bc459200d9367fb7f5cbad4cf0f40ee2140e212303c4056594521760",
+      "handed": "2026-12-16T18:50:11Z",
+      "started": "2026-12-16T18:50:30Z",
+      "decided": "2026-12-16T18:51:21Z",
+      "verdict": "FAIL",
+      "reviewer": "package_review",
+      "mode": "baseline",
+      "assurance": "independent",
+      "source": "implementation-log-20261216-1.md#первый-аудит",
+      "returned": {
+        "primary": "skill",
+        "finding": "P2-1",
+        "source": "implementation-log-20261216-1.md#первый-аудит"
+      }
+    },
+    {
+      "id": "followup",
+      "order": 2,
+      "snapshot": "1c3f9696a3c47a7af710572f4cc39cd829d416be4df979ab4dd56286c3bd2be0",
+      "handed": "2026-12-16T18:54:25Z",
+      "started": "2026-12-16T18:54:40Z",
+      "decided": "2026-12-16T18:54:56Z",
+      "verdict": "PASS",
+      "reviewer": "package_review",
+      "mode": "re-audit",
+      "assurance": "independent",
+      "source": "implementation-log-20261216-1.md#повторный-аудит"
+    }
+  ],
+  "packages": [
+    {
+      "version": "0.1.0",
+      "contentHash": "64641bbb4abaa34d18d705cd387f414643e1e4595a1a9ae24719994c0afad396",
+      "archiveSha256": "2b2308f37c6ca6f6dee0983fbec370fee1e2e400d1882c039bb9b819384a5319",
+      "catalogSelectionSha256": "7bc97c455cd0354e6140d2be9b3c22c5a67ff2f369c1abec15713b4dd80ae2f8"
+    },
+    {
+      "version": "0.1.1",
+      "contentHash": "85e731a9f7f59b1c92d74e0f7ef8b9977271061fd389bf1fca33700a4fc61acc",
+      "archiveSha256": "ef9cd7daee93fdc25df3e41160538eb08bd2e5f143011e7826b94856f8108555"
+    }
+  ],
+  "rubric2Sha256": "8a64104080c75537fde751a47a37f03e3cd84d7d89e99c87f14ae8a1cc968c0e",
+  "observation": {
+    "version": "0.1.1",
+    "accepted": "2026-12-16T18:54:56Z",
+    "released": null,
+    "through": "2026-12-16T18:54:56Z",
+    "systematic": false,
+    "defects": [],
+    "source": "implementation-log-20261216-1.md#повторный-аудит"
+  }
+}

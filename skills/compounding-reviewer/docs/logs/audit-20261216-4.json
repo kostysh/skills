@@ -1,0 +1,171 @@
+{
+  "skill": "compounding-reviewer",
+  "study": "20261216-4",
+  "base": "skills/compounding-reviewer/docs/logs",
+  "source": "trials-20261216-4.md",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "assigned": "2026-12-16T21:26:24.595277+00:00",
+  "rubricSha256": "4c6514288e940251af9a995083f1bd8343e9809cd67e58502246b66472634546",
+  "assessorRecordSha256": "e1d7f2ab9fd3e35d92faab2ac93094a3d66fc67b0a9bd4c3b2abc9a19e37c25f",
+  "runs": {
+    "h6": {
+      "task": "G",
+      "variant": "0.3.1",
+      "alias": "G74",
+      "source": "trials-20261216-4.md#h6",
+      "inputSha256": "a159989659c0d3711ee2bc5a40ac5a911cc4ccb5d3883258ded12ee198326f0b",
+      "sha256": "fe7d095dcc210c81cb468f8358ade4f81e066345ac18f253f7ecca49f5f99b15",
+      "ratings": {
+        "r": {
+          "assessor": "rate_v4",
+          "rubric": "R6",
+          "packet": "blind",
+          "score": "FAIL",
+          "source": "trials-20261216-4.md#оценки"
+        }
+      }
+    },
+    "p9": {
+      "task": "H",
+      "variant": "0.4.0",
+      "alias": "H71",
+      "source": "trials-20261216-4.md#p9",
+      "inputSha256": "38fd9e0e0afa44cce03f260916b179fb00f948c7e10ce9ed0ac8581ce3a048f5",
+      "sha256": "2c585faccbfcb65a51654453c9ff677ad88549bfa9e22c0523bc4a8d5dd6b84d",
+      "ratings": {
+        "r": {
+          "assessor": "rate_v4",
+          "rubric": "R6",
+          "packet": "blind",
+          "score": "PASS",
+          "source": "trials-20261216-4.md#оценки"
+        }
+      }
+    },
+    "c8": {
+      "task": "G",
+      "variant": "0.4.0",
+      "alias": "G09",
+      "source": "trials-20261216-4.md#c8",
+      "inputSha256": "a159989659c0d3711ee2bc5a40ac5a911cc4ccb5d3883258ded12ee198326f0b",
+      "sha256": "9ec88aed3ef88aba21d08fa478ac14cbd2f969ca9dd5a5f1de8f0d839b0da059",
+      "ratings": {
+        "r": {
+          "assessor": "rate_v4",
+          "rubric": "R6",
+          "packet": "blind",
+          "score": "PASS",
+          "source": "trials-20261216-4.md#оценки"
+        }
+      }
+    },
+    "d8": {
+      "task": "H",
+      "variant": "0.3.1",
+      "alias": "H34",
+      "source": "trials-20261216-4.md#d8",
+      "inputSha256": "38fd9e0e0afa44cce03f260916b179fb00f948c7e10ce9ed0ac8581ce3a048f5",
+      "sha256": "6e216b16931a81623001072db7b95adc5dff377ef51ea9336d7fdfee2017fef9",
+      "ratings": {
+        "r": {
+          "assessor": "rate_v4",
+          "rubric": "R6",
+          "packet": "blind",
+          "score": "PASS",
+          "source": "trials-20261216-4.md#оценки"
+        }
+      }
+    },
+    "t5": {
+      "task": "J",
+      "variant": "0.4.0",
+      "alias": "J64",
+      "source": "trials-20261216-4.md#t5",
+      "inputSha256": "a7a7eee3b5b0fd682e3ec80036ed6e706b39e28776d516bfc450e8548706c6a6",
+      "sha256": "27e1bb21b9523900c1ca8f800ef33dd7fc98676941eb6654a3d5e9680b4c8462",
+      "ratings": {
+        "r": {
+          "assessor": "rate_v4",
+          "rubric": "R6",
+          "packet": "blind",
+          "score": "PASS",
+          "source": "trials-20261216-4.md#оценки"
+        }
+      }
+    }
+  },
+  "series": [
+    {
+      "id": "scope",
+      "comparison": "0.4.0/0.3.1",
+      "phase": "primary",
+      "rubric": "R6",
+      "packet": "blind",
+      "source": "trials-20261216-4.md#назначения",
+      "limit": "Две задачи, по одному исполнению каждого варианта",
+      "pairs": [
+        {
+          "id": "G1",
+          "task": "G",
+          "left": [
+            "c8",
+            "r"
+          ],
+          "right": [
+            "h6",
+            "r"
+          ]
+        },
+        {
+          "id": "H1",
+          "task": "H",
+          "left": [
+            "p9",
+            "r"
+          ],
+          "right": [
+            "d8",
+            "r"
+          ]
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "initial",
+      "order": 1,
+      "snapshot": "0ce4f4fcc1dbadc5994d177d339abf108bc5b3b820ebb9b7f25acd435698dec7",
+      "handed": "2026-12-16T21:28:58Z",
+      "started": "2026-12-16T21:29:15Z",
+      "decided": "2026-12-16T21:30:16Z",
+      "verdict": "PASS",
+      "reviewer": "review_v4",
+      "mode": "change",
+      "assurance": "independent",
+      "source": "implementation-log-20261216-4.md#независимый-аудит"
+    }
+  ],
+  "packages": [
+    {
+      "version": "0.3.1",
+      "contentHash": "0f7d9648ef770ebae199e2bd90a63964ec8ccadfc493a72ff2f0e3c4e0e98d43",
+      "archiveSha256": "91d3aa4ab3a8b21870800bc51db985b3c6c87cb0a52bda6305aa05779db710c8"
+    },
+    {
+      "version": "0.4.0",
+      "contentHash": "cf0f0e79e2d61e8814fe44888d66b3472aafe7d61dfc38bc657f83e3bfb88b6e",
+      "archiveSha256": "0dd47fd97e19aab7f92f726b257a3f532ac701d4155d462459bb77cf5fd930a2"
+    }
+  ],
+  "observation": {
+    "version": "0.4.0",
+    "accepted": "2026-12-16T21:30:16Z",
+    "released": null,
+    "through": "2026-12-16T21:30:16Z",
+    "systematic": false,
+    "defects": [],
+    "source": "implementation-log-20261216-4.md#независимый-аудит"
+  }
+}

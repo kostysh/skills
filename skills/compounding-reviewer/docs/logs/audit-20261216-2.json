@@ -1,0 +1,232 @@
+{
+  "skill": "compounding-reviewer",
+  "study": "20261216-2",
+  "base": "skills/compounding-reviewer/docs/logs",
+  "source": "trials-20261216-2.md",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "assigned": "2026-12-16T20:06:54.132141+00:00",
+  "rubricSha256": "70cf50996afbffd70318403e91f88d50983626b4c1d59db14a51768f0881812e",
+  "assessorRecordSha256": "53e559d39cec862de3a57b8a4fa1154c08face66b6a5060c70ba059b0d61fcd5",
+  "runs": {
+    "k5": {
+      "task": "P",
+      "variant": "0.1.1",
+      "alias": "P18",
+      "source": "trials-20261216-2.md#k5",
+      "inputSha256": "0b82a6116d137f1851b4676fa3da239aabccbd4e02e84c7660b5b8f2c7e6681f",
+      "sha256": "f7168cc9fe1914a9d3269d57136fe26e9f45a26fdeeb9eaec2c7d7505752ca72",
+      "ratings": {
+        "r": {
+          "assessor": "score_r2",
+          "rubric": "R2",
+          "packet": "blind",
+          "score": "PASS",
+          "source": "trials-20261216-2.md#оценки"
+        }
+      }
+    },
+    "p3": {
+      "task": "M",
+      "variant": "0.2.0",
+      "alias": "M46",
+      "source": "trials-20261216-2.md#p3",
+      "inputSha256": "f5a55affecaf616b6f3e694a42592f4206f2926f11ca3773bc3e290fd7578c05",
+      "sha256": "fa1a241a67b80a408bcd6c590f531e3ffea7daf64642ec7cf7e41fa2292de1e4",
+      "ratings": {
+        "r": {
+          "assessor": "score_r2",
+          "rubric": "R2",
+          "packet": "blind",
+          "score": "PASS",
+          "source": "trials-20261216-2.md#оценки"
+        }
+      }
+    },
+    "r8": {
+      "task": "M",
+      "variant": "0.1.1",
+      "alias": "M53",
+      "source": "trials-20261216-2.md#r8",
+      "inputSha256": "f5a55affecaf616b6f3e694a42592f4206f2926f11ca3773bc3e290fd7578c05",
+      "sha256": "98985d357e50834f14bab7299cec5a342ee7344dff9e79ff08150c45c9294860",
+      "ratings": {
+        "r": {
+          "assessor": "score_r2",
+          "rubric": "R2",
+          "packet": "blind",
+          "score": "FAIL",
+          "source": "trials-20261216-2.md#оценки"
+        }
+      }
+    },
+    "n7": {
+      "task": "P",
+      "variant": "0.2.0",
+      "alias": "P91",
+      "source": "trials-20261216-2.md#n7",
+      "inputSha256": "0b82a6116d137f1851b4676fa3da239aabccbd4e02e84c7660b5b8f2c7e6681f",
+      "sha256": "6802d96824d875b8b3bdca03b8698f41d8db1bb3491dce24ef2a7069689644e2",
+      "ratings": {
+        "r": {
+          "assessor": "score_r2",
+          "rubric": "R2",
+          "packet": "blind",
+          "score": "FAIL",
+          "source": "trials-20261216-2.md#оценки"
+        }
+      }
+    },
+    "j6": {
+      "task": "C",
+      "variant": "selection",
+      "alias": "C20",
+      "source": "trials-20261216-2.md#j6",
+      "inputSha256": "c8531e5acb5c62dd4a76c2c3c94d6ff8d78befe1c8a3c86db61dffd0406dbfd5",
+      "sha256": "511b7c3866f81ac0f1d3275d6279a684182da61bbeb956fedf6b072337bbb118",
+      "ratings": {
+        "r": {
+          "assessor": "score_r2",
+          "rubric": "R2",
+          "packet": "blind",
+          "score": "PASS",
+          "source": "trials-20261216-2.md#оценки"
+        }
+      }
+    },
+    "t6": {
+      "task": "P",
+      "variant": "0.2.1",
+      "alias": "P34",
+      "source": "trials-20261216-2.md#t6",
+      "inputSha256": "0b82a6116d137f1851b4676fa3da239aabccbd4e02e84c7660b5b8f2c7e6681f",
+      "sha256": "ed555eb26e94afb74a64bc66809300c67198261d27ff886ea22ba8a9999e0534",
+      "ratings": {
+        "r": {
+          "assessor": "score_r2",
+          "rubric": "R3",
+          "packet": "correction",
+          "score": "PASS",
+          "source": "trials-20261216-2.md#повторные-оценки"
+        }
+      },
+      "repeatOf": "n7"
+    },
+    "h4": {
+      "task": "Q",
+      "variant": "0.2.1",
+      "alias": "Q62",
+      "source": "trials-20261216-2.md#h4",
+      "inputSha256": "84d8310a39b29ab287613d99c4b433fd0e5a8b6356f1b3fd462ca55c929288c2",
+      "sha256": "acc32d25685376fad90e120b815d2e1e19cd5cf42b421f989fe75d01ac35b756",
+      "ratings": {
+        "r": {
+          "assessor": "score_r2",
+          "rubric": "R3",
+          "packet": "correction",
+          "score": "PASS",
+          "source": "trials-20261216-2.md#повторные-оценки"
+        }
+      }
+    }
+  },
+  "series": [
+    {
+      "id": "scope",
+      "comparison": "0.2.0/0.1.1",
+      "phase": "primary",
+      "rubric": "R2",
+      "packet": "blind",
+      "source": "trials-20261216-2.md#назначения",
+      "limit": "Две задачи, по одному исполнению каждого варианта",
+      "pairs": [
+        {
+          "id": "P1",
+          "task": "P",
+          "left": [
+            "n7",
+            "r"
+          ],
+          "right": [
+            "k5",
+            "r"
+          ]
+        },
+        {
+          "id": "M1",
+          "task": "M",
+          "left": [
+            "p3",
+            "r"
+          ],
+          "right": [
+            "r8",
+            "r"
+          ]
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "initial",
+      "order": 1,
+      "snapshot": "c59ff086a13862c0be62c7a68da646bd6fbf44f6eb820adbf49b36b6d2dc5d93",
+      "handed": "2026-12-16T20:10:11Z",
+      "started": "2026-12-16T20:10:30Z",
+      "decided": "2026-12-16T20:11:32Z",
+      "verdict": "FAIL",
+      "reviewer": "review_v2",
+      "mode": "change",
+      "assurance": "independent",
+      "source": "implementation-log-20261216-2.md#первый-аудит",
+      "returned": {
+        "primary": "skill",
+        "finding": "P2-1",
+        "source": "implementation-log-20261216-2.md#первый-аудит"
+      }
+    },
+    {
+      "id": "followup1",
+      "order": 2,
+      "snapshot": "2da3b41489f282b2d7586daf1925d88eee853472e5a45daa605281ca56811d54",
+      "handed": "2026-12-16T20:14:47Z",
+      "started": "2026-12-16T20:15:00Z",
+      "decided": "2026-12-16T20:15:32Z",
+      "verdict": "PASS",
+      "reviewer": "review_v2",
+      "mode": "re-audit",
+      "assurance": "independent",
+      "source": "implementation-log-20261216-2.md#повторный-аудит"
+    }
+  ],
+  "packages": [
+    {
+      "version": "0.1.1",
+      "contentHash": "85e731a9f7f59b1c92d74e0f7ef8b9977271061fd389bf1fca33700a4fc61acc",
+      "archiveSha256": "ef9cd7daee93fdc25df3e41160538eb08bd2e5f143011e7826b94856f8108555"
+    },
+    {
+      "version": "0.2.0",
+      "contentHash": "401f3238b580cad907e2ae0d047434b6d89fcff159f6b0ef364eee417b56370c",
+      "archiveSha256": "3143aedc662df407735cd607d8d2570c8f4e533b59bcfbf0ca6f1aa5ef03e1d7",
+      "catalogSelectionSha256": "1dd2d880abdc432a3cf9ac107e36cf69dc1b09945dc0d4199e96cd2a5415205e"
+    },
+    {
+      "version": "0.2.1",
+      "contentHash": "ce75bfa44e66e68029d24fb3751fa16f02f7f3a7567318c2b7e2766cde6e1e8d",
+      "archiveSha256": "0785992e90ad00f6879081766debdf77a6660f6cce8535371a26367eb13a8805"
+    }
+  ],
+  "rubric3Sha256": "df472dd4cdd25da543a50401bbadfe95914bfc9d8ff515b89282aeda3ae13c12",
+  "assessorRecord3Sha256": "116f611cef44cfaeb19cb2e0c8cca29118ed1340691ab7d08c509149db64c36b",
+  "observation": {
+    "version": "0.2.1",
+    "accepted": "2026-12-16T20:15:32Z",
+    "released": null,
+    "through": "2026-12-16T20:15:32Z",
+    "systematic": false,
+    "defects": [],
+    "source": "implementation-log-20261216-2.md#повторный-аудит"
+  }
+}
