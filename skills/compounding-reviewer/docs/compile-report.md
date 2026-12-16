@@ -1,0 +1,24 @@
+# Compile report
+Generated from `skill.yaml`.
+
+## Versions
+- Skill source version: `0.1.1`
+
+## Source files
+- `agents/openai.yaml`
+- `docs/README.md`
+- `docs/compounding-value.md`
+- `docs/logs/audit-20261216-1.json`
+- `docs/logs/implementation-log-20261216-1.md`
+- `docs/logs/trials-20261216-1.md`
+- `skill.yaml`
+
+## Required references
+- none
+
+## Warnings
+- none
+
+## Notes
+- This document is supporting output only.
+- It does not override `SKILL.md`.
