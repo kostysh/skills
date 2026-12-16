@@ -11,10 +11,10 @@ const directory = path.join(root, 'docs/reviews');
 const columns = ['Assigned', 'Better', 'Worse', 'Both passed', 'Both failed', 'Insufficient'];
 const planned = 'Planned for the next review';
 const healthLegend = {
-  'Needs attention': { icon: '🔴', meaning: 'A current audit failed or a defect was recorded after acceptance.' },
-  Recheck: { icon: '🟠', meaning: 'An audit decision, a requested follow-up, or a failed trial still needs review.' },
+  'Needs attention': { icon: '🔴', meaning: 'A current audit failed or a confirmed defect remains open.' },
+  Recheck: { icon: '🟠', meaning: 'A repair awaits confirmation, or an audit, follow-up or failed trial still needs review.' },
   'Evidence needed': { icon: '⚪', meaning: 'Individual evidence for this version is missing or inconclusive.' },
-  'In good shape': { icon: '🟢', meaning: 'This version passed its individual review in the tested scope.' },
+  'In good shape': { icon: '🟢', meaning: 'This version passed individual review in the tested scope. All known defects in that scope are closed.' },
 };
 
 function readCatalog() {

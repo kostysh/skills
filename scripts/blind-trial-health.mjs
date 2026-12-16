@@ -23,10 +23,18 @@ function assessment(status, reason, evidence) {
   return { status, reason, doc: evidence?.doc, source: evidence?.source };
 }
 
+function coversDefect(recheck, defect) {
+  if (!recheck?.defects.has(defect.id)) return false;
+  const { handed, decided, verdict } = recheck;
+  // A handoff after discovery can move a repair to Recheck. A PASS also needs a decision time.
+  return handed > Date.parse(defect.at) && (verdict !== 'PASS' || decided >= handed);
+}
+
 export function assessSkill(version, studies, indexedReview) {
   const note = indexedReview?.version === version ? indexedReview : undefined;
   const reviews = [];
   const acceptedStudies = new Set();
+  let recheck;
   let openCheck = note?.study ? undefined : note?.check;
   if (note?.verdict) reviews.push({ verdict: note.verdict, source: note.source, scope: note.scope });
   for (const chain of auditChains(studies.map(({ doc }) => doc))) {
@@ -35,8 +43,19 @@ export function assessSkill(version, studies, indexedReview) {
     const { a, doc } = current.at(-1);
     const indexedSource = path.posix.join(doc.base ?? '.', a.source) === note?.source;
     const scope = a.scope ?? (indexedSource ? note.scope : undefined);
-    reviews.push({ verdict: a.verdict, doc, source: a.source, scope });
-    if (doc.study === note?.study && matchesIndexedAudit(a, doc, note)) openCheck = note.check;
+    const review = { verdict: a.verdict, doc, source: a.source, scope };
+    reviews.push(review);
+    if (doc.study === note?.study && matchesIndexedAudit(a, doc, note)) {
+      openCheck = note.check;
+      if (scope !== 'joint' && note.recheck?.attempt === a.id) {
+        recheck = {
+          ...review,
+          defects: new Set(note.recheck.defects),
+          handed: Date.parse(a.handed),
+          decided: Date.parse(a.decided),
+        };
+      }
+    }
     if (a.verdict === 'PASS' && scope !== 'joint') {
       for (const entry of current) acceptedStudies.add(entry.doc);
     }
@@ -47,9 +66,10 @@ export function assessSkill(version, studies, indexedReview) {
     return assessment('Needs attention', 'Resolve the finding in the current-version audit.', failed);
   }
   for (const { doc } of studies) {
-    const defect = doc.observation?.version === version && doc.observation.defects?.[0];
+    if (doc.observation?.version !== version) continue;
+    const defect = doc.observation.defects?.find((d) => !coversDefect(recheck, d));
     if (defect) {
-      return assessment('Needs attention', 'A defect was recorded after acceptance. See the audit history for any subsequent repair.', {
+      return assessment('Needs attention', 'A confirmed defect remains open. Review the finding and its repair.', {
         doc, source: defect.source,
       });
     }
@@ -85,7 +105,7 @@ export function assessSkill(version, studies, indexedReview) {
   if (incomplete && !tested) {
     return assessment('Evidence needed', 'Complete a conclusive comparison for this version.', incomplete);
   }
-  const pass = reviews.find((r) => r.scope !== 'joint');
+  const pass = recheck ?? reviews.find((r) => r.scope !== 'joint');
   if (pass) {
     return assessment('In good shape', 'This version passed individual review in the tested scope.', pass);
   }
