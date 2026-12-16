@@ -2,7 +2,7 @@
 Generated from `skill.yaml`.
 
 ## Versions
-- Skill source version: `0.1.14`
+- Skill source version: `0.1.15`
 
 ## Source files
 - `agents/openai.yaml`

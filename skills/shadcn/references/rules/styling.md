@@ -42,4 +42,4 @@ These are maintainability defaults, not reasons to rewrite correct unrelated cod
 - Check the configured Tailwind version, CSS file, prefix, and theming mode.
 - Run the relevant lint, typecheck, and build checks.
 - Exercise responsive, light/dark, focus, disabled, and overlay states affected by the change.
-- Route broad visual direction to `frontend-design` and formal UX/accessibility review to `web-ui-reviewer`.
+- Route broad visual direction to `frontend-design`. For a task-flow UX audit, use `web-ux-engineer`.

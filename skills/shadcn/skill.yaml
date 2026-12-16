@@ -2,7 +2,7 @@ apiVersion: skillforge/v1alpha1
 kind: SkillSource
 skill:
   name: shadcn
-  source-version: 0.2.3
+  source-version: 0.2.4
   recommended-skill-md-max-bytes: 20000
   description: "Build and maintain shadcn/ui projects using the configured base. Inspect components.json and CLI previews, add or update registry components, compose and theme them, and verify project behavior. Use for shadcn components, registries, presets, configuration, fixes, or debugging."
 fragments:
@@ -163,10 +163,6 @@ sections:
       domain: Test runner behavior, fixtures, browser-test strategy, determinism, and CI integration
       winner: typescript-test-engineer
       rationale: typescript-test-engineer owns test design; shadcn defines the component behavior that needs evidence.
-    - id: interop-ui-review
-      domain: Formal UX and accessibility review
-      winner: web-ui-reviewer
-      rationale: web-ui-reviewer owns the verdict; shadcn provides domain-specific implementation facts and authorized remediation.
     - id: interop-code-review
       domain: Formal code-review findings, severity, merge guidance, and review verdict
       winner: code-reviewer

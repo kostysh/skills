@@ -1,7 +1,7 @@
 # Accessibility for React SPA
 
-Use this reference for implementation guidance. Use `web-ui-reviewer` for
-UI implementation and accessibility review, `web-ux-engineer` for a task-flow
+Use this reference for implementation guidance and the project’s accessibility
+criteria for a standalone audit. Use `web-ux-engineer` for a task-flow
 UX audit, and `react-components-engineer` when a reusable composite component
 itself is the primary artifact. Retain the implementation checks below.
 

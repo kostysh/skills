@@ -6,9 +6,9 @@ description: Build, harden, review, and diagnose reusable React components
   route app architecture, styling, test strategy, and security verdicts to their
   owners.
 metadata:
-  source-version: 0.2.3
+  source-version: 0.2.4
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: efc2571710b4cc8d22763fe5aa974f9944e00dfc9577204a4d50486af9fc61e0
+  skillforge-source-hash: 64bb8a9434b668023e5502c946d63a1efcd3fb81c7e8b666e10f7c2defba5ee6
 ---
 
 # react-components-engineer
@@ -123,7 +123,6 @@ Validation:
 - **Client-side routing, data, forms, state, persistence, and SPA feature integration:** react-spa-engineer. react-spa-engineer owns the application flow; react-components-engineer owns reusable component behavior within that flow.
 - **Next.js App Router, RSC transport, directives, caching, hydration shell, and framework configuration:** nextjs. nextjs owns framework semantics and installed-version behavior; react-components-engineer owns the reusable component contract at that boundary.
 - **Visual hierarchy, styling, motion design, responsive composition, and design-system presentation:** frontend-design. frontend-design owns presentation decisions; react-components-engineer preserves runtime correctness.
-- **Formal UX and accessibility review:** web-ui-reviewer. web-ui-reviewer owns the audit verdict; react-components-engineer implements or reviews component-level runtime corrections.
 - **Sensitive-data classification, authorization, exploitability, threat modeling, and security verdicts:** security-reviewer. security-reviewer owns security assurance; react-components-engineer enforces only the accepted server/client component boundary.
 - **Formal PR findings, severity, merge guidance, and review verdict:** code-reviewer. code-reviewer owns the formal verdict; react-components-engineer supplies React component domain analysis and implements authorized remediation.
 

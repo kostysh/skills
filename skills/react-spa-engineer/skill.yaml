@@ -2,7 +2,7 @@ apiVersion: skillforge/v1alpha1
 kind: SkillSource
 skill:
   name: react-spa-engineer
-  source-version: 0.1.14
+  source-version: 0.1.15
   recommended-skill-md-max-bytes: 20000
   description: >-
     Build, review, and diagnose React SPAs with TypeScript, Vite, TanStack Query,
@@ -220,10 +220,6 @@ sections:
       domain: visual hierarchy, styling, motion, responsive composition, and design-system presentation
       winner: frontend-design
       rationale: frontend-design owns visual decisions; react-spa-engineer preserves the SPA behavior and stack integration.
-    - id: interop-ui-review
-      domain: review of UI implementation, interface rules, and accessibility
-      winner: web-ui-reviewer
-      rationale: web-ui-reviewer owns the audit verdict; react-spa-engineer implements or integrates accepted client corrections.
     - id: interop-code-review
       domain: formal code-review findings, severity, merge guidance, and review output
       winner: code-reviewer

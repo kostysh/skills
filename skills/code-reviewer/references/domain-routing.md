@@ -13,7 +13,7 @@ Load only the available skill that matches the touched behavior. Keep review con
 | Node runtime, streams, shutdown, ESM/CJS, process hangs | `node-engineer` |
 | Type modeling, generics, unsafe assertions, tsconfig, lint rules | `typescript-engineer` |
 | `node:test`, Vitest, testing utilities, CI test contours | `typescript-test-engineer` |
-| UI, accessibility, content, forms, visual interaction quality | `web-ui-reviewer` |
+| Task-flow UX and interaction continuity | `web-ux-engineer` |
 | AI-agent skill capability, instruction quality, trigger/interop/parity, portability, or skill evidence integrity | `skill-reviewer` |
 
 Before selecting an owner, inspect the current skill catalog and repository guidance for a more specific available authority, including domains not listed here. The matching domain skill owns specialized correctness; `code-reviewer` keeps general merge-risk sequence, evidence calibration, and recommendation framing.

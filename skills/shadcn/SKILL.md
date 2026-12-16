@@ -5,9 +5,9 @@ description: Build and maintain shadcn/ui projects using the configured base.
   compose and theme them, and verify project behavior. Use for shadcn
   components, registries, presets, configuration, fixes, or debugging.
 metadata:
-  source-version: 0.2.3
+  source-version: 0.2.4
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: 1f84af42c598eb14935bd87ffd8234807e8908c7c3e58975a92fae833fe660ae
+  skillforge-source-hash: de8bfa8f5591755e12fca98cedfec1cc52ccbdbe0e63eb1e02e5f4196cb8c2d2
 ---
 
 # shadcn
@@ -165,7 +165,6 @@ Validation:
 - **SPA routing, client data, forms, state, persistence, and application integration:** react-spa-engineer. react-spa-engineer owns application-flow integration; shadcn owns the component and registry layer used by that flow.
 - **TypeScript language, compiler diagnostics, tsconfig, and module resolution:** typescript-engineer. typescript-engineer owns language and compiler correctness; shadcn owns its generated component contract.
 - **Test runner behavior, fixtures, browser-test strategy, determinism, and CI integration:** typescript-test-engineer. typescript-test-engineer owns test design; shadcn defines the component behavior that needs evidence.
-- **Formal UX and accessibility review:** web-ui-reviewer. web-ui-reviewer owns the verdict; shadcn provides domain-specific implementation facts and authorized remediation.
 - **Formal code-review findings, severity, merge guidance, and review verdict:** code-reviewer. code-reviewer owns the formal verdict; shadcn supplies library-specific evidence and authorized remediation.
 
 ## Gotchas

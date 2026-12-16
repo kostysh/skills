@@ -5,9 +5,9 @@ description: "Design and implement visual strategies for web interfaces: landing
   styling, and motion; express accepted interactions and verify rendered
   results. Route task-flow choices and UX audits to web-ux-engineer."
 metadata:
-  source-version: 0.2.6
+  source-version: 0.2.7
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: aad34a098dd22c8295f12edf3353e6e9dd043e39c9013b4ed152dbecd9cf9d6e
+  skillforge-source-hash: 14550c32f3f4c8f336c00e34b6acbeb957adc4d418f1b1f4869f57bd0400cf11
 ---
 
 # frontend-design
@@ -34,7 +34,7 @@ metadata:
 - Pure frontend architecture, state management, routing, or data-fetching work with no design direction requirement
 - Pure component API lookup or design-system component selection; use `shadcn` for that
 - Reusable React component correctness/hardening work where the core problem is rendering behavior, SSR, portals, or future React semantics; use `react-components-engineer`
-- Formal guidelines-based review of an implemented interface without design or remediation work; use `web-ui-reviewer`
+- Formal guidelines-based review of an implemented interface without design or remediation work
 
 ## Overview
 
@@ -263,7 +263,6 @@ Validation:
 - **shadcn registry discovery, component selection, and registry-aware implementation:** shadcn. frontend-design supplies page-level direction while shadcn owns component-system mechanics.
 - **interactive browser diagnostics, screenshots, and terminal-state checks:** agent-browser. frontend-design defines evidence conditions while agent-browser executes exploratory browser verification.
 - **reproducible scripted browser scenarios and visual, network, or console evidence:** playwright. frontend-design defines evidence conditions while playwright owns repeatable browser automation.
-- **guidelines-based web UI and accessibility review:** web-ui-reviewer. frontend-design performs design self-checks; web-ui-reviewer owns the review contract, and a separate reviewer context is still required when the verdict must be independent.
 
 ## Gotchas
 

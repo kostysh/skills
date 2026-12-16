@@ -5,9 +5,9 @@ description: Design, implement, and audit user flows in web apps and SPAs. Use
   Deliver verified changes or evidence-backed UX findings; route visual
   direction, UI-rule audits, and framework mechanics to their owners.
 metadata:
-  source-version: 0.1.1
+  source-version: 0.1.2
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: ad216e1307717b5e9a59aa9d0c8918b962f6a8c6c1fad906de7eb80cff662ef1
+  skillforge-source-hash: bb47d8a8a7dbda1e470438b72243da182517cd1b268d050406519a4af182da84
 ---
 
 # web-ux-engineer
@@ -25,7 +25,8 @@ metadata:
 
 ## When NOT to use this skill
 
-- Pure visual direction, interface-rule or accessibility audit, or framework integration with settled UX; use the relevant owner below.
+- Pure visual direction or framework integration with settled UX; use the relevant owner below.
+- Standalone interface-rule or accessibility audit; use the project’s review criteria and evidence suited to the requested checks.
 - Product requirements discovery, user research execution, or formal accessibility certification is the requested result; this skill supplies only bounded interaction analysis.
 
 ## Workflow stages
@@ -71,7 +72,6 @@ Match the reported outcome to observed evidence.
 ## Interop priority
 
 - **visual strategy, composition, styling, and motion:** frontend-design. Supply the chosen interaction; consume its visual expression while retaining scenario continuity.
-- **review of UI implementation, accessibility, rendered states, and interface rules:** web-ui-reviewer. Supply scenario findings; consume technical UI findings without claiming certification or independent approval.
 - **React SPA routing, data, forms, state, and integration correctness:** react-spa-engineer. Supply expected interaction and recovery; consume implementation constraints and runtime evidence.
 
 ## Policies

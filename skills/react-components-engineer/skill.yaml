@@ -2,7 +2,7 @@ apiVersion: skillforge/v1alpha1
 kind: SkillSource
 skill:
   name: react-components-engineer
-  source-version: 0.2.3
+  source-version: 0.2.4
   recommended-skill-md-max-bytes: 20000
   description: >-
     Build, harden, review, and diagnose reusable React components across SSR,
@@ -119,10 +119,6 @@ sections:
       domain: Visual hierarchy, styling, motion design, responsive composition, and design-system presentation
       winner: frontend-design
       rationale: frontend-design owns presentation decisions; react-components-engineer preserves runtime correctness.
-    - id: interop-ui-review
-      domain: Formal UX and accessibility review
-      winner: web-ui-reviewer
-      rationale: web-ui-reviewer owns the audit verdict; react-components-engineer implements or reviews component-level runtime corrections.
     - id: interop-security
       domain: Sensitive-data classification, authorization, exploitability, threat modeling, and security verdicts
       winner: security-reviewer
