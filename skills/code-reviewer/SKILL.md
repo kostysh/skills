@@ -5,9 +5,9 @@ description: Perform read-only review of PRs, diffs, and local branch changes.
   or lightweight intent alignment, and provide evidence-backed merge guidance
   with stable scope, severity, and findings; pair with relevant domain skills.
 metadata:
-  source-version: 0.4.13
+  source-version: 0.4.14
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: 4499f58e331f462c2223dc9f96bcff624f73e22e980a13388bd6f33166e24c2c
+  skillforge-source-hash: f577f7b8db3a80d79aa6df84deb0af876c45aa2790031e3c900eec521299cb12
 ---
 
 # code-reviewer
@@ -32,7 +32,7 @@ metadata:
 
 - Security-first or exploitability-driven review: use `security-reviewer`
 - Full implementation-versus-spec compliance audit: use `spec-conformance-reviewer`
-- UI, accessibility, or UX-only audit: use `web-ui-reviewer`
+- Standalone UI or accessibility audit; use the project’s review criteria. Use `web-ux-engineer` for a task-flow UX audit.
 - Framework implementation guidance or design from scratch: use the relevant domain skill
 - Test architecture or runner policy design: use `typescript-test-engineer`
 - AI-agent skill capability or instruction-quality audit: use `skill-reviewer`; use this skill only for ordinary code/runtime merge risk inside a skill package

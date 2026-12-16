@@ -60,4 +60,4 @@ Run a keyboard/focus smoke check when overlay behavior changes; source shape alo
 - Inspect the installed component API and generated DOM assumptions.
 - Run typecheck and the relevant project checks.
 - Exercise trigger, close, focus return, keyboard navigation, and disabled/loading behavior for changed interactive components.
-- Route a formal accessibility or UX verdict to `web-ui-reviewer`.
+- Use the project’s criteria for a standalone accessibility audit.

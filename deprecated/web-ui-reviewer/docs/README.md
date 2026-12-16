@@ -1,6 +1,6 @@
 # Документация `web-ui-reviewer`
 
-Эта папка содержит supporting и historical surface. Активные инструкции остаются в `SKILL.md` и явно подключенных `references/*`.
+Скил выведен из активного каталога 16 декабря 2026 года. Инструкции, исходники и материалы проверок сохранены в архиве. [Архивные инструкции](../SKILL.archived.md).
 
 ## Issues
 
@@ -8,7 +8,7 @@
 
 ## Implementation Plans
 
-- [План web-ux-engineer v2](../../web-ux-engineer/docs/issues/implementation-plan-20261107-1.md) — общий план согласования владельцев.
+- [План web-ux-engineer v2](../../../skills/web-ux-engineer/docs/issues/implementation-plan-20261107-1.md) — общий план согласования владельцев.
 
 ## Forward Tests
 
@@ -16,6 +16,8 @@
 - [forward-tests/forward-test-20260716-1.md](forward-tests/forward-test-20260716-1.md) — blind candidate run на disposable package: raw prompt, outputs, coordinator rubric, per-case results и evidence limits.
 
 ## Implementation Logs
+
+- [Вывод из активного каталога](logs/implementation-log-20261216-1.md).
 
 - [Ревизия GPT‑6.2 от 19 ноября 2026](logs/implementation-log-20261119-1.md) — измерение производительности и проверка реальной формы уведомлений.
 - [logs/implementation-log-20260612-1.md](logs/implementation-log-20260612-1.md) — OTP recovery, mutation form preservation, error-boundary UX и admin-navigation caveat. Исторический статус: structural/self-review evidence; независимый verdict не выполнялся.
@@ -31,5 +33,5 @@
 
 ## Согласование web-ux-engineer — 2026-11-07
 
-- [Принятый план v2](../../web-ux-engineer/docs/issues/implementation-plan-20261107-1.md).
-- [Общий журнал реализации и проверок](../../web-ux-engineer/docs/logs/implementation-log-20261107-1.md).
+- [Принятый план v2](../../../skills/web-ux-engineer/docs/issues/implementation-plan-20261107-1.md).
+- [Общий журнал реализации и проверок](../../../skills/web-ux-engineer/docs/logs/implementation-log-20261107-1.md).

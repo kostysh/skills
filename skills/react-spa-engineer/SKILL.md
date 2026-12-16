@@ -5,9 +5,9 @@ description: Build, review, and diagnose React SPAs with TypeScript, Vite,
   app integration and runtime correctness; route UX choices, visual direction,
   and formal UI audits to their owners. Excludes SSR/RSC/Next.js.
 metadata:
-  source-version: 0.1.14
+  source-version: 0.1.15
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: 7bdef438101752327675ffef3ec266648371249950473c3080be5ee53904ffbb
+  skillforge-source-hash: 5a486375392e3b7690dc51811a4831d05c67d0df418f1f39c622f1274c7ffad2
 ---
 
 # react-spa-engineer
@@ -41,9 +41,8 @@ Build and assess integrated client-side React SPA flows on this fixed stack:
 `React | TypeScript | Vite | TanStack Query | Zustand | React Hook Form + Zod | React Router | Dexie`
 
 Task-flow interaction choices and scenario UX audits belong to `web-ux-engineer`;
-visual expression belongs to `frontend-design`, and UI-rule/accessibility review
-to `web-ui-reviewer`. Keep the integration and evidence obligations below even
-when one of those skills leads or is unavailable.
+visual expression belongs to `frontend-design`. Keep the integration and
+evidence obligations below even when one of those skills leads or is unavailable.
 
 ## Cross-layer ownership
 
@@ -135,7 +134,6 @@ Validation:
 - **TypeScript test strategy, Vitest or Playwright runner behavior, fixtures, mocks, determinism, and CI test contours:** typescript-test-engineer. react-spa-engineer defines the SPA behavior and evidence boundary; typescript-test-engineer owns test design and runner correctness.
 - **reusable React component correctness across rendering contexts, portals, multiple instances, and component API boundaries:** react-components-engineer. react-components-engineer owns reusable component hardening; react-spa-engineer owns integration into routes, data, forms, state, and persistence.
 - **visual hierarchy, styling, motion, responsive composition, and design-system presentation:** frontend-design. frontend-design owns visual decisions; react-spa-engineer preserves the SPA behavior and stack integration.
-- **review of UI implementation, interface rules, and accessibility:** web-ui-reviewer. web-ui-reviewer owns the audit verdict; react-spa-engineer implements or integrates accepted client corrections.
 - **formal code-review findings, severity, merge guidance, and review output:** code-reviewer. code-reviewer owns the formal verdict; react-spa-engineer supplies React SPA domain analysis and implements authorized remediation.
 - **auth, CSRF, sensitive browser persistence, exploitability, and security verdicts:** security-reviewer. security-reviewer owns exploitability and security findings; react-spa-engineer owns only the client integration of accepted API and security contracts.
 - **real browser navigation, interaction, screenshots, traces, and walkthrough execution:** Playwright or the available browser-automation skill. Browser tooling supplies execution evidence; react-spa-engineer defines which SPA scenario and boundary the evidence must cover.

@@ -2,7 +2,7 @@ apiVersion: skillforge/v1alpha1
 kind: SkillSource
 skill:
   name: frontend-design
-  source-version: 0.2.6
+  source-version: 0.2.7
   recommended-skill-md-max-bytes: 20000
   description: >-
     Design and implement visual strategies for web interfaces: landing pages,
@@ -117,7 +117,7 @@ sections:
     - Pure frontend architecture, state management, routing, or data-fetching work with no design direction requirement
     - Pure component API lookup or design-system component selection; use `shadcn` for that
     - Reusable React component correctness/hardening work where the core problem is rendering behavior, SSR, portals, or future React semantics; use `react-components-engineer`
-    - Formal guidelines-based review of an implemented interface without design or remediation work; use `web-ui-reviewer`
+    - Formal guidelines-based review of an implemented interface without design or remediation work
   workflow:
     - id: stage-establish-basis
       title: Establish the design basis
@@ -196,10 +196,6 @@ sections:
       domain: reproducible scripted browser scenarios and visual, network, or console evidence
       winner: playwright
       rationale: frontend-design defines evidence conditions while playwright owns repeatable browser automation.
-    - id: interop-ui-review
-      domain: guidelines-based web UI and accessibility review
-      winner: web-ui-reviewer
-      rationale: frontend-design performs design self-checks; web-ui-reviewer owns the review contract, and a separate reviewer context is still required when the verdict must be independent.
   commands: []
   gotchas:
     - id: gotcha-authority-invention

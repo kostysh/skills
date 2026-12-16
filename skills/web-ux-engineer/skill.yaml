@@ -2,7 +2,7 @@ apiVersion: skillforge/v1alpha1
 kind: SkillSource
 skill:
   name: web-ux-engineer
-  source-version: 0.1.1
+  source-version: 0.1.2
   recommended-skill-md-max-bytes: 20000
   description: >-
     Design, implement, and audit user flows in web apps and SPAs. Use for
@@ -525,7 +525,8 @@ sections:
     - Choose or improve how users complete a web task, understand its status, recover, and resume work.
     - Implement an authorized interaction change, or audit a scenario for evidence-backed UX problems.
   whenNotToUse:
-    - Pure visual direction, interface-rule or accessibility audit, or framework integration with settled UX; use the relevant owner below.
+    - Pure visual direction or framework integration with settled UX; use the relevant owner below.
+    - Standalone interface-rule or accessibility audit; use the project’s review criteria and evidence suited to the requested checks.
     - Product requirements discovery, user research execution, or formal accessibility certification is the requested result; this skill supplies only bounded interaction analysis.
   workflow:
     - id: stage-task
@@ -566,10 +567,6 @@ sections:
       domain: visual strategy, composition, styling, and motion
       winner: frontend-design
       rationale: Supply the chosen interaction; consume its visual expression while retaining scenario continuity.
-    - id: interop-ui
-      domain: review of UI implementation, accessibility, rendered states, and interface rules
-      winner: web-ui-reviewer
-      rationale: Supply scenario findings; consume technical UI findings without claiming certification or independent approval.
     - id: interop-spa
       domain: React SPA routing, data, forms, state, and integration correctness
       winner: react-spa-engineer

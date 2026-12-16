@@ -77,8 +77,7 @@ correctness separate from bundle optimization.
 Do not invent a partially accessible listbox, combobox, tabs, menu, or dialog in
 an app-architecture example. Prefer the accepted project primitive. If a new
 reusable widget is required, hand its component contract to
-`react-components-engineer`; use the Accessibility reference and
-`web-ui-reviewer` for the integration and audit boundaries.
+`react-components-engineer`; use the Accessibility reference for integration checks.
 
 ## Verification
 

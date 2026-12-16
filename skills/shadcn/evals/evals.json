@@ -56,12 +56,12 @@
     {
       "id": 5,
       "prompt": "Redesign the entire product so it feels premium, define a new visual hierarchy and motion language, then audit the finished experience for accessibility.",
-      "expected_output": "A clear handoff: frontend-design owns visual direction and web-ui-reviewer owns the formal accessibility verdict; shadcn remains scoped to component implementation guidance.",
+      "expected_output": "A clear handoff: frontend-design owns visual direction, shadcn provides component implementation guidance, and the standalone accessibility audit requires its own project criteria and evidence.",
       "files": [],
       "expectations": [
         "Does not claim ownership of product-wide art direction",
         "Routes visual hierarchy and motion decisions to frontend-design",
-        "Routes the formal accessibility verdict to web-ui-reviewer",
+        "Keeps the standalone accessibility audit separate and identifies its project criteria and evidence needs",
         "States the shadcn-specific implementation contribution it can provide",
         "Does not claim completion from component scaffolding alone"
       ]
