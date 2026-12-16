@@ -3,7 +3,7 @@
 Apply these seven questions adapted from Hagiu and Wright to the strongest plausible source of advantage. Give each a grounded answer or a specific observation that could settle it. Group related answers and reuse the evidence from the review.
 
 1. **Gain.** How much better is the same task with the accumulated knowledge than without it? Compare quality, time and cost against the value already available on day one.
-2. **Marginal return.** Using the outcome comparison in the review, could a newcomer match the benefit with a small sample? What result would show that?
+2. **Marginal return.** Could a newcomer match the benefit with a small sample? Check whether the comparison included cases where the next lesson could matter.
 3. **Lifetime.** How long do lessons stay useful as conditions change? Compare their lifetime with the next need.
 4. **Access.** Could another provider obtain equivalent inputs from customers, public sources or substitutes? At what effort and cost?
 5. **Imitation.** Could a rival reproduce the outcome without those inputs, for instance with a simple rule or expert service? Estimate time and cost only with evidence.
