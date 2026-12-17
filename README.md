@@ -153,13 +153,16 @@ In `forward-tests/` it also reads `forward-test-runs-*.json`. Other sources are
 A file can contain one study or an array of studies. Raw assignments in
 `study.json` without a study or series are skipped.
 
-In **Results by skill**, the indicator and linked health status apply to the
-current catalog version. An individual `PASS` closes the trials covered by
-that audit. An open audit decision, an outstanding check, or a failed trial
-outside an accepted audit still triggers **Recheck**. A defect recorded after
-acceptance keeps **Needs attention** visible for that version, even if a later
-audit confirms a repair under the same version number. All original outcomes
-and diagnostic repeats remain in the comparison series and pair counts.
+In **Results by skill**, the indicator shows what needs attention in the current
+catalog version. A failed audit or an open defect triggers **Needs attention**.
+A repair submitted for individual review moves to **Recheck** if no other
+defect remains open. A confirmed repair can return the same version to
+**In good shape**. Earlier findings, trial outcomes and diagnostic repeats
+remain in the history.
+
+An individual `PASS` covers only the work reviewed. An outstanding decision,
+requested follow-up or failed trial outside an accepted audit still triggers
+**Recheck**. Missing or inconclusive individual evidence gives **Evidence needed**.
 
 The generator recognizes version labels in comparisons and audit snapshots,
 and matches a versioned acceptance observation to its decision time. The
@@ -168,3 +171,10 @@ snapshots and named variants to their reviewed versions. It also cites decisions
 recorded only in prose. Use `check` for a follow-up that the cited review leaves
 open and `summary` for the history of a study. Add a binding when a new record
 needs one.
+
+For a repair, add `recheck` to the index entry for the reviewed version, study,
+snapshot and source. Set `attempt` to the individual review attempt ID and
+`defects` to the IDs of the findings it covers. See the `typescript-test-engineer`
+entry. The handoff must follow each finding. The generator reads the final
+decision from the audit record. Only a dated `PASS` at or after the handoff
+closes the listed findings.

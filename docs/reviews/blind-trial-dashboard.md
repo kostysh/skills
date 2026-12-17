@@ -14,10 +14,10 @@
 
 **Indicator legend for the current catalog version**
 
-- 🔴 **Needs attention** — A current audit failed or a defect was recorded after acceptance.
-- 🟠 **Recheck** — An audit decision, a requested follow-up, or a failed trial still needs review.
+- 🔴 **Needs attention** — A current audit failed or a confirmed defect remains open.
+- 🟠 **Recheck** — A repair awaits confirmation, or an audit, follow-up or failed trial still needs review.
 - ⚪ **Evidence needed** — Individual evidence for this version is missing or inconclusive.
-- 🟢 **In good shape** — This version passed its individual review in the tested scope.
+- 🟢 **In good shape** — This version passed individual review in the tested scope. All known defects in that scope are closed.
 
 Select a skill for its comparison series or a linked health status for the supporting evidence. Pair counts include earlier versions. [How to read the trial counts](#how-to-read-the-results)
 
@@ -59,7 +59,7 @@ Select a skill for its comparison series or a linked health status for the suppo
 | 🟢 | [spec-engineer](#spec-engineer) | 0.2.16 | [In good shape](gpt-6-2/23/independent-audit.md) | 5 | 0 | 0 | 5 | 0 | 0 | [Study](gpt-6-2/23/assessment.md) |
 | 🟢 | [supabase-engineer](#supabase-engineer) | 0.1.8 | [In good shape](gpt-6-2/21/independent-audit.md) | 6 | 0 | 0 | 5 | 0 | 1 | [Study](gpt-6-2/21/assessment.md) |
 | 🟢 | [typescript-engineer](#typescript-engineer) | 0.2.3 | [In good shape](gpt-6-2/05/remediation/independent-audit.md) | 12 | 0 | 0 | 6 | 0 | 6 | [Study 1](gpt-6-2/05/assessment.md) · [Study 2](gpt-6-2/05/remediation/assessment.md) |
-| 🔴 | [typescript-test-engineer](#typescript-test-engineer) | 0.1.13 | [Needs attention](../../skills/typescript-test-engineer/docs/logs/implementation-log-20261213-2.md) | 28 | 4 | 3 | 18 | 1 | 2 | [Study 1](gpt-6-2/16/assessment.md) · [Study 2](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/README.md) · [Study 3](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/original.json) |
+| 🟢 | [typescript-test-engineer](#typescript-test-engineer) | 0.1.13 | [In good shape](../../skills/typescript-test-engineer/docs/logs/implementation-log-20261213-2.md) | 28 | 4 | 3 | 18 | 1 | 2 | [Study 1](gpt-6-2/16/assessment.md) · [Study 2](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/README.md) · [Study 3](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/original.json) |
 | ⚪ | [web-ux-engineer](#web-ux-engineer) | 0.1.2 | [Evidence needed](gpt-6-2/09/assessment.md) | 5 | 0 | 0 | 5 | 0 | 0 | [Study](gpt-6-2/09/assessment.md) |
 
 ## How to read the results
@@ -691,8 +691,6 @@ Version 0.2.9 lost one comparison with ambiguous column labels. Both variants re
 
 ### typescript-test-engineer
 
-A defect was recorded after acceptance. See the audit history for any subsequent repair.
-
 [Study record](audit-metrics-20261119/history/16.json) · [Trial evidence](gpt-6-2/16/assessment.md) · Executor gpt-6.2-sol / medium
 
 | Series | Left / right | Phase | Assigned | Better | Worse | Both passed | Both failed | Insufficient |
@@ -704,7 +702,7 @@ A defect was recorded after acceptance. See the audit history for any subsequent
 
 [Study record](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/study.json) · [Trial evidence](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/README.md) · Executor gpt-6.3-astra / ultra
 
-Both candidates carried version 0.1.13. The indicator reflects five findings recorded after the first acceptance. The independent re-audit passed the corrected candidate before release, with no open P1 or P2 findings.
+Both candidates carried version 0.1.13. Reviewers found five defects after the first acceptance. Before release, an independent re-audit confirmed all five repairs and passed the corrected candidate.
 
 | Series | Left / right | Phase | Assigned | Better | Worse | Both passed | Both failed | Insufficient |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

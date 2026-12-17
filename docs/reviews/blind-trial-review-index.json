@@ -188,7 +188,11 @@
     "source": "skills/typescript-test-engineer/docs/logs/implementation-log-20261213-2.md",
     "study": "PR52-fix",
     "variants": ["fix"],
-    "summary": "Both candidates carried version 0.1.13. The indicator reflects five findings recorded after the first acceptance. The independent re-audit passed the corrected candidate before release, with no open P1 or P2 findings.",
+    "recheck": {
+      "attempt": "re-audit",
+      "defects": ["52-UI", "52-time", "52-refs", "52-async", "52-record"]
+    },
+    "summary": "Both candidates carried version 0.1.13. Reviewers found five defects after the first acceptance. Before release, an independent re-audit confirmed all five repairs and passed the corrected candidate.",
     "snapshot": "bad69781f842edcf6f4eaf8e258f145be6a8bf70731e937c37c0abfeb1b75ab0"
   },
   "web-ui-reviewer": {

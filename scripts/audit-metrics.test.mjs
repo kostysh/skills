@@ -300,6 +300,80 @@ test('Current health follows the version and the final decision in each audit ch
   assert.equal(status({ version, verdict: 'PASS', source }), 'Needs attention');
 });
 
+test('A repair awaiting individual review is orange until a dated decision covers every defect', () => {
+  const version = '1.2.0';
+  const original = study('original');
+  const repair = study('repair');
+  const time = (n) => new Date(Date.UTC(2026, 0, 1, 0, 0, n)).toISOString();
+  original.observation = {
+    version,
+    accepted: time(1),
+    defects: [{ id: 'list', at: time(2), source }, { id: 'timer', at: time(3), source }],
+  };
+  original.attempts = [{ id: 'first', snapshot: version, decided: time(1), verdict: 'PASS', source }];
+  const attempt = { id: 'retry', snapshot: 'fixed', source: 'README.md', handed: time(4) };
+  repair.attempts = [attempt];
+  const note = {
+    version,
+    study: repair.study,
+    snapshot: attempt.snapshot,
+    source: attempt.source,
+    recheck: { attempt: attempt.id, defects: ['list', 'timer'] },
+  };
+  const assess = () => assessSkill(version, analyzeStudies([original, repair]).studies, note);
+  assert.equal(assess().status, 'Recheck');
+  attempt.verdict = 'FAIL';
+  attempt.decided = time(5);
+  assert.equal(assess().status, 'Needs attention');
+  attempt.verdict = 'PASS';
+  assert.equal(assess().status, 'In good shape');
+  assert.equal(assess().source, attempt.source);
+  assert.equal(original.observation.defects.length, 2);
+
+  note.check = 'Verify the platform-specific behavior.';
+  assert.equal(assess().status, 'Recheck');
+  delete note.check;
+  note.recheck.defects.pop();
+  assert.equal(assess().status, 'Needs attention');
+  delete attempt.verdict;
+  delete attempt.decided;
+  assert.equal(assess().status, 'Needs attention');
+});
+
+test('An unrelated, joint or stale PASS cannot clear a confirmed defect', () => {
+  const version = '1.2.0';
+  const doc = study();
+  doc.observation = { version, defects: [{ id: 'ticket', at: '2026-01-03T00:00:00Z', source }] };
+  const audit = {
+    id: 'retry',
+    snapshot: version,
+    verdict: 'PASS',
+    source,
+    handed: '2026-01-04T00:00:00Z',
+    decided: '2026-01-05T00:00:00Z',
+  };
+  const note = {
+    version,
+    study: doc.study,
+    snapshot: version,
+    source,
+    recheck: { attempt: audit.id, defects: ['ticket'] },
+  };
+  for (const change of [
+    { id: 'different' },
+    { source: 'README.md' },
+    { scope: 'joint' },
+    { snapshot: '1.3.0' },
+    { handed: '2026-01-02T00:00:00Z' },
+    { decided: undefined },
+    { decided: '2026-01-03T12:00:00Z' },
+  ]) {
+    doc.attempts = [{ ...audit, ...change }];
+    const result = assessSkill(version, analyzeStudies([doc]).studies, note);
+    assert.equal(result.status, 'Needs attention', JSON.stringify(change));
+  }
+});
+
 test('Current trial outcomes follow the tested side and exclude regrades and unknown variants', () => {
   const doc = study();
   const version = '1.2.0';
