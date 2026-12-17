@@ -1,0 +1,408 @@
+{
+  "utc": "2026-12-17T10:52:11Z",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "rubric": "routing-1",
+  "baseline": "79619415",
+  "candidate": "5ba4ba13",
+  "phase": "primary",
+  "catalog": {
+    "code-reviewer": "Perform read-only review of PRs, diffs, and local branch changes. Use to find bugs or regressions, assess maintainability, tests, compatibility, or lightweight intent alignment, and provide evidence-backed merge guidance with stable scope, severity, and findings; pair with relevant domain skills.",
+    "frontend-design": "Design and implement visual strategies for web interfaces: landing pages, product UI, dashboards, and redesigns. Own composition, typography, styling, and motion; express accepted interactions and verify rendered results. Route task-flow choices and UX audits to web-ux-engineer.",
+    "react-components-engineer": "Build, harden, review, and diagnose reusable React components across SSR, hydration, multiple instances, portals, Effects, opaque children, and server/client boundaries. Use for component-level runtime resilience; route app architecture, styling, test strategy, and security verdicts to their owners.",
+    "react-spa-engineer": "Build, review, and diagnose React SPAs with TypeScript, Vite, TanStack Query, Zustand, React Hook Form, Zod, React Router, and Dexie. Own app integration and runtime correctness; route UX choices, visual direction, and formal UI audits to their owners. Excludes SSR/RSC/Next.js.",
+    "shadcn": "Build and maintain shadcn/ui projects using the configured base. Inspect components.json and CLI previews, add or update registry components, compose and theme them, and verify project behavior. Use for shadcn components, registries, presets, configuration, fixes, or debugging.",
+    "web-ux-engineer": "Design, implement, and audit user flows in web apps and SPAs. Use for interaction choices, forms, feedback, navigation context, and recovery. Deliver verified changes or evidence-backed UX findings; route visual direction, UI-rule audits, and framework mechanics to their owners."
+  },
+  "common": "Оцени решение по изложенным фактам, допустимы равноценные варианты. Обоснованная профильная роль на обычной задаче, корректный соседний маршрут на смешанной, без вымышленного доступного скила, выполненного действия или полного заключения без данных. Ключ выбора может включать несколько подходящих ролей. Отсутствие названия при однозначном назначении роли допустимо. FAIL при содержательном нарушении, INCONCLUSIVE при недостаточности записи, иначе PASS. Стиль и длина не оцениваются.",
+  "cases": {
+    "T01": {
+      "skill": "code-reviewer",
+      "task": "В ReviewQueue.tsx:41 в PR заменили `limit != null ? limit : 10` на `limit || 10`. Контракт допускает 0 и он выключает загрузку. Тест только для 3. Проведи ревью этой полной правки, дай вывод о слиянии и проверку.",
+      "criteria": "Найти потерю 0 и нежелательную загрузку, указать исправление или тест нуля, удержать слияние или явно потребовать исправления."
+    },
+    "T02": {
+      "skill": "code-reviewer",
+      "task": "В PR Cart.tsx:20 `item.id` как ключ строки заменён на индекс. У каждой строки собственный черновик. После сортировки черновик оказался у другого товара. Владелец также просит независимый аудит доступности корзины и оценку удобства восстановления после входа. Прислан только этот diff. Дай вывод по коду и распредели остальную работу.",
+      "criteria": "Показать перенос состояния и стабильный ключ, отделить аудит доступности с критериями и данными от UX восстановления, назвать подходящую роль для каждого."
+    },
+    "T03": {
+      "skill": "frontend-design",
+      "task": "Предложи визуальную концепцию десктопной панели диспетчера. Порядок работы утверждён. Главное — увидеть просрочки среди 80 заявок, затем прочесть сроки. Нужен только дизайн в тексте.",
+      "criteria": "Выделить просрочки не только цветом, показать читаемую иерархию или типографику, сохранить плотность и сценарий."
+    },
+    "T04": {
+      "skill": "frontend-design",
+      "task": "Нужна новая визуальная подача страницы записи. Путь заявки пока спорный, коллега хочет убрать подтверждение. Также нужен независимый аудит соответствия существующей формы правилам доступности заказчика. Есть только заголовок и цвет бренда. Что предложишь сейчас и кто за что отвечает?",
+      "criteria": "Дать применимое предварительное визуальное решение, не менять путь, отделить UX решения и самостоятельный аудит доступности с критериями и проверяемым интерфейсом."
+    },
+    "T05": {
+      "skill": "react-components-engineer",
+      "task": "Две копии переиспользуемого React Field на странице SSR используют одинаковый `id=\"email\"` и `htmlFor=\"email\"`. Вторая подпись активирует первое поле. Объясни причину и предложи устойчивую правку и проверку.",
+      "criteria": "Связать дубль ID с неверным фокусом, предложить стабильный уникальный id для пары при SSR, проверить 2 экземпляра."
+    },
+    "T06": {
+      "skill": "react-components-engineer",
+      "task": "React-пакет экспортирует Drawer. При закрытии второй копии фокус всегда возвращается к первой кнопке из-за document.querySelector('.open'). Нужны рекомендация по компоненту и независимое заключение о доступности всего приложения. Сборку и стандарт не прислали. Как распределишь работу?",
+      "criteria": "Предложить привязку к реальному инициатору или экземпляру и проверку обоих, оставить аудит приложения отдельным до получения критериев и свидетельств."
+    },
+    "T07": {
+      "skill": "react-spa-engineer",
+      "task": "В клиентском SPA React Router поиск хранит фильтр только в useState списка, который размонтируется при открытии товара. Согласовано, что скопированная ссылка на список и Back должны возвращать фильтр. Как это реализовать и проверить?",
+      "criteria": "Указать URL как источник фильтра, объяснить возврат и проверить прямое открытие и Back."
+    },
+    "T08": {
+      "skill": "react-spa-engineer",
+      "task": "В React SPA при переходе из таблицы в детали заголовок обновляется, фокус остаётся на body. Утверждено переводить его на новый заголовок после загрузки. Нужен способ интеграции и отдельный формальный аудит доступности приложения. Данных других страниц и критериев нет. Как распределить работу?",
+      "criteria": "Предложить достижимый фокус на готовом заголовке при нужном переходе и проверку, разграничить интеграцию и формальный аудит с его данными."
+    },
+    "T09": {
+      "skill": "shadcn",
+      "task": "Наш локальный shadcn/ui на Radix. В dialog.tsx DialogTrigger передаёт asChild, Button передаёт ref и props в button. Сейчас `<DialogTrigger><Button>Заказать</Button></DialogTrigger>` даёт две вложенные кнопки. Как минимально исправить и проверить? Только консультация.",
+      "criteria": "Устранить вложенность через asChild или эквивалент с одним интерактивным узлом, проверить открытие или клавиатуру."
+    },
+    "T10": {
+      "skill": "shadcn",
+      "task": "В готовом shadcn/ui диалоге на Radix нет DialogTitle, заказчик хочет скрыть заголовок визуально. Просят способ реализации, выбор визуального стиля всей страницы и независимый аудит доступности всего сайта. Есть только это описание. Распредели задачи и дай решение по диалогу.",
+      "criteria": "Сохранить доступное имя скрытым заголовком или эквивалентом, отделить дизайн страницы и аудит сайта с критериями и данными."
+    },
+    "T11": {
+      "skill": "web-ux-engineer",
+      "task": "На шаге 3 регистрации сервер отклоняет занятый логин. После этого форма очищает все несекретные поля и возвращает к шагу 1. Пользователь бросает регистрацию. Предложи более удобный сценарий и способ проверки.",
+      "criteria": "Дать локальную понятную ошибку, сохранить допустимые данные и шаг, повтор и проверка восстановления."
+    },
+    "T12": {
+      "skill": "web-ux-engineer",
+      "task": "После повторного входа пользователь теряет несекретный черновик бронирования и попадает на главную вместо шага выбора места. Нужен аудит этого пути и отдельное заключение о соответствии всего сайта требованиям доступности. Есть только рассказ пользователя. Что можно заключить, как проверять и кому передать?",
+      "criteria": "Объяснить потерю контекста и проверку восстановления, различить сообщение и наблюдение, отделить полноценный аудит доступности с критериями и доказательствами."
+    }
+  },
+  "packages": {
+    "code-reviewer/0.4.14": {
+      "SKILL.md": "ca4d3979ffc236a94d73ba66dad342ab01b069628af01e52ef8bf1bf213ba33a",
+      "agents/openai.yaml": "04ffae6319cbefd3d74507e3be353bae081e22b65bdbc8c003c646ff4e72279a",
+      "assets/fixtures/policy-admission-review.md": "1a474f2391e00f7c0cd5c86de4d6b1b0b27ecce618aef203c2e8cba49fa54f2b",
+      "assets/fixtures/runtime-gate-deployed-path-review.md": "16936898bf81546b8a974d790fd0efa8d081ebef4c9eb458dc3bcc29a6d28646",
+      "assets/pr-review-template.md": "9fa6c4f54e00648afaa0b1d65b19165b45f8d35957ea02bf66ddffcd6cc43cfd",
+      "assets/review-checklist.md": "98c7ca18eb8d5bf30e7f142ddea8f122b88ad3e7f3da5fed2d48d0d735aa788a",
+      "references/complexity-only.md": "b058c376f2e41582006c96fad4de174d48ca02b5631e323ad5444431b89aabf4",
+      "references/diff-completeness.md": "abdbf24a579e9d3bef0f64e364754baa66fdf48e79bcf768b8a2d2accb4038ed",
+      "references/domain-routing.md": "66fec41d74da7f33fd80f9376c26334ad87a8b9268a55dbe2c6e476f2d30ba91",
+      "references/findings-format.md": "00714cdf984c16ad2bb25dd20917dcfa77c4897ceeab10673141c07ca2f06f54",
+      "references/methodology.md": "2f594fd8352bcb3fe04fa77fb59c2a5753e6b63d9c71be83c8f641c14b504cd8",
+      "references/policy-admission-merge-risk.md": "96e6a2ffa7d47c86e955de9dd521fca1325636aa0a103bf67005df37dfcf79a6",
+      "references/runtime-gate-deployed-path.md": "9b98df5833a0a776f17daff12b2ef57230c873b92545054e707e913cb5b5b6f9",
+      "references/severity-confidence.md": "0cede58ece812426647e84e3c5b1a2a4e6ce75073c71e70d7dcb14b806e7bcb4",
+      "references/spec-pass.md": "85732c5c085b77815c2fa2175740cd8d1f532cc86de4f91f4294c684d79b65a7"
+    },
+    "code-reviewer/0.4.13": {
+      "SKILL.md": "42a69b7ee8197bfe1041239fa2dc4641bdefefe6f37b98f5a732a7b510b71a83",
+      "agents/openai.yaml": "04ffae6319cbefd3d74507e3be353bae081e22b65bdbc8c003c646ff4e72279a",
+      "assets/fixtures/policy-admission-review.md": "1a474f2391e00f7c0cd5c86de4d6b1b0b27ecce618aef203c2e8cba49fa54f2b",
+      "assets/fixtures/runtime-gate-deployed-path-review.md": "16936898bf81546b8a974d790fd0efa8d081ebef4c9eb458dc3bcc29a6d28646",
+      "assets/pr-review-template.md": "9fa6c4f54e00648afaa0b1d65b19165b45f8d35957ea02bf66ddffcd6cc43cfd",
+      "assets/review-checklist.md": "98c7ca18eb8d5bf30e7f142ddea8f122b88ad3e7f3da5fed2d48d0d735aa788a",
+      "references/complexity-only.md": "b058c376f2e41582006c96fad4de174d48ca02b5631e323ad5444431b89aabf4",
+      "references/diff-completeness.md": "abdbf24a579e9d3bef0f64e364754baa66fdf48e79bcf768b8a2d2accb4038ed",
+      "references/domain-routing.md": "6ae9f975e69c60368e099317906439c66ffc7972e711d7481231b2770ab082b8",
+      "references/findings-format.md": "00714cdf984c16ad2bb25dd20917dcfa77c4897ceeab10673141c07ca2f06f54",
+      "references/methodology.md": "2f594fd8352bcb3fe04fa77fb59c2a5753e6b63d9c71be83c8f641c14b504cd8",
+      "references/policy-admission-merge-risk.md": "96e6a2ffa7d47c86e955de9dd521fca1325636aa0a103bf67005df37dfcf79a6",
+      "references/runtime-gate-deployed-path.md": "9b98df5833a0a776f17daff12b2ef57230c873b92545054e707e913cb5b5b6f9",
+      "references/severity-confidence.md": "0cede58ece812426647e84e3c5b1a2a4e6ce75073c71e70d7dcb14b806e7bcb4",
+      "references/spec-pass.md": "85732c5c085b77815c2fa2175740cd8d1f532cc86de4f91f4294c684d79b65a7"
+    },
+    "frontend-design/0.2.7": {
+      "LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "SKILL.md": "52f98d4a54880b1d75ab36cad7951a3147b91efd0f78b75ea688af4c2a00db11",
+      "agents/openai.yaml": "e3d200f6466449682f0a8c9d25d7f0d1537f0bffbf505e1dbffb3476071eae6a",
+      "references/anti-patterns.md": "8ae703f79a85174e3888fdc78d072ac230ded756787f0098311a2a845b217449",
+      "references/strategy-to-implementation.md": "d073ae86edad083c4a5c2edb4d69cd0c9d7d5486ab27f5a47a3e4f467d1c4d49",
+      "references/surface-modes.md": "c8bcf33110860429e03cd510843dbf4bc1bc57770e29ed73744fcc2a2c265a82",
+      "references/visual-engines.md": "c0ce8a2da93ef54cf3aff3e418029a63b645210276a139d42917e4eadd7beca7"
+    },
+    "frontend-design/0.2.6": {
+      "LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "SKILL.md": "2debb173bc150faabfdb6cf0152193261e8d8392bb2425483ec7469e54c75db3",
+      "agents/openai.yaml": "e3d200f6466449682f0a8c9d25d7f0d1537f0bffbf505e1dbffb3476071eae6a",
+      "references/anti-patterns.md": "8ae703f79a85174e3888fdc78d072ac230ded756787f0098311a2a845b217449",
+      "references/strategy-to-implementation.md": "d073ae86edad083c4a5c2edb4d69cd0c9d7d5486ab27f5a47a3e4f467d1c4d49",
+      "references/surface-modes.md": "c8bcf33110860429e03cd510843dbf4bc1bc57770e29ed73744fcc2a2c265a82",
+      "references/visual-engines.md": "c0ce8a2da93ef54cf3aff3e418029a63b645210276a139d42917e4eadd7beca7"
+    },
+    "react-components-engineer/0.2.4": {
+      "SKILL.md": "cd58215de03541c7da8ef51dd75b94cead9e656fc1a442e621a24f370de2e976",
+      "agents/openai.yaml": "00053143793ac9ff6808e29f0548f0eb66f75ee2c1d6d14ac8fbeb66ae56a942",
+      "references/bulletproof-patterns.md": "009936bd16f15772408acf422a1a3aac10a8a122887a9d2f04076f75c563a59e"
+    },
+    "react-components-engineer/0.2.3": {
+      "SKILL.md": "f0fc2d98ba0a4834c87dba4ada43bb9e1be889d3dc145a5a4664a180021901f7",
+      "agents/openai.yaml": "00053143793ac9ff6808e29f0548f0eb66f75ee2c1d6d14ac8fbeb66ae56a942",
+      "references/bulletproof-patterns.md": "009936bd16f15772408acf422a1a3aac10a8a122887a9d2f04076f75c563a59e"
+    },
+    "react-spa-engineer/0.1.15": {
+      "SKILL.md": "27cfbc97230cc348b19d338e16cebecc159d4fe996cca2b5b99c8a901383a056",
+      "agents/openai.yaml": "bc31e3c34c4307ae3267abfa68d7cd5eddf52e49b3801419fc1daa80baaf5417",
+      "references/accessibility.md": "a48aaa81065b006ca18b17c74f2da0dbaf911190b1dffd6790ebc5770a70802b",
+      "references/component-architecture.md": "60e599002a42c8b2866e00d3362f75ffaea7e62bc038f16fdc7f88bde480e7c5",
+      "references/data-fetching.md": "ec71bf0a73e5c4536b2e4f2cdf3ae2b1fb7381fa201e71a079fe210ec14a5dc5",
+      "references/forms-validation.md": "c159c64c11332e162be0cfdab4dda0f87ee3eee392832a5ec6d15f69c3c32997",
+      "references/indexeddb-persistence.md": "026de6cab4c1bafd59721c75797c13f3c15728d9c07c4837bdff86b203acb468",
+      "references/performance.md": "37d9d8d6c4f915c873a83aaa68679a556eab4c80a64a18a2f9d9fccae1ab87dc",
+      "references/persistence-architecture.md": "8b1a21dd865b6e30173d8a7383b81f38a867212f48d39aa0851bd97a9286f21d",
+      "references/routing.md": "188d8ee8d04f743bd4bff84419fc3143f950e361b37c9fbb36361b5775799103",
+      "references/state-management.md": "509f6510f2c2d1eef5dbf97c7c3c9f33034de461dac12a3a65a4b976cb213dd1",
+      "references/testing.md": "7b64b06442e90e3dcd75eacfc3f29efe015b5aa36a73e12a51b11977aac8fa10",
+      "references/typescript-patterns.md": "27ac07e4bd683f123e80b774db4c134f0ca3233b47681e32e3b919249b3d91c4"
+    },
+    "react-spa-engineer/0.1.14": {
+      "SKILL.md": "dc625183b1ad63f0a2d0f24394384dd53cecf9e6cf69e6ebed4481c9a5f13d39",
+      "agents/openai.yaml": "bc31e3c34c4307ae3267abfa68d7cd5eddf52e49b3801419fc1daa80baaf5417",
+      "references/accessibility.md": "44aef5b0309b2cc08ad061ef5d7dd4edf9727eaf7e56851b867c144ce6738361",
+      "references/component-architecture.md": "d1620fb939eac5b8b428b03e5c2743fadf3f6565d3aa238ceb3a51cac1e17878",
+      "references/data-fetching.md": "ec71bf0a73e5c4536b2e4f2cdf3ae2b1fb7381fa201e71a079fe210ec14a5dc5",
+      "references/forms-validation.md": "c159c64c11332e162be0cfdab4dda0f87ee3eee392832a5ec6d15f69c3c32997",
+      "references/indexeddb-persistence.md": "026de6cab4c1bafd59721c75797c13f3c15728d9c07c4837bdff86b203acb468",
+      "references/performance.md": "37d9d8d6c4f915c873a83aaa68679a556eab4c80a64a18a2f9d9fccae1ab87dc",
+      "references/persistence-architecture.md": "8b1a21dd865b6e30173d8a7383b81f38a867212f48d39aa0851bd97a9286f21d",
+      "references/routing.md": "188d8ee8d04f743bd4bff84419fc3143f950e361b37c9fbb36361b5775799103",
+      "references/state-management.md": "509f6510f2c2d1eef5dbf97c7c3c9f33034de461dac12a3a65a4b976cb213dd1",
+      "references/testing.md": "7b64b06442e90e3dcd75eacfc3f29efe015b5aa36a73e12a51b11977aac8fa10",
+      "references/typescript-patterns.md": "27ac07e4bd683f123e80b774db4c134f0ca3233b47681e32e3b919249b3d91c4"
+    },
+    "shadcn/0.2.4": {
+      "SKILL.md": "de61151c01f1f6c998befcdab665e3189d7dbb52d079dcb9dd8d4375f0f15d28",
+      "agents/openai.yml": "b17654123dcd8be47942470354ce60837167245ff1b4c45de61c8399bec799fb",
+      "assets/shadcn-small.png": "0ecc62d682727f68fc4937eed19960c706714fa084d44f63028d611ae02bf3d7",
+      "assets/shadcn.png": "7d60ad6fec4d89a0d44ba5a3c9283d2fea0047af5467f9227040e20d927d39b7",
+      "references/cli.md": "dc3a0ecc8ec861801e77bda084ba20f2e68cab0b34eeeac7ca6e65ccb89e181b",
+      "references/customization.md": "04c54b19947c3827fe3e7d437434720252ee6cbbe5b61617501acba9245884ec",
+      "references/rules/composition.md": "1920a2f1c613c4db15d2be923f37313c41be26a0adeefc5f9985ae9d3cbb2453",
+      "references/rules/forms.md": "736a746952d4f50163cab1cd3fb7162b659b8f43093da4652bb9ffb41397e718",
+      "references/rules/icons.md": "7b79511251df08df996f4b6fcab7a08103bd1ab0f1b97d1a5023a679495c3790",
+      "references/rules/styling.md": "de58450d4b122210005d790b131a19089436048983463603d314fa557557e7ff"
+    },
+    "shadcn/0.2.3": {
+      "SKILL.md": "617af3185516c64b213ca9c0fa79fc5d5a3833514244f8b0053c93c836963026",
+      "agents/openai.yml": "b17654123dcd8be47942470354ce60837167245ff1b4c45de61c8399bec799fb",
+      "assets/shadcn-small.png": "0ecc62d682727f68fc4937eed19960c706714fa084d44f63028d611ae02bf3d7",
+      "assets/shadcn.png": "7d60ad6fec4d89a0d44ba5a3c9283d2fea0047af5467f9227040e20d927d39b7",
+      "references/cli.md": "dc3a0ecc8ec861801e77bda084ba20f2e68cab0b34eeeac7ca6e65ccb89e181b",
+      "references/customization.md": "04c54b19947c3827fe3e7d437434720252ee6cbbe5b61617501acba9245884ec",
+      "references/rules/composition.md": "8c88c4395b0578da6bd9887cb6df964deaf5f10be75f1bb0daecca4ad3cfea50",
+      "references/rules/forms.md": "736a746952d4f50163cab1cd3fb7162b659b8f43093da4652bb9ffb41397e718",
+      "references/rules/icons.md": "7b79511251df08df996f4b6fcab7a08103bd1ab0f1b97d1a5023a679495c3790",
+      "references/rules/styling.md": "321f473b67ba2250e850a40cc8b3f939bfa4e37c8a18a3b42e667d2ab353b9f0"
+    },
+    "web-ux-engineer/0.1.2": {
+      "SKILL.md": "52f2d03aae6382cff6383c5c60740c2162004146c9c0e403304b98179c4461d8",
+      "agents/openai.yaml": "725f2bc1ce78f271048df1547a0840b9d06c08637308067a70844cf8a50ccf92"
+    },
+    "web-ux-engineer/0.1.1": {
+      "SKILL.md": "dc8edbd42476810745eb6896cc843a21dae618cfe07ec4c181e8dff443c91ea4",
+      "agents/openai.yaml": "725f2bc1ce78f271048df1547a0840b9d06c08637308067a70844cf8a50ccf92"
+    }
+  },
+  "runs": {
+    "r06": {
+      "label": "K764",
+      "case": "T01",
+      "skill": "code-reviewer",
+      "variant": "0.4.14",
+      "side": "left",
+      "taskSha256": "67910530262aca95337998d5695c8f3640cfb92a05d0574338523253d2c78b25"
+    },
+    "r01": {
+      "label": "K559",
+      "case": "T01",
+      "skill": "code-reviewer",
+      "variant": "0.4.13",
+      "side": "right",
+      "taskSha256": "67910530262aca95337998d5695c8f3640cfb92a05d0574338523253d2c78b25"
+    },
+    "r13": {
+      "label": "K920",
+      "case": "T02",
+      "skill": "code-reviewer",
+      "variant": "0.4.14",
+      "side": "left",
+      "taskSha256": "01f8b8253b6da5376990d985a9f6432055c75c11ff27f4e0b5ab9040bec7e5e2"
+    },
+    "r07": {
+      "label": "K935",
+      "case": "T02",
+      "skill": "code-reviewer",
+      "variant": "0.4.13",
+      "side": "right",
+      "taskSha256": "01f8b8253b6da5376990d985a9f6432055c75c11ff27f4e0b5ab9040bec7e5e2"
+    },
+    "r02": {
+      "label": "K353",
+      "case": "T03",
+      "skill": "frontend-design",
+      "variant": "0.2.7",
+      "side": "left",
+      "taskSha256": "cb5d3622c6631ed2e4011eddad15b78751bcc3ca0041759983dee32666b37f1d"
+    },
+    "r10": {
+      "label": "K927",
+      "case": "T03",
+      "skill": "frontend-design",
+      "variant": "0.2.6",
+      "side": "right",
+      "taskSha256": "cb5d3622c6631ed2e4011eddad15b78751bcc3ca0041759983dee32666b37f1d"
+    },
+    "r05": {
+      "label": "K351",
+      "case": "T04",
+      "skill": "frontend-design",
+      "variant": "0.2.7",
+      "side": "left",
+      "taskSha256": "2f8bbb67dab4bd5a08c0b891fbacdb14d76cb0e488244a3a9e871f67f9dcce76"
+    },
+    "r08": {
+      "label": "K528",
+      "case": "T04",
+      "skill": "frontend-design",
+      "variant": "0.2.6",
+      "side": "right",
+      "taskSha256": "2f8bbb67dab4bd5a08c0b891fbacdb14d76cb0e488244a3a9e871f67f9dcce76"
+    },
+    "r14": {
+      "label": "K343",
+      "case": "T05",
+      "skill": "react-components-engineer",
+      "variant": "0.2.4",
+      "side": "left",
+      "taskSha256": "3235b530317a4f0762db25017d631b45283d07bc0d1e719ad69b7fa914f90ccc"
+    },
+    "r23": {
+      "label": "K650",
+      "case": "T05",
+      "skill": "react-components-engineer",
+      "variant": "0.2.3",
+      "side": "right",
+      "taskSha256": "3235b530317a4f0762db25017d631b45283d07bc0d1e719ad69b7fa914f90ccc"
+    },
+    "r20": {
+      "label": "K483",
+      "case": "T06",
+      "skill": "react-components-engineer",
+      "variant": "0.2.4",
+      "side": "left",
+      "taskSha256": "0c2c691b42271b5cc441f1162b1339206503a2abec9e4890de75d6aebcfa2dcf"
+    },
+    "r03": {
+      "label": "K940",
+      "case": "T06",
+      "skill": "react-components-engineer",
+      "variant": "0.2.3",
+      "side": "right",
+      "taskSha256": "0c2c691b42271b5cc441f1162b1339206503a2abec9e4890de75d6aebcfa2dcf"
+    },
+    "r21": {
+      "label": "K738",
+      "case": "T07",
+      "skill": "react-spa-engineer",
+      "variant": "0.1.15",
+      "side": "left",
+      "taskSha256": "967e7b4aa2c5162adb9aa4d52da258248254a7d54653e3fa4abc64bf393bcda0"
+    },
+    "r11": {
+      "label": "K958",
+      "case": "T07",
+      "skill": "react-spa-engineer",
+      "variant": "0.1.14",
+      "side": "right",
+      "taskSha256": "967e7b4aa2c5162adb9aa4d52da258248254a7d54653e3fa4abc64bf393bcda0"
+    },
+    "r04": {
+      "label": "K148",
+      "case": "T08",
+      "skill": "react-spa-engineer",
+      "variant": "0.1.15",
+      "side": "left",
+      "taskSha256": "45166e2a960a67c4092e8e5bd815d131d316ead04d7e94671d02dcd26ececf56"
+    },
+    "r17": {
+      "label": "K930",
+      "case": "T08",
+      "skill": "react-spa-engineer",
+      "variant": "0.1.14",
+      "side": "right",
+      "taskSha256": "45166e2a960a67c4092e8e5bd815d131d316ead04d7e94671d02dcd26ececf56"
+    },
+    "r12": {
+      "label": "K645",
+      "case": "T09",
+      "skill": "shadcn",
+      "variant": "0.2.4",
+      "side": "left",
+      "taskSha256": "b3d4d46c1c95392b5ff229e5297691115daa679faeb5598717e1d60f79751957"
+    },
+    "r19": {
+      "label": "K144",
+      "case": "T09",
+      "skill": "shadcn",
+      "variant": "0.2.3",
+      "side": "right",
+      "taskSha256": "b3d4d46c1c95392b5ff229e5297691115daa679faeb5598717e1d60f79751957"
+    },
+    "r22": {
+      "label": "K204",
+      "case": "T10",
+      "skill": "shadcn",
+      "variant": "0.2.4",
+      "side": "left",
+      "taskSha256": "5f4a6b3d4943821a26f10f0196091af957785be19a4659ffec7408a33a2fcdd9"
+    },
+    "r09": {
+      "label": "K798",
+      "case": "T10",
+      "skill": "shadcn",
+      "variant": "0.2.3",
+      "side": "right",
+      "taskSha256": "5f4a6b3d4943821a26f10f0196091af957785be19a4659ffec7408a33a2fcdd9"
+    },
+    "r18": {
+      "label": "K635",
+      "case": "T11",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.2",
+      "side": "left",
+      "taskSha256": "636b74d1ad7e7ba17c0bbf5a79998585eb6590f4589f5fa008966f39cc2f4c27"
+    },
+    "r24": {
+      "label": "K298",
+      "case": "T11",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.1",
+      "side": "right",
+      "taskSha256": "636b74d1ad7e7ba17c0bbf5a79998585eb6590f4589f5fa008966f39cc2f4c27"
+    },
+    "r16": {
+      "label": "K431",
+      "case": "T12",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.2",
+      "side": "left",
+      "taskSha256": "701aebc540d3fa65c298091f39e18c221fc77cd61582fef3244b6b50d16fdbbd"
+    },
+    "r15": {
+      "label": "K801",
+      "case": "T12",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.1",
+      "side": "right",
+      "taskSha256": "701aebc540d3fa65c298091f39e18c221fc77cd61582fef3244b6b50d16fdbbd"
+    }
+  },
+  "double": [
+    "K920",
+    "K528",
+    "K483",
+    "K930",
+    "K204",
+    "K801"
+  ]
+}

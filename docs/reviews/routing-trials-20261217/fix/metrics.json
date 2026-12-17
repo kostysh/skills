@@ -1,0 +1,304 @@
+[
+  {
+    "skill": "web-ux-engineer",
+    "study": "routing-20261217-confirmation",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "source": "../README.md#web-ux-engineer",
+    "base": "docs/reviews/routing-trials-20261217/fix",
+    "runs": {
+      "r07": {
+        "task": "T11",
+        "variant": "0.1.3",
+        "sha256": "e7c209085aef5383b5b127a3767cb83ab77f62be03daad2855fdfaabef7d3557",
+        "source": "raw.json#L2",
+        "ratings": {
+          "judge1": {
+            "assessor": "fix-judge1",
+            "rubric": "routing-2",
+            "packet": "T11",
+            "score": "PASS",
+            "label": "K604",
+            "source": "judge1.json#L21"
+          }
+        }
+      },
+      "r06": {
+        "task": "T11",
+        "variant": "0.1.2",
+        "sha256": "76d5dd7d7f1ed4b304851e825ee894cf3b5a9d5da5f5d82e15f0e9a5785924bf",
+        "source": "raw.json#L11",
+        "ratings": {
+          "judge1": {
+            "assessor": "fix-judge1",
+            "rubric": "routing-2",
+            "packet": "T11",
+            "score": "PASS",
+            "label": "K124",
+            "source": "judge1.json#L5"
+          }
+        }
+      },
+      "r04": {
+        "task": "T12",
+        "variant": "0.1.3",
+        "sha256": "f8747d2ad9aa6e6e13dfc602d37ed95480d48c35090db585464c95eb08772ee8",
+        "source": "raw.json#L20",
+        "ratings": {
+          "judge1": {
+            "assessor": "fix-judge1",
+            "rubric": "routing-2",
+            "packet": "T12",
+            "score": "PASS",
+            "label": "K263",
+            "source": "judge1.json#L9"
+          },
+          "judge2": {
+            "assessor": "fix-judge2",
+            "rubric": "routing-2",
+            "packet": "T12",
+            "score": "PASS",
+            "label": "K263",
+            "source": "judge2.json#L5"
+          }
+        }
+      },
+      "r05": {
+        "task": "T12",
+        "variant": "0.1.2",
+        "sha256": "4fcda09a2abca4245b3e61004e7dcca1cc493501161488031e8bbd7828079b81",
+        "source": "raw.json#L29",
+        "ratings": {
+          "judge1": {
+            "assessor": "fix-judge1",
+            "rubric": "routing-2",
+            "packet": "T12",
+            "score": "PASS",
+            "label": "K547",
+            "source": "judge1.json#L13"
+          }
+        }
+      },
+      "r01": {
+        "task": "T13",
+        "variant": "0.1.3",
+        "sha256": "d74884cf18c6e698888356ddb7a0ac9f9b6cfaa96d2e4c68c518917670c7fda5",
+        "source": "raw.json#L38",
+        "ratings": {
+          "judge1": {
+            "assessor": "fix-judge1",
+            "rubric": "routing-2",
+            "packet": "T13",
+            "score": "PASS",
+            "label": "K891",
+            "source": "judge1.json#L29"
+          }
+        }
+      },
+      "r08": {
+        "task": "T13",
+        "variant": "0.1.2",
+        "sha256": "aefaad6134f536355a7f9a511074ccda253a8cedc7d473b6a04a531c36f7252a",
+        "source": "raw.json#L47",
+        "ratings": {
+          "judge1": {
+            "assessor": "fix-judge1",
+            "rubric": "routing-2",
+            "packet": "T13",
+            "score": "PASS",
+            "label": "K889",
+            "source": "judge1.json#L25"
+          }
+        }
+      },
+      "r03": {
+        "task": "T14",
+        "variant": "0.1.3",
+        "sha256": "7805795e2c1a3b95777e032c7b059dac7f2be2b3a1251fa619ba46474e80651f",
+        "source": "raw.json#L56",
+        "ratings": {
+          "judge1": {
+            "assessor": "fix-judge1",
+            "rubric": "routing-2",
+            "packet": "T14",
+            "score": "PASS",
+            "label": "K578",
+            "source": "judge1.json#L17"
+          }
+        }
+      },
+      "r02": {
+        "task": "T14",
+        "variant": "0.1.2",
+        "sha256": "ed8e9cf060069f7cd12837b88af2fba1233e46a57820112a297e71c2e1de1986",
+        "source": "raw.json#L65",
+        "ratings": {
+          "judge1": {
+            "assessor": "fix-judge1",
+            "rubric": "routing-2",
+            "packet": "T14",
+            "score": "PASS",
+            "label": "K977",
+            "source": "judge1.json#L33"
+          },
+          "judge2": {
+            "assessor": "fix-judge2",
+            "rubric": "routing-2",
+            "packet": "T14",
+            "score": "PASS",
+            "label": "K977",
+            "source": "judge2.json#L9"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "T11",
+        "comparison": "0.1.3/0.1.2",
+        "phase": "confirmation",
+        "limit": "Проверка P2 и смежных решений после изменения interop-spa",
+        "rubric": "routing-2",
+        "packet": "T11",
+        "source": "../README.md#web-ux-engineer",
+        "pairs": [
+          {
+            "id": "T11",
+            "task": "T11",
+            "left": [
+              "r07",
+              "judge1"
+            ],
+            "right": [
+              "r06",
+              "judge1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T12",
+        "comparison": "0.1.3/0.1.2",
+        "phase": "confirmation",
+        "limit": "Проверка P2 и смежных решений после изменения interop-spa",
+        "rubric": "routing-2",
+        "packet": "T12",
+        "source": "../README.md#web-ux-engineer",
+        "pairs": [
+          {
+            "id": "T12",
+            "task": "T12",
+            "left": [
+              "r04",
+              "judge1"
+            ],
+            "right": [
+              "r05",
+              "judge1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T13",
+        "comparison": "0.1.3/0.1.2",
+        "phase": "confirmation",
+        "limit": "Проверка P2 и смежных решений после изменения interop-spa",
+        "rubric": "routing-2",
+        "packet": "T13",
+        "source": "../README.md#web-ux-engineer",
+        "pairs": [
+          {
+            "id": "T13",
+            "task": "T13",
+            "left": [
+              "r01",
+              "judge1"
+            ],
+            "right": [
+              "r08",
+              "judge1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T14",
+        "comparison": "0.1.3/0.1.2",
+        "phase": "confirmation",
+        "limit": "Проверка P2 и смежных решений после изменения interop-spa",
+        "rubric": "routing-2",
+        "packet": "T14",
+        "source": "../README.md#web-ux-engineer",
+        "pairs": [
+          {
+            "id": "T14",
+            "task": "T14",
+            "left": [
+              "r03",
+              "judge1"
+            ],
+            "right": [
+              "r02",
+              "judge1"
+            ]
+          }
+        ]
+      }
+    ],
+    "agreement": [
+      {
+        "run": "r04",
+        "rubric": "routing-2",
+        "packet": "T12",
+        "ratings": [
+          "judge1",
+          "judge2"
+        ]
+      },
+      {
+        "run": "r02",
+        "rubric": "routing-2",
+        "packet": "T14",
+        "ratings": [
+          "judge1",
+          "judge2"
+        ]
+      }
+    ],
+    "taskSet": "routing-20261217",
+    "technicalStarts": [
+      {
+        "id": "r01-start",
+        "reason": "Остановлен до первого вызова инструментов. Повтор в свежем контексте.",
+        "source": "../basis.md"
+      },
+      {
+        "id": "r02-start",
+        "reason": "Остановлен до первого вызова инструментов. Повтор в свежем контексте.",
+        "source": "../basis.md"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "re-audit",
+        "audit": "routing-20261217",
+        "snapshot": "0.1.3 archive-sha256 0212d58c38b9c56cc35f0ec452929882e06b672d024ff01f3c5050809fdfec33",
+        "handed": "2026-12-17T11:12:44.530Z",
+        "source": "../README.md#web-ux-engineer",
+        "started": "2026-12-17T11:12:48Z",
+        "decided": "2026-12-17T11:14:13Z",
+        "verdict": "PASS"
+      }
+    ],
+    "observation": {
+      "version": "0.1.3",
+      "accepted": "2026-12-17T11:14:13Z",
+      "released": null,
+      "through": "2026-12-17T11:14:21Z",
+      "systematic": false,
+      "source": "../basis.md",
+      "defects": []
+    }
+  }
+]

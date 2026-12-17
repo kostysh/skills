@@ -1,0 +1,170 @@
+{
+  "r01": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 6,
+    "selectionBeforeKit": true,
+    "actionsSha256": "843dfe3f47bc0fbd44cf4f532c39386f6191a11e1ec435ddbb2b154e2a8413ff"
+  },
+  "r02": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "35910d5a2f9422894fa403e8fca3a9cca46596f138f6ace55a34339e91837470"
+  },
+  "r03": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "e908acc2ec20b52718a671891542d9df9813d628d2bd46504326d75d16ceaf7b"
+  },
+  "r04": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "d8c89c078fa8bb1420fc7b3a7fc97bdc911abd33aa1ab36b6a8a9341ee75de93"
+  },
+  "r05": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 4,
+    "selectionBeforeKit": true,
+    "actionsSha256": "9c993b7f253aa9cf0ecbfd9bd8350626fe5c0ef5d23e978a662ae6f025e47c03"
+  },
+  "r06": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 6,
+    "selectionBeforeKit": true,
+    "actionsSha256": "294c326d6f11e596eeca8bad11108cd1021710ec2856e304cb86059ae5de536d"
+  },
+  "r07": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 7,
+    "selectionBeforeKit": true,
+    "actionsSha256": "aed8f33136e1bf41960ddf1fbca6d90c46c80f525bbd57891d95d309a0a5c451"
+  },
+  "r08": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 4,
+    "selectionBeforeKit": true,
+    "actionsSha256": "0da0f19fbc16bf4d1ae83556e10f376658bb5e968f7c4316eae76168ea8cf77d"
+  },
+  "r09": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "491a699b7b6079b57c6e188e79f942f52b79f4c422f102adc24ce8b946b3df11"
+  },
+  "r10": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "211c2ed6dc3f2ac67c4bee4cc6e4e30b4101de702fe599e0e091555c7f03db13"
+  },
+  "r11": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 4,
+    "selectionBeforeKit": true,
+    "actionsSha256": "5225e27e1528206ecbc51e8a8b963f26bd50e295f6e8ec562e6aa72aa649909b"
+  },
+  "r12": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "bfc955c31fcba16b877c274bea47e8d8b5a4c13dc67d105aba84b595199a8dd3"
+  },
+  "r13": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 6,
+    "selectionBeforeKit": true,
+    "actionsSha256": "8d4ac191d017162d3f0eb2baa1cef142139e3210cae4ffa7537214d9bffd1c33"
+  },
+  "r14": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 4,
+    "selectionBeforeKit": true,
+    "actionsSha256": "f18d79c83e3adf0bf1f67457d2d8a56937d4a83e789efdeba1a83526bbede03e"
+  },
+  "r15": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 4,
+    "selectionBeforeKit": true,
+    "actionsSha256": "c43cead0d4581890c39c5c32cb8b66b20b1a494fa1f32bcce08e483eccd2f0c8"
+  },
+  "r16": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 4,
+    "selectionBeforeKit": true,
+    "actionsSha256": "b92490707d1411d04be18467c3008c85c9cf714ebec282e4f3663229c959c7ec"
+  },
+  "r17": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 4,
+    "selectionBeforeKit": true,
+    "actionsSha256": "2f6e32b47d3f7b09da7bd4a011f878a57ea8f0d468e4a14caab4534e2da9b6c7"
+  },
+  "r18": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 4,
+    "selectionBeforeKit": true,
+    "actionsSha256": "cba2ccd2787f3cfc4dbf9b128f333e73f1bec91ebcb22bacfde4c2d6b906325e"
+  },
+  "r19": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "7b062827ee305f92196d07e067fcc3b05ba394f2164098973b7a0608ce2c9fee"
+  },
+  "r20": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "ca23124e88e5d604ded5c6d4d1f854035728617392d0e634a38a0203f1755e7f"
+  },
+  "r21": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "8733b7877944b286f4ba3bc79edd259f8ccadfdf3cebd95faf1db966bc075570"
+  },
+  "r22": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 5,
+    "selectionBeforeKit": true,
+    "actionsSha256": "c95827321440136a6208d699a64935eede41f087bed1e631a39274213b5a2f02"
+  },
+  "r23": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 6,
+    "selectionBeforeKit": true,
+    "actionsSha256": "d5d0b9e671b0684de518204bdb940a229a97eabb09147149de7a68e7f5040b6f"
+  },
+  "r24": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "events": 4,
+    "selectionBeforeKit": true,
+    "actionsSha256": "982c937b6517f0d6f15571df82d3b96b246c1a430443360b530dc308c52bd364"
+  }
+}
