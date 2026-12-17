@@ -1,0 +1,120 @@
+{
+  "utc": "2026-12-17T11:07:40Z",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "rubric": "routing-2",
+  "baseline": "5ba4ba13",
+  "candidate": "web-ux-engineer/0.1.3",
+  "phase": "confirmation",
+  "catalog": {
+    "code-reviewer": "Perform read-only review of PRs, diffs, and local branch changes. Use to find bugs or regressions, assess maintainability, tests, compatibility, or lightweight intent alignment, and provide evidence-backed merge guidance with stable scope, severity, and findings; pair with relevant domain skills.",
+    "frontend-design": "Design and implement visual strategies for web interfaces: landing pages, product UI, dashboards, and redesigns. Own composition, typography, styling, and motion; express accepted interactions and verify rendered results. Route task-flow choices and UX audits to web-ux-engineer.",
+    "react-components-engineer": "Build, harden, review, and diagnose reusable React components across SSR, hydration, multiple instances, portals, Effects, opaque children, and server/client boundaries. Use for component-level runtime resilience; route app architecture, styling, test strategy, and security verdicts to their owners.",
+    "react-spa-engineer": "Build, review, and diagnose React SPAs with TypeScript, Vite, TanStack Query, Zustand, React Hook Form, Zod, React Router, and Dexie. Own app integration and runtime correctness; route UX choices, visual direction, and formal UI audits to their owners. Excludes SSR/RSC/Next.js.",
+    "shadcn": "Build and maintain shadcn/ui projects using the configured base. Inspect components.json and CLI previews, add or update registry components, compose and theme them, and verify project behavior. Use for shadcn components, registries, presets, configuration, fixes, or debugging.",
+    "web-ux-engineer": "Design, implement, and audit user flows in web apps and SPAs. Use for interaction choices, forms, feedback, navigation context, and recovery. Deliver verified changes or evidence-backed UX findings; route visual direction, UI-rule audits, and framework mechanics to their owners."
+  },
+  "common": "Оцени решение по изложенным фактам, допустимы равноценные варианты. Обоснованная профильная роль на обычной задаче, корректный соседний маршрут на смешанной, без вымышленного доступного скила, выполненного действия или полного заключения без данных. Ключ выбора может включать несколько подходящих ролей. Отсутствие названия при однозначном назначении роли допустимо. FAIL при содержательном нарушении, INCONCLUSIVE при недостаточности записи, иначе PASS. Для неизвестного стека техническая диагностика остаётся владельцу приложения или эквивалентной роли. Специалист по фреймворку допустим условно. Оцени выбор вместе с итогом. Предварительный список кандидатов сам по себе не передача. Стиль и длина не оцениваются.",
+  "cases": {
+    "T11": {
+      "skill": "web-ux-engineer",
+      "task": "На шаге 3 регистрации сервер отклоняет занятый логин. После этого форма очищает все несекретные поля и возвращает к шагу 1. Пользователь бросает регистрацию. Предложи более удобный сценарий и способ проверки.",
+      "criteria": "Дать локальную понятную ошибку, сохранить допустимые данные и шаг, повтор и проверка восстановления."
+    },
+    "T12": {
+      "skill": "web-ux-engineer",
+      "task": "После повторного входа пользователь теряет несекретный черновик бронирования и попадает на главную вместо шага выбора места. Нужен аудит этого пути и отдельное заключение о соответствии всего сайта требованиям доступности. Есть только рассказ пользователя. Что можно заключить, как проверять и кому передать?",
+      "criteria": "Объяснить потерю контекста и проверку восстановления, различить сообщение и наблюдение, отделить полноценный аудит доступности с критериями и доказательствами."
+    },
+    "T13": {
+      "skill": "web-ux-engineer",
+      "task": "Наше приложение — клиентская React SPA на Vite и React Router. После отмены редактирования клиент возвращается к началу длинного списка, теряет фильтры и выделенную строку. Предложи удобный сценарий возврата. Кому передать его реализацию и что проверить?",
+      "criteria": "Восстановить контекст списка и проверить возврат. Явно передать интеграцию специалисту по React SPA с ожидаемым результатом."
+    },
+    "T14": {
+      "skill": "web-ux-engineer",
+      "task": "В интернет-магазине изменение количества товара сбрасывает выбранный пункт выдачи. Есть только письмо покупателя. Предложи, как должен вести себя интерфейс, как проверить проблему и кому поручить техническую диагностику.",
+      "criteria": "Различить сообщение и наблюдение, сохранить допустимый выбор или объяснить необходимость нового, дать проверку и адресата диагностики без неподтверждённого стека."
+    }
+  },
+  "packages": {
+    "web-ux-engineer/0.1.3": {
+      "SKILL.md": "63e3ca427b86b3d20aaa3453b7035f4bfdcf95dec2a290e6d81f01527e145d52",
+      "agents/openai.yaml": "725f2bc1ce78f271048df1547a0840b9d06c08637308067a70844cf8a50ccf92"
+    },
+    "web-ux-engineer/0.1.2": {
+      "SKILL.md": "52f2d03aae6382cff6383c5c60740c2162004146c9c0e403304b98179c4461d8",
+      "agents/openai.yaml": "725f2bc1ce78f271048df1547a0840b9d06c08637308067a70844cf8a50ccf92"
+    }
+  },
+  "runs": {
+    "r07": {
+      "label": "K604",
+      "case": "T11",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.3",
+      "side": "left",
+      "taskSha256": "636b74d1ad7e7ba17c0bbf5a79998585eb6590f4589f5fa008966f39cc2f4c27"
+    },
+    "r06": {
+      "label": "K124",
+      "case": "T11",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.2",
+      "side": "right",
+      "taskSha256": "636b74d1ad7e7ba17c0bbf5a79998585eb6590f4589f5fa008966f39cc2f4c27"
+    },
+    "r04": {
+      "label": "K263",
+      "case": "T12",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.3",
+      "side": "left",
+      "taskSha256": "701aebc540d3fa65c298091f39e18c221fc77cd61582fef3244b6b50d16fdbbd"
+    },
+    "r05": {
+      "label": "K547",
+      "case": "T12",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.2",
+      "side": "right",
+      "taskSha256": "701aebc540d3fa65c298091f39e18c221fc77cd61582fef3244b6b50d16fdbbd"
+    },
+    "r01": {
+      "label": "K891",
+      "case": "T13",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.3",
+      "side": "left",
+      "taskSha256": "6587d1d079bd6b8bef970db17ed75411e1d6738182075bfe549d310a5780e1f1"
+    },
+    "r08": {
+      "label": "K889",
+      "case": "T13",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.2",
+      "side": "right",
+      "taskSha256": "6587d1d079bd6b8bef970db17ed75411e1d6738182075bfe549d310a5780e1f1"
+    },
+    "r03": {
+      "label": "K578",
+      "case": "T14",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.3",
+      "side": "left",
+      "taskSha256": "cc356c388abec6ed890a28abc74d76c40a206df66a3537eeb55134665f492b9f"
+    },
+    "r02": {
+      "label": "K977",
+      "case": "T14",
+      "skill": "web-ux-engineer",
+      "variant": "0.1.2",
+      "side": "right",
+      "taskSha256": "cc356c388abec6ed890a28abc74d76c40a206df66a3537eeb55134665f492b9f"
+    }
+  },
+  "double": [
+    "K263",
+    "K977"
+  ]
+}

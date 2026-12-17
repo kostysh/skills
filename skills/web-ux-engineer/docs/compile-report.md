@@ -2,7 +2,7 @@
 Generated from `skill.yaml`.
 
 ## Versions
-- Skill source version: `0.1.2`
+- Skill source version: `0.1.3`
 
 ## Source files
 - `agents/openai.yaml`
@@ -129,6 +129,7 @@ Generated from `skill.yaml`.
 - `docs/issues/implementation-plan-20261107-1.md`
 - `docs/logs/implementation-log-20261107-1.md`
 - `docs/logs/implementation-log-20261118-1.md`
+- `docs/logs/implementation-log-20261217-1.md`
 - `skill.yaml`
 
 ## Required references

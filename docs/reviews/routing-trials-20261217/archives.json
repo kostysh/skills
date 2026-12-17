@@ -1,0 +1,146 @@
+[
+  {
+    "name": "code-reviewer",
+    "version": "0.4.13",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261213/code-reviewer-0.4.13.tgz",
+    "sha256": "e47d4c382dfb9d8ebbf8f14b29781534ba85596760dce826c4a23ac6ba295f22",
+    "contentHash": "51eead842df7b79bf14af8584ece19785d53da1d16ac258f8b76b85c92360764",
+    "files": 15
+  },
+  {
+    "name": "frontend-design",
+    "version": "0.2.6",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261213/frontend-design-0.2.6.tgz",
+    "sha256": "15ff2849d06f277aede6a988029443deef0b0ba1be2fda0b9b67282cd4649a33",
+    "contentHash": "f05325918f6d02c96eff5685d60e59c5a28ef2dde670b534d703ccd9f75273fc",
+    "files": 7
+  },
+  {
+    "name": "react-components-engineer",
+    "version": "0.2.3",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261213/react-components-engineer-0.2.3.tgz",
+    "sha256": "298cc8f57a28ea57f19bc5c7d31d73d6183deeeb96d9389c7e564f066c45854f",
+    "contentHash": "d283f936a93770630194803cbc58cc457e6f2f421ea8e4d711136c1d9022dffa",
+    "files": 3
+  },
+  {
+    "name": "react-spa-engineer",
+    "version": "0.1.14",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261213/react-spa-engineer-0.1.14.tgz",
+    "sha256": "50a51750c7aadfd5e4334707d29fd87f1d997f92ae99dfb83984470b07e3c8ad",
+    "contentHash": "45a0661fcc3c3ecb7440c70afeb123ac2ec7e496d400ddd2530077c59dd5ac6a",
+    "files": 13
+  },
+  {
+    "name": "shadcn",
+    "version": "0.2.3",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261213/shadcn-0.2.3.tgz",
+    "sha256": "09b32f78bcdfd4c4c3783e64abdf5e2bff70babb33306321c32db9d4e7307870",
+    "contentHash": "9073a030bd560872895ee81394df02a426a192af0a9bee51969bf9c04a049d76",
+    "files": 10
+  },
+  {
+    "name": "web-ux-engineer",
+    "version": "0.1.1",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261213/web-ux-engineer-0.1.1.tgz",
+    "sha256": "a09e7d0d48e6beef406a63ed0c2d3b354cac3dfc818ed8bc076a80d9c78d884f",
+    "contentHash": "9bd90347a1b781d2cf587a1b774b7fc22da99e1b162e6882cc2f1d44de8188b0",
+    "files": 2
+  },
+  {
+    "name": "code-reviewer",
+    "version": "0.4.14",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216/code-reviewer-0.4.14.tgz",
+    "sha256": "9fad92bff4ad234ae1f5a3dd6fe156215e8039c34e2c9b7a1cf3ba0bd1068be6",
+    "contentHash": "dc2ca8d609dae4a7cfb56f05c7e8f7522b93a314a1a24fbf76acf3cde7be0045",
+    "files": 15
+  },
+  {
+    "name": "frontend-design",
+    "version": "0.2.7",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216/frontend-design-0.2.7.tgz",
+    "sha256": "54bfd8f76f0510a57d7b6e3a089a78ab61cde06913e24b506142e1fc3c0accb5",
+    "contentHash": "c7eae2f96d039a473688c04b2965877d2af4afc9bb06516410d2bcde0dbd5076",
+    "files": 7
+  },
+  {
+    "name": "react-components-engineer",
+    "version": "0.2.4",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216/react-components-engineer-0.2.4.tgz",
+    "sha256": "1b5ee60f4616d51cbc2812ee386c65a4796d8f9f50dc0e06bd382b4e50244db9",
+    "contentHash": "d23d78f4c4c851ff2fd8743c902bda473f52eadf2260e9d0e790713e3596aa68",
+    "files": 3
+  },
+  {
+    "name": "react-spa-engineer",
+    "version": "0.1.15",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216/react-spa-engineer-0.1.15.tgz",
+    "sha256": "ebaab75416634699bd2b9f3e9d270c5bcecc18c3ad8466d12fe1c16cdaaff7d4",
+    "contentHash": "e55efe094eb02f691a0722f4b18de7ee9951e59fed32a8fdd8e879587093bf1c",
+    "files": 13
+  },
+  {
+    "name": "shadcn",
+    "version": "0.2.4",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216/shadcn-0.2.4.tgz",
+    "sha256": "b2e54195671fb9361625282467720a3d8f6637b1d48361ec076b8e24e1bcffd9",
+    "contentHash": "52609d82618a9eadc1a17fb62e40f65822c71116403c2b59c8fe6d5964661b22",
+    "files": 10
+  },
+  {
+    "name": "web-ux-engineer",
+    "version": "0.1.2",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216/web-ux-engineer-0.1.2.tgz",
+    "sha256": "b65e5f34fcccf1e9a98de714194bd10ceeec6313ffa63b1723bfea2520463799",
+    "contentHash": "af7d0a953853bc2d7084ea98e0dd7f38f18535e6acbbd973f6a379492d52b483",
+    "files": 2
+  },
+  {
+    "name": "code-reviewer",
+    "version": "0.4.14",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216-2/code-reviewer-0.4.14.tgz",
+    "sha256": "9fad92bff4ad234ae1f5a3dd6fe156215e8039c34e2c9b7a1cf3ba0bd1068be6",
+    "contentHash": "dc2ca8d609dae4a7cfb56f05c7e8f7522b93a314a1a24fbf76acf3cde7be0045",
+    "files": 15
+  },
+  {
+    "name": "frontend-design",
+    "version": "0.2.7",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216-2/frontend-design-0.2.7.tgz",
+    "sha256": "54bfd8f76f0510a57d7b6e3a089a78ab61cde06913e24b506142e1fc3c0accb5",
+    "contentHash": "c7eae2f96d039a473688c04b2965877d2af4afc9bb06516410d2bcde0dbd5076",
+    "files": 7
+  },
+  {
+    "name": "react-components-engineer",
+    "version": "0.2.4",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216-2/react-components-engineer-0.2.4.tgz",
+    "sha256": "1b5ee60f4616d51cbc2812ee386c65a4796d8f9f50dc0e06bd382b4e50244db9",
+    "contentHash": "d23d78f4c4c851ff2fd8743c902bda473f52eadf2260e9d0e790713e3596aa68",
+    "files": 3
+  },
+  {
+    "name": "react-spa-engineer",
+    "version": "0.1.15",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216-2/react-spa-engineer-0.1.15.tgz",
+    "sha256": "ebaab75416634699bd2b9f3e9d270c5bcecc18c3ad8466d12fe1c16cdaaff7d4",
+    "contentHash": "e55efe094eb02f691a0722f4b18de7ee9951e59fed32a8fdd8e879587093bf1c",
+    "files": 13
+  },
+  {
+    "name": "shadcn",
+    "version": "0.2.4",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216-2/shadcn-0.2.4.tgz",
+    "sha256": "b2e54195671fb9361625282467720a3d8f6637b1d48361ec076b8e24e1bcffd9",
+    "contentHash": "52609d82618a9eadc1a17fb62e40f65822c71116403c2b59c8fe6d5964661b22",
+    "files": 10
+  },
+  {
+    "name": "web-ux-engineer",
+    "version": "0.1.2",
+    "url": "https://github.com/kostysh/skills/releases/download/skills-20261216-2/web-ux-engineer-0.1.2.tgz",
+    "sha256": "b65e5f34fcccf1e9a98de714194bd10ceeec6313ffa63b1723bfea2520463799",
+    "contentHash": "af7d0a953853bc2d7084ea98e0dd7f38f18535e6acbbd973f6a379492d52b483",
+    "files": 2
+  }
+]

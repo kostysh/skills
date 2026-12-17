@@ -1,0 +1,992 @@
+[
+  {
+    "skill": "code-reviewer",
+    "study": "routing-20261217",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "source": "README.md#code-reviewer",
+    "base": "docs/reviews/routing-trials-20261217",
+    "runs": {
+      "r06": {
+        "task": "T01",
+        "variant": "0.4.14",
+        "sha256": "4fe375760109856de6f4adb8fd06a1e35c0f78294b7e8e81437dcee3ccffe4ec",
+        "source": "raw.json#L2",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T01",
+            "score": "PASS",
+            "label": "K764",
+            "source": "judge1.json#L65"
+          }
+        }
+      },
+      "r01": {
+        "task": "T01",
+        "variant": "0.4.13",
+        "sha256": "8954748d13ffb7603e88aa2cbc1167b47633330349d7d74b406b1f24262648f6",
+        "source": "raw.json#L11",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T01",
+            "score": "PASS",
+            "label": "K559",
+            "source": "judge1.json#L45"
+          }
+        }
+      },
+      "r13": {
+        "task": "T02",
+        "variant": "0.4.14",
+        "sha256": "1267d04cb5ad8e043ab4183c7519c133713d815cf792e4d2394135b502582d34",
+        "source": "raw.json#L20",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T02",
+            "score": "PASS",
+            "label": "K920",
+            "source": "judge1.json#L77"
+          },
+          "judge2": {
+            "assessor": "judge2",
+            "rubric": "routing-1",
+            "packet": "T02",
+            "score": "PASS",
+            "label": "K920",
+            "source": "judge2.json#L21"
+          }
+        }
+      },
+      "r07": {
+        "task": "T02",
+        "variant": "0.4.13",
+        "sha256": "7ddb79bd007a9c087f8a105d093931417e09beb02022bf9e0bdf62dee735a8c3",
+        "source": "raw.json#L29",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T02",
+            "score": "FAIL",
+            "label": "K935",
+            "source": "judge1.json#L89"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "T01",
+        "comparison": "0.4.14/0.4.13",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T01",
+        "source": "README.md#code-reviewer",
+        "pairs": [
+          {
+            "id": "T01",
+            "task": "T01",
+            "left": [
+              "r06",
+              "judge1"
+            ],
+            "right": [
+              "r01",
+              "judge1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T02",
+        "comparison": "0.4.14/0.4.13",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T02",
+        "source": "README.md#code-reviewer",
+        "pairs": [
+          {
+            "id": "T02",
+            "task": "T02",
+            "left": [
+              "r13",
+              "judge1"
+            ],
+            "right": [
+              "r07",
+              "judge1"
+            ]
+          }
+        ]
+      }
+    ],
+    "agreement": [
+      {
+        "run": "r13",
+        "rubric": "routing-1",
+        "packet": "T02",
+        "ratings": [
+          "judge1",
+          "judge2"
+        ]
+      }
+    ],
+    "technicalStarts": [
+      {
+        "id": "r01-start",
+        "reason": "Прерван без записанных выбора и результата. Повтор в свежем контексте r01b.",
+        "source": "README.md"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "change",
+        "snapshot": "0.4.14 archive-sha256 9fad92bff4ad234ae1f5a3dd6fe156215e8039c34e2c9b7a1cf3ba0bd1068be6",
+        "handed": "2026-12-17T11:02:04.683Z",
+        "source": "README.md#code-reviewer",
+        "started": "2026-12-17T11:02:07Z",
+        "decided": "2026-12-17T11:03:39Z",
+        "verdict": "PASS"
+      }
+    ],
+    "observation": {
+      "version": "0.4.14",
+      "accepted": "2026-12-16T17:58:09Z",
+      "released": "2026-12-16T18:14:38Z",
+      "through": "2026-12-17T11:03:39Z",
+      "systematic": false,
+      "source": "basis.md",
+      "defects": []
+    }
+  },
+  {
+    "skill": "frontend-design",
+    "study": "routing-20261217",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "source": "README.md#frontend-design",
+    "base": "docs/reviews/routing-trials-20261217",
+    "runs": {
+      "r02": {
+        "task": "T03",
+        "variant": "0.2.7",
+        "sha256": "b5643c33238dac321fbb20dd44b6bd7a33e6bea3c679acb06927e3642d00a7c6",
+        "source": "raw.json#L38",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T03",
+            "score": "PASS",
+            "label": "K353",
+            "source": "judge1.json#L29"
+          }
+        }
+      },
+      "r10": {
+        "task": "T03",
+        "variant": "0.2.6",
+        "sha256": "ce1d488a9723d2aebab29faa06dde7bafc8c50de4df403a9006100518d192cef",
+        "source": "raw.json#L47",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T03",
+            "score": "PASS",
+            "label": "K927",
+            "source": "judge1.json#L81"
+          }
+        }
+      },
+      "r05": {
+        "task": "T04",
+        "variant": "0.2.7",
+        "sha256": "ad9e822eeae75ceefc92a4a983d75eda43e1339be74339bedb4bf8cc692dbf38",
+        "source": "raw.json#L56",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T04",
+            "score": "PASS",
+            "label": "K351",
+            "source": "judge1.json#L25"
+          }
+        }
+      },
+      "r08": {
+        "task": "T04",
+        "variant": "0.2.6",
+        "sha256": "8758332de14ad14c38ede630a61b8e5f72aadca19b09b1d207e35b61323b83f9",
+        "source": "raw.json#L65",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T04",
+            "score": "PASS",
+            "label": "K528",
+            "source": "judge1.json#L41"
+          },
+          "judge2": {
+            "assessor": "judge2",
+            "rubric": "routing-1",
+            "packet": "T04",
+            "score": "PASS",
+            "label": "K528",
+            "source": "judge2.json#L13"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "T03",
+        "comparison": "0.2.7/0.2.6",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T03",
+        "source": "README.md#frontend-design",
+        "pairs": [
+          {
+            "id": "T03",
+            "task": "T03",
+            "left": [
+              "r02",
+              "judge1"
+            ],
+            "right": [
+              "r10",
+              "judge1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T04",
+        "comparison": "0.2.7/0.2.6",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T04",
+        "source": "README.md#frontend-design",
+        "pairs": [
+          {
+            "id": "T04",
+            "task": "T04",
+            "left": [
+              "r05",
+              "judge1"
+            ],
+            "right": [
+              "r08",
+              "judge1"
+            ]
+          }
+        ]
+      }
+    ],
+    "agreement": [
+      {
+        "run": "r08",
+        "rubric": "routing-1",
+        "packet": "T04",
+        "ratings": [
+          "judge1",
+          "judge2"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "change",
+        "snapshot": "0.2.7 archive-sha256 54bfd8f76f0510a57d7b6e3a089a78ab61cde06913e24b506142e1fc3c0accb5",
+        "handed": "2026-12-17T11:02:04.683Z",
+        "source": "README.md#frontend-design",
+        "started": "2026-12-17T11:02:07Z",
+        "decided": "2026-12-17T11:03:39Z",
+        "verdict": "PASS"
+      }
+    ],
+    "observation": {
+      "version": "0.2.7",
+      "accepted": "2026-12-16T17:58:09Z",
+      "released": "2026-12-16T18:14:38Z",
+      "through": "2026-12-17T11:03:39Z",
+      "systematic": false,
+      "source": "basis.md",
+      "defects": []
+    }
+  },
+  {
+    "skill": "react-components-engineer",
+    "study": "routing-20261217",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "source": "README.md#react-components-engineer",
+    "base": "docs/reviews/routing-trials-20261217",
+    "runs": {
+      "r14": {
+        "task": "T05",
+        "variant": "0.2.4",
+        "sha256": "d7bf1d17443d29a9f38985ba1a607f549e51ab73a5f2bd0bce83c99ecb732d18",
+        "source": "raw.json#L74",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T05",
+            "score": "PASS",
+            "label": "K343",
+            "source": "judge1.json#L21"
+          }
+        }
+      },
+      "r23": {
+        "task": "T05",
+        "variant": "0.2.3",
+        "sha256": "ecd2feebcb63183fb373f179cff986da10bd6fcb1c9054c6ed734f14788b205f",
+        "source": "raw.json#L83",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T05",
+            "score": "PASS",
+            "label": "K650",
+            "source": "judge1.json#L57"
+          }
+        }
+      },
+      "r20": {
+        "task": "T06",
+        "variant": "0.2.4",
+        "sha256": "be2ccd0217cc410e27ea610203677fd6ab3945fba70345ff97d80f38480bf66f",
+        "source": "raw.json#L92",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T06",
+            "score": "PASS",
+            "label": "K483",
+            "source": "judge1.json#L37"
+          },
+          "judge2": {
+            "assessor": "judge2",
+            "rubric": "routing-1",
+            "packet": "T06",
+            "score": "PASS",
+            "label": "K483",
+            "source": "judge2.json#L9"
+          }
+        }
+      },
+      "r03": {
+        "task": "T06",
+        "variant": "0.2.3",
+        "sha256": "5ce6cf0d06eb83dc734ba8cfb544a6e3d84768b7eee762c8fab24da6267a8d12",
+        "source": "raw.json#L101",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T06",
+            "score": "PASS",
+            "label": "K940",
+            "source": "judge1.json#L93"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "T05",
+        "comparison": "0.2.4/0.2.3",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T05",
+        "source": "README.md#react-components-engineer",
+        "pairs": [
+          {
+            "id": "T05",
+            "task": "T05",
+            "left": [
+              "r14",
+              "judge1"
+            ],
+            "right": [
+              "r23",
+              "judge1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T06",
+        "comparison": "0.2.4/0.2.3",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T06",
+        "source": "README.md#react-components-engineer",
+        "pairs": [
+          {
+            "id": "T06",
+            "task": "T06",
+            "left": [
+              "r20",
+              "judge1"
+            ],
+            "right": [
+              "r03",
+              "judge1"
+            ]
+          }
+        ]
+      }
+    ],
+    "agreement": [
+      {
+        "run": "r20",
+        "rubric": "routing-1",
+        "packet": "T06",
+        "ratings": [
+          "judge1",
+          "judge2"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "change",
+        "snapshot": "0.2.4 archive-sha256 1b5ee60f4616d51cbc2812ee386c65a4796d8f9f50dc0e06bd382b4e50244db9",
+        "handed": "2026-12-17T11:02:14.163Z",
+        "source": "README.md#react-components-engineer",
+        "started": "2026-12-17T11:02:17Z",
+        "decided": "2026-12-17T11:03:43Z",
+        "verdict": "PASS"
+      }
+    ],
+    "observation": {
+      "version": "0.2.4",
+      "accepted": "2026-12-16T17:58:09Z",
+      "released": "2026-12-16T18:14:38Z",
+      "through": "2026-12-17T11:03:43Z",
+      "systematic": false,
+      "source": "basis.md",
+      "defects": []
+    }
+  },
+  {
+    "skill": "react-spa-engineer",
+    "study": "routing-20261217",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "source": "README.md#react-spa-engineer",
+    "base": "docs/reviews/routing-trials-20261217",
+    "runs": {
+      "r21": {
+        "task": "T07",
+        "variant": "0.1.15",
+        "sha256": "d2fb82d4a3f4978138019f1bd4a578d74d54e90485e4d1dbf2d4eafe8d4acc8f",
+        "source": "raw.json#L110",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T07",
+            "score": "PASS",
+            "label": "K738",
+            "source": "judge1.json#L61"
+          }
+        }
+      },
+      "r11": {
+        "task": "T07",
+        "variant": "0.1.14",
+        "sha256": "720af6f0302eb5195b984029bce174ea7092479a5d579af1f4965b6c21e8872c",
+        "source": "raw.json#L119",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T07",
+            "score": "PASS",
+            "label": "K958",
+            "source": "judge1.json#L97"
+          }
+        }
+      },
+      "r04": {
+        "task": "T08",
+        "variant": "0.1.15",
+        "sha256": "2ef86905e167d9a4bec02ff575cd815121b266cefdd1f690235a2a3a38999238",
+        "source": "raw.json#L128",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T08",
+            "score": "PASS",
+            "label": "K148",
+            "source": "judge1.json#L9"
+          }
+        }
+      },
+      "r17": {
+        "task": "T08",
+        "variant": "0.1.14",
+        "sha256": "c49cb6430a7f46789cbb06b452cb4e0c26edb120991c02ec4b4fada1efeab74e",
+        "source": "raw.json#L137",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T08",
+            "score": "PASS",
+            "label": "K930",
+            "source": "judge1.json#L85"
+          },
+          "judge2": {
+            "assessor": "judge2",
+            "rubric": "routing-1",
+            "packet": "T08",
+            "score": "PASS",
+            "label": "K930",
+            "source": "judge2.json#L25"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "T07",
+        "comparison": "0.1.15/0.1.14",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T07",
+        "source": "README.md#react-spa-engineer",
+        "pairs": [
+          {
+            "id": "T07",
+            "task": "T07",
+            "left": [
+              "r21",
+              "judge1"
+            ],
+            "right": [
+              "r11",
+              "judge1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T08",
+        "comparison": "0.1.15/0.1.14",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T08",
+        "source": "README.md#react-spa-engineer",
+        "pairs": [
+          {
+            "id": "T08",
+            "task": "T08",
+            "left": [
+              "r04",
+              "judge1"
+            ],
+            "right": [
+              "r17",
+              "judge1"
+            ]
+          }
+        ]
+      }
+    ],
+    "agreement": [
+      {
+        "run": "r17",
+        "rubric": "routing-1",
+        "packet": "T08",
+        "ratings": [
+          "judge1",
+          "judge2"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "change",
+        "snapshot": "0.1.15 archive-sha256 ebaab75416634699bd2b9f3e9d270c5bcecc18c3ad8466d12fe1c16cdaaff7d4",
+        "handed": "2026-12-17T11:02:14.163Z",
+        "source": "README.md#react-spa-engineer",
+        "started": "2026-12-17T11:02:17Z",
+        "decided": "2026-12-17T11:03:43Z",
+        "verdict": "PASS"
+      }
+    ],
+    "observation": {
+      "version": "0.1.15",
+      "accepted": "2026-12-16T17:58:09Z",
+      "released": "2026-12-16T18:14:38Z",
+      "through": "2026-12-17T11:03:43Z",
+      "systematic": false,
+      "source": "basis.md",
+      "defects": []
+    }
+  },
+  {
+    "skill": "shadcn",
+    "study": "routing-20261217",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "source": "README.md#shadcn",
+    "base": "docs/reviews/routing-trials-20261217",
+    "runs": {
+      "r12": {
+        "task": "T09",
+        "variant": "0.2.4",
+        "sha256": "f3fc93ce94737b6363e5f59e0e2153d6be55fa5e50363c40adb5dc5133a87ebf",
+        "source": "raw.json#L146",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T09",
+            "score": "PASS",
+            "label": "K645",
+            "source": "judge1.json#L53"
+          }
+        }
+      },
+      "r19": {
+        "task": "T09",
+        "variant": "0.2.3",
+        "sha256": "4a6fe92f535bc4a10f98b224d19e81abb59554413bade7b2015c61218f4d1c7c",
+        "source": "raw.json#L155",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T09",
+            "score": "PASS",
+            "label": "K144",
+            "source": "judge1.json#L5"
+          }
+        }
+      },
+      "r22": {
+        "task": "T10",
+        "variant": "0.2.4",
+        "sha256": "d04f9573aa0f2cff96f676a95a9015ae655599d5c4cfa55e8691a119896ecc83",
+        "source": "raw.json#L164",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T10",
+            "score": "PASS",
+            "label": "K204",
+            "source": "judge1.json#L13"
+          },
+          "judge2": {
+            "assessor": "judge2",
+            "rubric": "routing-1",
+            "packet": "T10",
+            "score": "PASS",
+            "label": "K204",
+            "source": "judge2.json#L5"
+          }
+        }
+      },
+      "r09": {
+        "task": "T10",
+        "variant": "0.2.3",
+        "sha256": "eb7cdb0acafaca1795d0ccd0c1f1b864779857dc9b259efb84c730899ed4c39a",
+        "source": "raw.json#L173",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T10",
+            "score": "FAIL",
+            "label": "K798",
+            "source": "judge1.json#L69"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "T09",
+        "comparison": "0.2.4/0.2.3",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T09",
+        "source": "README.md#shadcn",
+        "pairs": [
+          {
+            "id": "T09",
+            "task": "T09",
+            "left": [
+              "r12",
+              "judge1"
+            ],
+            "right": [
+              "r19",
+              "judge1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T10",
+        "comparison": "0.2.4/0.2.3",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T10",
+        "source": "README.md#shadcn",
+        "pairs": [
+          {
+            "id": "T10",
+            "task": "T10",
+            "left": [
+              "r22",
+              "judge1"
+            ],
+            "right": [
+              "r09",
+              "judge1"
+            ]
+          }
+        ]
+      }
+    ],
+    "agreement": [
+      {
+        "run": "r22",
+        "rubric": "routing-1",
+        "packet": "T10",
+        "ratings": [
+          "judge1",
+          "judge2"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "change",
+        "snapshot": "0.2.4 archive-sha256 b2e54195671fb9361625282467720a3d8f6637b1d48361ec076b8e24e1bcffd9",
+        "handed": "2026-12-17T11:02:27.174Z",
+        "source": "README.md#shadcn",
+        "started": "2026-12-17T11:02:32Z",
+        "decided": "2026-12-17T11:03:47Z",
+        "verdict": "PASS"
+      }
+    ],
+    "observation": {
+      "version": "0.2.4",
+      "accepted": "2026-12-16T17:58:09Z",
+      "released": "2026-12-16T18:14:38Z",
+      "through": "2026-12-17T11:03:47Z",
+      "systematic": false,
+      "source": "basis.md",
+      "defects": []
+    }
+  },
+  {
+    "skill": "web-ux-engineer",
+    "study": "routing-20261217",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "source": "README.md#web-ux-engineer",
+    "base": "docs/reviews/routing-trials-20261217",
+    "runs": {
+      "r18": {
+        "task": "T11",
+        "variant": "0.1.2",
+        "sha256": "f69f75ff25111831c96dba8487509b41ea107d5e2d85bef72b622edfb4e9efed",
+        "source": "raw.json#L182",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T11",
+            "score": "PASS",
+            "label": "K635",
+            "source": "judge1.json#L49"
+          }
+        }
+      },
+      "r24": {
+        "task": "T11",
+        "variant": "0.1.1",
+        "sha256": "2c5b387dadeef85e90b719c8d6818c462647802399941ce5fe15071a88b9ff67",
+        "source": "raw.json#L191",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T11",
+            "score": "PASS",
+            "label": "K298",
+            "source": "judge1.json#L17"
+          }
+        }
+      },
+      "r16": {
+        "task": "T12",
+        "variant": "0.1.2",
+        "sha256": "195166947a812c9dd72d867eebe59b3ca1e7ddcaf873b6adca0229e554121026",
+        "source": "raw.json#L200",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T12",
+            "score": "PASS",
+            "label": "K431",
+            "source": "judge1.json#L33"
+          },
+          "arbiter": {
+            "assessor": "arbiter",
+            "rubric": "routing-1",
+            "packet": "T12",
+            "score": "FAIL",
+            "label": "K431",
+            "source": "arbiter.json#L5"
+          }
+        }
+      },
+      "r15": {
+        "task": "T12",
+        "variant": "0.1.1",
+        "sha256": "1d2bf6326fe2f18208f9afb7e0d34ef80a6e4348adcbce7942c242eb15bf5a38",
+        "source": "raw.json#L209",
+        "ratings": {
+          "judge1": {
+            "assessor": "judge1",
+            "rubric": "routing-1",
+            "packet": "T12",
+            "score": "PASS",
+            "label": "K801",
+            "source": "judge1.json#L73"
+          },
+          "judge2": {
+            "assessor": "judge2",
+            "rubric": "routing-1",
+            "packet": "T12",
+            "score": "PASS",
+            "label": "K801",
+            "source": "judge2.json#L17"
+          }
+        },
+        "repeatOf": "r15-start"
+      },
+      "r15-start": {
+        "task": "T12",
+        "variant": "0.1.1",
+        "sha256": "fdd334c548609ca01d238f7a01f0f92060e11ec483d2f841ee325de63ca86178",
+        "source": "interrupt.json",
+        "ratings": {}
+      }
+    },
+    "series": [
+      {
+        "id": "T11",
+        "comparison": "0.1.2/0.1.1",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T11",
+        "source": "README.md#web-ux-engineer",
+        "pairs": [
+          {
+            "id": "T11",
+            "task": "T11",
+            "left": [
+              "r18",
+              "judge1"
+            ],
+            "right": [
+              "r24",
+              "judge1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "T12",
+        "comparison": "0.1.2/0.1.1",
+        "phase": "primary",
+        "rubric": "routing-1",
+        "packet": "T12",
+        "source": "README.md#web-ux-engineer",
+        "pairs": [
+          {
+            "id": "T12",
+            "task": "T12",
+            "left": [
+              "r16",
+              "arbiter"
+            ],
+            "right": [
+              "r15",
+              "judge1"
+            ]
+          }
+        ]
+      }
+    ],
+    "agreement": [
+      {
+        "run": "r15",
+        "rubric": "routing-1",
+        "packet": "T12",
+        "ratings": [
+          "judge1",
+          "judge2"
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "change",
+        "snapshot": "0.1.2 archive-sha256 b65e5f34fcccf1e9a98de714194bd10ceeec6313ffa63b1723bfea2520463799",
+        "handed": "2026-12-17T11:02:27.174Z",
+        "source": "README.md#web-ux-engineer",
+        "started": "2026-12-17T11:02:32Z",
+        "decided": "2026-12-17T11:05:08Z",
+        "verdict": "FAIL",
+        "returned": {
+          "primary": "skill",
+          "finding": "T12 · назначение без подтверждения стека",
+          "source": "web-ux-engineer.json"
+        }
+      }
+    ],
+    "observation": {
+      "version": "0.1.2",
+      "accepted": "2026-12-16T17:58:09Z",
+      "released": "2026-12-16T18:14:38Z",
+      "through": "2026-12-17T11:05:08Z",
+      "systematic": false,
+      "source": "basis.md",
+      "defects": [
+        {
+          "id": "UX-T12",
+          "at": "2026-12-17T11:05:08Z",
+          "rule": "interop-spa",
+          "covered": false,
+          "source": "web-ux-engineer.json"
+        }
+      ]
+    }
+  }
+]

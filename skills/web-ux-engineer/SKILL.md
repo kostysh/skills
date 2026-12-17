@@ -5,9 +5,9 @@ description: Design, implement, and audit user flows in web apps and SPAs. Use
   Deliver verified changes or evidence-backed UX findings; route visual
   direction, UI-rule audits, and framework mechanics to their owners.
 metadata:
-  source-version: 0.1.2
+  source-version: 0.1.3
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: bb47d8a8a7dbda1e470438b72243da182517cd1b268d050406519a4af182da84
+  skillforge-source-hash: bdece3b684c177bbe36ccec8c0d159ce566c38ac15459b84a275fa93dc0f5ade
 ---
 
 # web-ux-engineer
@@ -72,7 +72,7 @@ Match the reported outcome to observed evidence.
 ## Interop priority
 
 - **visual strategy, composition, styling, and motion:** frontend-design. Supply the chosen interaction; consume its visual expression while retaining scenario continuity.
-- **React SPA routing, data, forms, state, and integration correctness:** react-spa-engineer. Supply expected interaction and recovery; consume implementation constraints and runtime evidence.
+- **React SPA routing, data, forms, state, and integration correctness:** react-spa-engineer. Route here only for a confirmed React SPA. Otherwise keep diagnosis with the application owner. Give either owner the expected interaction, recovery steps, and checks. Use their implementation constraints and runtime evidence.
 
 ## Policies
 

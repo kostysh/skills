@@ -1,0 +1,10 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "calls": [
+    "text(await tools.exec_command({cmd:\"cat task\",workdir:\".\"}))\n"
+  ],
+  "id": "r15-start",
+  "case": "T12",
+  "status": "Чтение task, затем остановлен без выбора и ответа. Общий слот r15 повторно запущен в новом контексте r15b."
+}
