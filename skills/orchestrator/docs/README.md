@@ -10,4 +10,6 @@
 - [План исправления маршрута вопросов](issues/implementation-plan-20261124-1.md)
 - [Исправление и слепые испытания 0.1.3](logs/implementation-log-20261124-1.md)
 - [Журнал уточнений координации 0.1.4](logs/implementation-log-20261204-1.md)
+- [План сравнения маршрутов и передачи результатов](issues/implementation-plan-20261223-1.md)
+- [Испытания координации и журнал 0.1.5](logs/implementation-log-20261223-1.md)
 - [Отчёт компилятора](compile-report.md)

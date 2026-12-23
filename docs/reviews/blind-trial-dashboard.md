@@ -2,11 +2,11 @@
 
 ## Trial coverage
 
-**38 of 38 active skills** have at least one conclusive pair. Assigned pairs appear for 38 of 38 skills. The catalog totals cover 75 individual skill studies.
+**38 of 38 active skills** have at least one conclusive pair. Assigned pairs appear for 38 of 38 skills. The catalog totals cover 76 individual skill studies.
 
 | Assigned | Better | Worse | Both passed | Both failed | Insufficient |
 | --- | --- | --- | --- | --- | --- |
-| 377 | 48 | 14 | 253 | 31 | 31 |
+| 394 | 50 | 14 | 266 | 33 | 31 |
 
 <a name="current-skill-health"></a>
 
@@ -43,7 +43,7 @@ Select a skill for its comparison series or a linked health status for the suppo
 | 🟢 | [implementation-discipline](#implementation-discipline) | 0.2.18 | [In good shape](../../skills/implementation-discipline/docs/logs/implementation-log-20261121-3.md) | 10 | 1 | 0 | 9 | 0 | 0 | [Study 1](gpt-6-2/03/assessment.md) · [Study 2](../../skills/implementation-discipline/docs/logs/implementation-log-20261121-1.md) · [Study 3](evidence/v5-task-recovery/README.md) |
 | 🟢 | [nextjs](#nextjs) | 0.1.3 | [In good shape](gpt-6-2/27/independent-audit.md) | 7 | 1 | 0 | 5 | 1 | 0 | [Study](gpt-6-2/27/assessment.md) |
 | 🟢 | [node-engineer](#node-engineer) | 0.1.5 | [In good shape](gpt-6-2/06/independent-audit.md) | 7 | 1 | 0 | 5 | 0 | 1 | [Study](gpt-6-2/06/assessment.md) |
-| 🟢 | [orchestrator](#orchestrator) | 0.1.4 | [In good shape](../../skills/orchestrator/docs/logs/implementation-log-20261204-1.md#%D0%BD%D0%B5%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D0%B5-%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5) | 22 | 3 | 0 | 13 | 2 | 4 | [Study 1](../../skills/orchestrator/docs/logs/trial-evidence-20261121-1.md) · [Study 2](../../skills/orchestrator/docs/logs/trial-evidence-20261121-2.md) · [Study 3](../../skills/orchestrator/docs/logs/implementation-log-20261204-1.md) · [Study 4](../../skills/orchestrator/docs/logs/trial-evidence-20261121-3.md) · [Study 5](../../skills/orchestrator/docs/logs/trial-evidence-20261121-3.md) · [Study 6](../../skills/orchestrator/docs/logs/implementation-log-20261124-1.md) |
+| 🟢 | [orchestrator](#orchestrator) | 0.1.5 | [In good shape](../../skills/orchestrator/docs/logs/implementation-log-20261223-1.md#package) | 39 | 5 | 0 | 26 | 4 | 4 | [Study 1](../../skills/orchestrator/docs/logs/trial-evidence-20261121-1.md) · [Study 2](../../skills/orchestrator/docs/logs/trial-evidence-20261121-2.md) · [Study 3](../../skills/orchestrator/docs/logs/implementation-log-20261223-1.md) · [Study 4](../../skills/orchestrator/docs/logs/implementation-log-20261204-1.md) · [Study 5](../../skills/orchestrator/docs/logs/trial-evidence-20261121-3.md) · [Study 6](../../skills/orchestrator/docs/logs/trial-evidence-20261121-3.md) · [Study 7](../../skills/orchestrator/docs/logs/implementation-log-20261124-1.md) |
 | 🟢 | [payload](#payload) | 0.1.3 | [In good shape](gpt-6-2/36/independent-audit.md) | 6 | 4 | 0 | 0 | 2 | 0 | [Study](gpt-6-2/36/assessment.md) |
 | 🟢 | [payload-migration](#payload-migration) | 0.1.4 | [In good shape](gpt-6-2/37/independent-audit.md) | 5 | 0 | 0 | 5 | 0 | 0 | [Study](gpt-6-2/37/assessment.md) |
 | 🟢 | [prd-engineer](#prd-engineer) | 0.1.9 | [In good shape](gpt-6-2/04/independent-audit.md) | 5 | 0 | 0 | 5 | 0 | 0 | [Study](gpt-6-2/04/assessment.md) |
@@ -431,6 +431,16 @@ This study records no assigned pairs.
 [Study record](../../skills/orchestrator/docs/logs/audit-20261121-2.json) · [Trial evidence](../../skills/orchestrator/docs/logs/trial-evidence-20261121-2.md) · Executor gpt-6.2-sol / medium · Accepted version 0.1.1
 
 This study records no assigned pairs.
+
+[Study record](../../skills/orchestrator/docs/logs/audit-20261223-1.json) · [Trial evidence](../../skills/orchestrator/docs/logs/implementation-log-20261223-1.md) · Executor inherited / inherited · Accepted version 0.1.5
+
+| Series | Left / right | Phase | Assigned | Better | Worse | Both passed | Both failed | Insufficient |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [lab-primary](../../skills/orchestrator/docs/logs/implementation-log-20261223-1.md) | draft-1/0.1.4 | primary | 6 | 0 | 0 | 5 | 1 | 0 |
+| [check-confirmation](../../skills/orchestrator/docs/logs/implementation-log-20261223-1.md) | draft-2/0.1.4 | confirmation | 2 | 0 | 0 | 1 | 1 | 0 |
+| [check-holdout](../../skills/orchestrator/docs/logs/implementation-log-20261223-1.md) | draft-2/0.1.4 | holdout | 1 | 0 | 0 | 1 | 0 | 0 |
+| [fresh-confirmation](../../skills/orchestrator/docs/logs/implementation-log-20261223-1.md) | 0.1.5/0.1.4 | confirmation | 7 | 2 | 0 | 5 | 0 | 0 |
+| [fresh-holdout](../../skills/orchestrator/docs/logs/implementation-log-20261223-1.md) | 0.1.5/0.1.4 | holdout | 1 | 0 | 0 | 1 | 0 | 0 |
 
 [Study record](../../skills/orchestrator/docs/logs/audit-20261204-1.json) · [Trial evidence](../../skills/orchestrator/docs/logs/implementation-log-20261204-1.md) · Executor gpt-6.2-astra / max · Accepted version 0.1.4
 
