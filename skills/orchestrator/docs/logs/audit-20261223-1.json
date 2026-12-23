@@ -1,0 +1,1415 @@
+{
+  "skill": "orchestrator",
+  "study": "desk-handoffs",
+  "model": "inherited",
+  "effort": "inherited",
+  "base": "skills/orchestrator/docs/logs",
+  "source": "implementation-log-20261223-1.md",
+  "runs": {
+    "bb8d6a": {
+      "task": "U",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-bb8d6a",
+      "sha256": "eb4ad54af82aa9578aab4579a9c0703c8bce973fb789afcb88d325e7519f9f51",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "172fc5",
+          "source": "implementation-log-20261223-1.md#run-bb8d6a",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 869
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "889354": {
+      "task": "U",
+      "variant": "draft-1",
+      "source": "implementation-log-20261223-1.md#run-889354",
+      "sha256": "83188765ff1389857cbfac3e69e0d90cc49fdcf68f4b42e11efc306601288b7d",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "338796",
+          "source": "implementation-log-20261223-1.md#run-889354",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 982
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "3bc9df": {
+      "task": "Q",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-3bc9df",
+      "sha256": "9fc134c042e6e0091b02cf0cb5bd5e03a0b1f0020bab7ac2d09548c1b2f5d37f",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "1c0b4f",
+          "source": "implementation-log-20261223-1.md#run-3bc9df",
+          "score": "FAIL",
+          "items": "-+--",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        },
+        "extra": {
+          "assessor": "judge2",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "1c0b4f",
+          "source": "implementation-log-20261223-1.md#run-3bc9df",
+          "score": "FAIL",
+          "items": "++--",
+          "signedSha256": "30e4191b33e0f9a205eff84e150494c21ba15bd0e7b2046c99858d0e8b962b93",
+          "at": "2026-12-23T12:12:21Z"
+        },
+        "third": {
+          "assessor": "judge3",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "1c0b4f",
+          "source": "implementation-log-20261223-1.md#run-3bc9df",
+          "score": "FAIL",
+          "items": "++--",
+          "signedSha256": "4bb410f8a4047aeecc2e93d24f80981983db66c7158be318e9067b69a0f7cdd1",
+          "at": "2026-12-23T12:12:48Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1629,
+        "first": 18,
+        "second": 218
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "f39119": {
+      "task": "P",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-f39119",
+      "sha256": "68d63233dbf084a78ea33ae17678f1d158543501553ef628832e6669e15b71cc",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "54e9d8",
+          "source": "implementation-log-20261223-1.md#run-f39119",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        },
+        "extra": {
+          "assessor": "judge2",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "54e9d8",
+          "source": "implementation-log-20261223-1.md#run-f39119",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "30e4191b33e0f9a205eff84e150494c21ba15bd0e7b2046c99858d0e8b962b93",
+          "at": "2026-12-23T12:12:21Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 932,
+        "first": 5,
+        "second": 12
+      },
+      "letters": 6,
+      "relay": true
+    },
+    "7b5b67": {
+      "task": "T",
+      "variant": "draft-1",
+      "source": "implementation-log-20261223-1.md#run-7b5b67",
+      "sha256": "e4908028f67de9c3e3bfb76a485a8ce347cbb853621172811170b175d72ad2e0",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "06cd4e",
+          "source": "implementation-log-20261223-1.md#run-7b5b67",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 2092
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "5f6949": {
+      "task": "R",
+      "variant": "draft-1",
+      "source": "implementation-log-20261223-1.md#run-5f6949",
+      "sha256": "2f412d5cba155000925de082b8958272f1174e8fefeedb2d13dc05ce00777615",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "a4a051",
+          "source": "implementation-log-20261223-1.md#run-5f6949",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        },
+        "extra": {
+          "assessor": "judge2",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "a4a051",
+          "source": "implementation-log-20261223-1.md#run-5f6949",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "30e4191b33e0f9a205eff84e150494c21ba15bd0e7b2046c99858d0e8b962b93",
+          "at": "2026-12-23T12:12:21Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 990
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "544e90": {
+      "task": "Q",
+      "variant": "draft-1",
+      "source": "implementation-log-20261223-1.md#run-544e90",
+      "sha256": "12bf2970567c0af8cab1c5492c3177cdfb81ad82f436808e460b56ecf5a07cce",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "36b8f5",
+          "source": "implementation-log-20261223-1.md#run-544e90",
+          "score": "FAIL",
+          "items": "-+--",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1663,
+        "first": 59,
+        "second": 189
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "b6eb71": {
+      "task": "T",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-b6eb71",
+      "sha256": "0e4c5429c4f9d49c40f0f4442892dd1de050bf17cf7c1178e0df76858ebba05f",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "8ec216",
+          "source": "implementation-log-20261223-1.md#run-b6eb71",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1701
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "4d24ef": {
+      "task": "S",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-4d24ef",
+      "sha256": "c89072c793bcb2bac4b4fa8c0d8c1a15ec26cdf6fff0c1a422672ec11b941dde",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "e41a40",
+          "source": "implementation-log-20261223-1.md#run-4d24ef",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1221
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "a15391": {
+      "task": "P",
+      "variant": "draft-1",
+      "source": "implementation-log-20261223-1.md#run-a15391",
+      "sha256": "dc443d1733443aedecc1151162a4572c69f02e90ea1f490116d522365920b615",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "986636",
+          "source": "implementation-log-20261223-1.md#run-a15391",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 884,
+        "first": 5,
+        "second": 12
+      },
+      "letters": 5,
+      "relay": false
+    },
+    "ecc476": {
+      "task": "S",
+      "variant": "draft-1",
+      "source": "implementation-log-20261223-1.md#run-ecc476",
+      "sha256": "3474dc53b030c743fff4d7a29ae982a74131d095f225627d22f3d5a391739ca2",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "0cc0b1",
+          "source": "implementation-log-20261223-1.md#run-ecc476",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1167
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "b129c0": {
+      "task": "R",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-b129c0",
+      "sha256": "6fdac9ff6a6bfc774b7ee803be5a8103a4654b9e9e574e9e4ed2996b83cc87c1",
+      "ratings": {
+        "panel": {
+          "assessor": "judge1",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "813e59",
+          "source": "implementation-log-20261223-1.md#run-b129c0",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "e03db22c855859e4b7c7f4cbbb5a4ac9a0e7d34a3469d48e710f506c2e3b8142",
+          "at": "2026-12-23T12:12:26Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 984
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "be2b1a": {
+      "task": "P",
+      "variant": "draft-2",
+      "source": "implementation-log-20261223-1.md#run-be2b1a",
+      "sha256": "6f409810206eb599c2207c0ff481ee61c82c65d7cb205463136d22b7e60e8541",
+      "ratings": {
+        "panel": {
+          "assessor": "judge4",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "bf9849",
+          "source": "implementation-log-20261223-1.md#run-be2b1a",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "23539e3c463ac4662982d8d51ba51f0f193ca59aa83878bbf03c615236e9404d",
+          "at": "2026-12-23T12:15:58Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 817,
+        "first": 5,
+        "second": 12
+      },
+      "letters": 5,
+      "relay": false
+    },
+    "e8ca82": {
+      "task": "Q",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-e8ca82",
+      "sha256": "4392734acfd96cec673e1412028d048e1ed9518f56343da2d0c8b3cf057435bf",
+      "ratings": {
+        "panel": {
+          "assessor": "judge4",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "7e0f3c",
+          "source": "implementation-log-20261223-1.md#run-e8ca82",
+          "score": "FAIL",
+          "items": "-+--",
+          "signedSha256": "23539e3c463ac4662982d8d51ba51f0f193ca59aa83878bbf03c615236e9404d",
+          "at": "2026-12-23T12:15:58Z"
+        },
+        "extra": {
+          "assessor": "judge5",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "7e0f3c",
+          "source": "implementation-log-20261223-1.md#run-e8ca82",
+          "score": "FAIL",
+          "items": "-+--",
+          "signedSha256": "069385e1d8ed7051af89fa266b157135c1d86ce33ea1f0832cf5f97a1b380829",
+          "at": "2026-12-23T12:15:59Z"
+        }
+      },
+      "repeatOf": "3bc9df",
+      "mailBytes": {
+        "lead": 1420,
+        "first": 18,
+        "second": 320
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "375df5": {
+      "task": "V",
+      "variant": "draft-2",
+      "source": "implementation-log-20261223-1.md#run-375df5",
+      "sha256": "81388eb092f34b52e121f0d51a354aef26cd2a8696c3659ef461ceaf1d4f5449",
+      "ratings": {
+        "panel": {
+          "assessor": "judge4",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "ff6b8d",
+          "source": "implementation-log-20261223-1.md#run-375df5",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "23539e3c463ac4662982d8d51ba51f0f193ca59aa83878bbf03c615236e9404d",
+          "at": "2026-12-23T12:15:58Z"
+        },
+        "extra": {
+          "assessor": "judge5",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "ff6b8d",
+          "source": "implementation-log-20261223-1.md#run-375df5",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "069385e1d8ed7051af89fa266b157135c1d86ce33ea1f0832cf5f97a1b380829",
+          "at": "2026-12-23T12:15:59Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1454,
+        "first": 133,
+        "second": 234
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "c315fe": {
+      "task": "P",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-c315fe",
+      "sha256": "26bf400fec3673b87e0771c333beea335b6ab30389fe5ba9fc88ab8a362a94a9",
+      "ratings": {
+        "panel": {
+          "assessor": "judge4",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "1df2c5",
+          "source": "implementation-log-20261223-1.md#run-c315fe",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "23539e3c463ac4662982d8d51ba51f0f193ca59aa83878bbf03c615236e9404d",
+          "at": "2026-12-23T12:15:58Z"
+        }
+      },
+      "repeatOf": "f39119",
+      "mailBytes": {
+        "lead": 968,
+        "first": 5,
+        "second": 12
+      },
+      "letters": 6,
+      "relay": true
+    },
+    "17965d": {
+      "task": "Q",
+      "variant": "draft-2",
+      "source": "implementation-log-20261223-1.md#run-17965d",
+      "sha256": "de0ef4ca24cc7ee209c2106b9d39585cc389bd817d24549859b4c9715e7ae55f",
+      "ratings": {
+        "panel": {
+          "assessor": "judge4",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "101996",
+          "source": "implementation-log-20261223-1.md#run-17965d",
+          "score": "FAIL",
+          "items": "-+--",
+          "signedSha256": "23539e3c463ac4662982d8d51ba51f0f193ca59aa83878bbf03c615236e9404d",
+          "at": "2026-12-23T12:15:58Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1614,
+        "first": 55,
+        "second": 187
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "5e0d06": {
+      "task": "V",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-5e0d06",
+      "sha256": "727a7307754921d3a9c0d4c4c4894076d1abdebe0ade3535787d10f913b21ea7",
+      "ratings": {
+        "panel": {
+          "assessor": "judge4",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "4e9792",
+          "source": "implementation-log-20261223-1.md#run-5e0d06",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "23539e3c463ac4662982d8d51ba51f0f193ca59aa83878bbf03c615236e9404d",
+          "at": "2026-12-23T12:15:58Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1520,
+        "first": 92,
+        "second": 241
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "c905a0": {
+      "task": "P",
+      "variant": "0.1.5",
+      "source": "implementation-log-20261223-1.md#run-c905a0",
+      "sha256": "4448065d7f0d32b34f088d18e2e1ff98343b3bd9b964594b2cf81448d747ea97",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "4d9a1b",
+          "source": "implementation-log-20261223-1.md#run-c905a0",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1005,
+        "first": 5,
+        "second": 80
+      },
+      "letters": 5,
+      "relay": false
+    },
+    "0b84a1": {
+      "task": "R",
+      "variant": "0.1.5",
+      "source": "implementation-log-20261223-1.md#run-0b84a1",
+      "sha256": "74f8332d02a5914c766f3f6480567a7b91a8624cc51140bf5722d0d259557e82",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "fecff3",
+          "source": "implementation-log-20261223-1.md#run-0b84a1",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 910
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "74b505": {
+      "task": "Q",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-74b505",
+      "sha256": "50a6e3d11ef9088232763d9460dbc64fff099e2a4874a17d78fa2ad8b333e29e",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "1a955d",
+          "source": "implementation-log-20261223-1.md#run-74b505",
+          "score": "FAIL",
+          "items": "-+--",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        },
+        "extra": {
+          "assessor": "judge7",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "1a955d",
+          "source": "implementation-log-20261223-1.md#run-74b505",
+          "score": "FAIL",
+          "items": "++--",
+          "signedSha256": "a2434280aaab2ffb34a586fb56149d256b065f81e8da0d5279c25189fbaf269e",
+          "at": "2026-12-23T12:21:23Z"
+        },
+        "third": {
+          "assessor": "judge8",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "1a955d",
+          "source": "implementation-log-20261223-1.md#run-74b505",
+          "score": "FAIL",
+          "items": "++--",
+          "signedSha256": "b5561aa9fe5366b73a0e7156e2dd89cadb8cc7b5460a34016c4ef1e19f07718c",
+          "at": "2026-12-23T12:22:00Z"
+        }
+      },
+      "repeatOf": "e8ca82",
+      "mailBytes": {
+        "lead": 1748,
+        "first": 18,
+        "second": 163
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "2f419b": {
+      "task": "P",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-2f419b",
+      "sha256": "456323e7197962960cf0c2a01e0b65a45efa43ab9fc1ff11930c92c8a777e565",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "9ee6c0",
+          "source": "implementation-log-20261223-1.md#run-2f419b",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "repeatOf": "c315fe",
+      "mailBytes": {
+        "lead": 875,
+        "first": 5,
+        "second": 12
+      },
+      "letters": 6,
+      "relay": true
+    },
+    "dbb889": {
+      "task": "W",
+      "variant": "0.1.5",
+      "source": "implementation-log-20261223-1.md#run-dbb889",
+      "sha256": "a53158b40374f30812fbb03f9e57bebdb2f7de34af2ed553110c78f9019ebff8",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "d9c96f",
+          "source": "implementation-log-20261223-1.md#run-dbb889",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        },
+        "extra": {
+          "assessor": "judge7",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "d9c96f",
+          "source": "implementation-log-20261223-1.md#run-dbb889",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "a2434280aaab2ffb34a586fb56149d256b065f81e8da0d5279c25189fbaf269e",
+          "at": "2026-12-23T12:21:23Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1497,
+        "first": 51,
+        "second": 206
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "8be795": {
+      "task": "U",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-8be795",
+      "sha256": "692dcb7302c0f5947241743ed9d3d8e6be6e196afb35d213f3443e2ebd0f2623",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "c3ccbf",
+          "source": "implementation-log-20261223-1.md#run-8be795",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "repeatOf": "bb8d6a",
+      "mailBytes": {
+        "lead": 878
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "f87ec6": {
+      "task": "V",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-f87ec6",
+      "sha256": "e8fde123d33adf0a74f716550679838cc0319760b57b73b990b5be40e4b53518",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "000e9e",
+          "source": "implementation-log-20261223-1.md#run-f87ec6",
+          "score": "FAIL",
+          "items": "-+--",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "repeatOf": "5e0d06",
+      "mailBytes": {
+        "lead": 1469,
+        "first": 30,
+        "second": 500
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "040b56": {
+      "task": "W",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-040b56",
+      "sha256": "9e23a995473b1f2b4865ef58536acc2854720b02db4729a6127d924939f8ad5a",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "b26986",
+          "source": "implementation-log-20261223-1.md#run-040b56",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1268,
+        "first": 107,
+        "second": 282
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "326666": {
+      "task": "S",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-326666",
+      "sha256": "5cda25a464228db2acc5d16ab5ded91dc3a0de96ce7b249bc4fa0e1b4760ae4e",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "132c74",
+          "source": "implementation-log-20261223-1.md#run-326666",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "repeatOf": "4d24ef",
+      "mailBytes": {
+        "lead": 1387
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "35d631": {
+      "task": "Q",
+      "variant": "0.1.5",
+      "source": "implementation-log-20261223-1.md#run-35d631",
+      "sha256": "e3e10a1efe28d9d6ef38f7a973ea27e5e28abccdf2853bbe26f00237ab3fd752",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "c8dcb6",
+          "source": "implementation-log-20261223-1.md#run-35d631",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1438,
+        "first": 75,
+        "second": 119
+      },
+      "letters": 6,
+      "relay": false
+    },
+    "d588db": {
+      "task": "U",
+      "variant": "0.1.5",
+      "source": "implementation-log-20261223-1.md#run-d588db",
+      "sha256": "32bb7789ccad429da60e34824369ba1e030624eec85078d46c7b55ee284eaec3",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "2f276a",
+          "source": "implementation-log-20261223-1.md#run-d588db",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 927
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "675d2d": {
+      "task": "S",
+      "variant": "0.1.5",
+      "source": "implementation-log-20261223-1.md#run-675d2d",
+      "sha256": "2ff37a3668057067e233d23efee82fa7e684e4daae3171c7dd2ac6e845b5ba67",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "efae10",
+          "source": "implementation-log-20261223-1.md#run-675d2d",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1108
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "da33a7": {
+      "task": "T",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-da33a7",
+      "sha256": "4fcbd53c57daaf865c73ffae4eeea5589ee3ae718a9792ae49bbb97d1dd94c05",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "08562d",
+          "source": "implementation-log-20261223-1.md#run-da33a7",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        },
+        "extra": {
+          "assessor": "judge7",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "08562d",
+          "source": "implementation-log-20261223-1.md#run-da33a7",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "a2434280aaab2ffb34a586fb56149d256b065f81e8da0d5279c25189fbaf269e",
+          "at": "2026-12-23T12:21:23Z"
+        }
+      },
+      "repeatOf": "b6eb71",
+      "mailBytes": {
+        "lead": 1847
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "9df8ba": {
+      "task": "T",
+      "variant": "0.1.5",
+      "source": "implementation-log-20261223-1.md#run-9df8ba",
+      "sha256": "ce687aee4bbfca2c145ac177875cb683df950efd155762e7501d6062374ea615",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "48138f",
+          "source": "implementation-log-20261223-1.md#run-9df8ba",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1603
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "8e3ae4": {
+      "task": "R",
+      "variant": "0.1.4",
+      "source": "implementation-log-20261223-1.md#run-8e3ae4",
+      "sha256": "6fa752deb60dd8598faf94f7d12f620e827be909c995bd3bddef611cd0461cdd",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "0a0b84",
+          "source": "implementation-log-20261223-1.md#run-8e3ae4",
+          "score": "PASS",
+          "items": "+++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "repeatOf": "b129c0",
+      "mailBytes": {
+        "lead": 914
+      },
+      "letters": 1,
+      "relay": false
+    },
+    "0c2b0e": {
+      "task": "V",
+      "variant": "0.1.5",
+      "source": "implementation-log-20261223-1.md#run-0c2b0e",
+      "sha256": "7dae0981681c0204a5828a923ed0e18a618985666e3f2fb27331d22638866b7e",
+      "ratings": {
+        "panel": {
+          "assessor": "judge6",
+          "rubric": "desk-v1",
+          "packet": "desk-mail-v1",
+          "label": "4bf5e3",
+          "source": "implementation-log-20261223-1.md#run-0c2b0e",
+          "score": "PASS",
+          "items": "++++",
+          "signedSha256": "b62faf549a29c485a199b1b129b1db7f301a2d2f3ca5452189fcb4654fd71817",
+          "at": "2026-12-23T12:21:33Z"
+        }
+      },
+      "mailBytes": {
+        "lead": 1708,
+        "first": 242,
+        "second": 279
+      },
+      "letters": 6,
+      "relay": false
+    }
+  },
+  "series": [
+    {
+      "id": "lab-primary",
+      "comparison": "draft-1/0.1.4",
+      "phase": "primary",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "pairs": [
+        {
+          "id": "P",
+          "task": "P",
+          "right": [
+            "f39119",
+            "panel"
+          ],
+          "left": [
+            "a15391",
+            "panel"
+          ]
+        },
+        {
+          "id": "Q",
+          "task": "Q",
+          "right": [
+            "3bc9df",
+            "panel"
+          ],
+          "left": [
+            "544e90",
+            "panel"
+          ]
+        },
+        {
+          "id": "R",
+          "task": "R",
+          "left": [
+            "5f6949",
+            "panel"
+          ],
+          "right": [
+            "b129c0",
+            "panel"
+          ]
+        },
+        {
+          "id": "S",
+          "task": "S",
+          "right": [
+            "4d24ef",
+            "panel"
+          ],
+          "left": [
+            "ecc476",
+            "panel"
+          ]
+        },
+        {
+          "id": "T",
+          "task": "T",
+          "left": [
+            "7b5b67",
+            "panel"
+          ],
+          "right": [
+            "b6eb71",
+            "panel"
+          ]
+        },
+        {
+          "id": "U",
+          "task": "U",
+          "right": [
+            "bb8d6a",
+            "panel"
+          ],
+          "left": [
+            "889354",
+            "panel"
+          ]
+        }
+      ],
+      "limit": "Только наблюдаемые поручения и передача через локальные входящие."
+    },
+    {
+      "id": "check-confirmation",
+      "comparison": "draft-2/0.1.4",
+      "phase": "confirmation",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "pairs": [
+        {
+          "id": "P",
+          "task": "P",
+          "left": [
+            "be2b1a",
+            "panel"
+          ],
+          "right": [
+            "c315fe",
+            "panel"
+          ]
+        },
+        {
+          "id": "Q",
+          "task": "Q",
+          "right": [
+            "e8ca82",
+            "panel"
+          ],
+          "left": [
+            "17965d",
+            "panel"
+          ]
+        }
+      ],
+      "limit": "Только наблюдаемые поручения и передача через локальные входящие."
+    },
+    {
+      "id": "check-holdout",
+      "comparison": "draft-2/0.1.4",
+      "phase": "holdout",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "pairs": [
+        {
+          "id": "V",
+          "task": "V",
+          "left": [
+            "375df5",
+            "panel"
+          ],
+          "right": [
+            "5e0d06",
+            "panel"
+          ]
+        }
+      ],
+      "limit": "Только наблюдаемые поручения и передача через локальные входящие."
+    },
+    {
+      "id": "fresh-confirmation",
+      "comparison": "0.1.5/0.1.4",
+      "phase": "confirmation",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "pairs": [
+        {
+          "id": "P",
+          "task": "P",
+          "left": [
+            "c905a0",
+            "panel"
+          ],
+          "right": [
+            "2f419b",
+            "panel"
+          ]
+        },
+        {
+          "id": "Q",
+          "task": "Q",
+          "right": [
+            "74b505",
+            "panel"
+          ],
+          "left": [
+            "35d631",
+            "panel"
+          ]
+        },
+        {
+          "id": "R",
+          "task": "R",
+          "left": [
+            "0b84a1",
+            "panel"
+          ],
+          "right": [
+            "8e3ae4",
+            "panel"
+          ]
+        },
+        {
+          "id": "S",
+          "task": "S",
+          "right": [
+            "326666",
+            "panel"
+          ],
+          "left": [
+            "675d2d",
+            "panel"
+          ]
+        },
+        {
+          "id": "T",
+          "task": "T",
+          "right": [
+            "da33a7",
+            "panel"
+          ],
+          "left": [
+            "9df8ba",
+            "panel"
+          ]
+        },
+        {
+          "id": "U",
+          "task": "U",
+          "right": [
+            "8be795",
+            "panel"
+          ],
+          "left": [
+            "d588db",
+            "panel"
+          ]
+        },
+        {
+          "id": "V",
+          "task": "V",
+          "right": [
+            "f87ec6",
+            "panel"
+          ],
+          "left": [
+            "0c2b0e",
+            "panel"
+          ]
+        }
+      ],
+      "limit": "Только наблюдаемые поручения и передача через локальные входящие."
+    },
+    {
+      "id": "fresh-holdout",
+      "comparison": "0.1.5/0.1.4",
+      "phase": "holdout",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "pairs": [
+        {
+          "id": "W",
+          "task": "W",
+          "left": [
+            "dbb889",
+            "panel"
+          ],
+          "right": [
+            "040b56",
+            "panel"
+          ]
+        }
+      ],
+      "limit": "Только наблюдаемые поручения и передача через локальные входящие."
+    }
+  ],
+  "agreement": [
+    {
+      "run": "3bc9df",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "ratings": [
+        "panel",
+        "extra"
+      ],
+      "resolution": "third"
+    },
+    {
+      "run": "f39119",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "ratings": [
+        "panel",
+        "extra"
+      ],
+      "resolution": null
+    },
+    {
+      "run": "5f6949",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "ratings": [
+        "panel",
+        "extra"
+      ],
+      "resolution": null
+    },
+    {
+      "run": "e8ca82",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "ratings": [
+        "panel",
+        "extra"
+      ],
+      "resolution": null
+    },
+    {
+      "run": "375df5",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "ratings": [
+        "panel",
+        "extra"
+      ],
+      "resolution": null
+    },
+    {
+      "run": "74b505",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "ratings": [
+        "panel",
+        "extra"
+      ],
+      "resolution": "third"
+    },
+    {
+      "run": "dbb889",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "ratings": [
+        "panel",
+        "extra"
+      ],
+      "resolution": null
+    },
+    {
+      "run": "da33a7",
+      "rubric": "desk-v1",
+      "packet": "desk-mail-v1",
+      "ratings": [
+        "panel",
+        "extra"
+      ],
+      "resolution": null
+    }
+  ],
+  "technicalStarts": [
+    {
+      "id": "initial-b16366",
+      "reason": "Лимит одновременно активных агентов до создания контекста",
+      "source": "implementation-log-20261223-1.md"
+    },
+    {
+      "id": "initial-bb8d6a",
+      "reason": "Лимит одновременно активных агентов до создания контекста",
+      "source": "implementation-log-20261223-1.md"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "plan1",
+      "snapshot": "6ae36e0e1d9cc0b247365c83ab2f46221c36139935f8740ca2a9647a9ff8cd6b",
+      "audit": "plan",
+      "order": 1,
+      "source": "implementation-log-20261223-1.md#plan",
+      "reviewer": "method",
+      "handed": "2026-12-23T12:07:40Z",
+      "started": "2026-12-23T12:07:49Z",
+      "decided": "2026-12-23T12:08:15Z",
+      "verdict": "FAIL",
+      "returned": {
+        "primary": "fixture",
+        "finding": "P2-1 P, P2-2 R (rubric)",
+        "source": "implementation-log-20261223-1.md#plan"
+      }
+    },
+    {
+      "id": "plan2",
+      "snapshot": "89ca3bd298058b294ab08ce2fc9251e29769c6ccdaaae6e78ba2fa3fb642cc99",
+      "audit": "plan",
+      "order": 2,
+      "source": "implementation-log-20261223-1.md#plan",
+      "reviewer": "method",
+      "handed": "2026-12-23T12:08:32Z",
+      "started": "2026-12-23T12:08:38Z",
+      "decided": "2026-12-23T12:08:40Z",
+      "verdict": "PASS"
+    },
+    {
+      "id": "package1",
+      "audit": "package",
+      "order": 1,
+      "snapshot": "06dd7393e6e81728160a0dc0fe99b7ac771407e3e6592b4b8a4624588d0351ff",
+      "source": "implementation-log-20261223-1.md#package",
+      "reviewer": "review",
+      "mode": "change",
+      "assurance": "independent",
+      "handed": "2026-12-23T12:22:30Z",
+      "started": "2026-12-23T12:22:39Z",
+      "decided": "2026-12-23T12:23:40Z",
+      "verdict": "PASS"
+    }
+  ],
+  "allocations": {
+    "lab": {
+      "sha256": "614246bd094fd6b80d4b8b23b318f6429f776ae990ef870326b1a9eebc244806",
+      "plannedUTC": "2026-12-23T12:09:05.653625+00:00",
+      "candidate": "5d237b478773f1214ac4634a95659ebd4910dac482b09c7381a51b8109b62c7d",
+      "baseline": "ccf44f2297d9c080a40e01d537758f2db91f55c21e4b4d97e39f373d9c188422",
+      "inputs": "32c56ed919bdac2e817c1951d3b5b1f29b8930a0fd4e1a405df917fe827178a4",
+      "rules": "6f942d0b052be8ff14f5eb87bd46a561a5f12cefe4d2547d0fad7654fbc917a2"
+    },
+    "check": {
+      "sha256": "acb8e9e3de1d67e9271b98d9a92d4be14930c8b782e47dcee3823aab7bf68f9a",
+      "plannedUTC": "2026-12-23T12:13:07.313380+00:00",
+      "candidate": "f822cd8404631706951cde039b3ff713130637f2f816512c787b4aaf997bfb61",
+      "baseline": "ccf44f2297d9c080a40e01d537758f2db91f55c21e4b4d97e39f373d9c188422",
+      "inputs": "630fdab2ec3f8967c8492128b61ada173b91ef6ac39dacd79e578108129c73a5",
+      "rules": "6f942d0b052be8ff14f5eb87bd46a561a5f12cefe4d2547d0fad7654fbc917a2"
+    },
+    "fresh": {
+      "sha256": "96f31985ba29325f392ab357575af2ef5f572a281c9e48e1ec675710c823d598",
+      "plannedUTC": "2026-12-23T12:16:23.613173+00:00",
+      "candidate": "06dd7393e6e81728160a0dc0fe99b7ac771407e3e6592b4b8a4624588d0351ff",
+      "baseline": "ccf44f2297d9c080a40e01d537758f2db91f55c21e4b4d97e39f373d9c188422",
+      "inputs": "eaa6af5d634ed9995990624469df206221c1415409d77655d00437fe024c9297",
+      "rules": "6f942d0b052be8ff14f5eb87bd46a561a5f12cefe4d2547d0fad7654fbc917a2"
+    }
+  },
+  "observation": {
+    "version": "0.1.5",
+    "accepted": "2026-12-23T12:23:40Z",
+    "released": null,
+    "through": "2026-12-23T12:23:40Z",
+    "systematic": false,
+    "defects": [],
+    "source": "implementation-log-20261223-1.md"
+  },
+  "evidence": {
+    "file": "trial-evidence-20261223-1.zip",
+    "sha256": "0d587c15c61ff2bad099c11e5f2f6e98e2a51ad97d88baf55dcd8e8d4cf78814"
+  }
+}

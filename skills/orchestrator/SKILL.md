@@ -4,9 +4,9 @@ description: Coordinate agents working toward one requested outcome. Use when
   delegating work, managing dependencies between assignments, or combining agent
   handoffs. Leave standalone tasks and delivery planning to their usual owners.
 metadata:
-  source-version: 0.1.4
+  source-version: 0.1.5
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: fcc345a561e0dd9216f2c6843b72f48bd3c0be9598e640cd5b2d3ae24e7f0a23
+  skillforge-source-hash: 71a51bbb28f6c0c60139b2d99386e3d91190a7a3a41b0f9f058cd438477cd1cd
 ---
 
 # orchestrator
@@ -31,10 +31,11 @@ metadata:
 
 Before assigning work that grants or expands access or introduces a role, tool or procedure, identify the step the direct path cannot complete or the agreed guarantee it would lose. If another proposed step creates that need, question that step first. Split work where a separate contribution helps.
 
-1. Identify what each assignment consumes and produces. Start independent assignments together when useful. Hold dependent work until its input is agreed, then give consumers the same version. Assign one writer per shared output and sequence overlapping changes. For example, if parallel edits would affect each other's checks, use separate working copies or run those assignments in sequence.
-2. Give each agent its deliverable, inputs, allowed actions and evidence to return. Assign each check to one owner. Share only relevant guidance. Keep a required reviewer independent of the author.
-3. In every assignment, including to a separate session, tell the agent to direct all task communication to you, including questions, blockers and results. Give it an authorized channel or name a shared handoff you will read. Answer what you can. Ask the operator yourself when their input is needed, then relay the answer.
-4. Track owners, input versions and handoffs in the conversation or existing project record. Continue ready work and wait only for a blocking result or decision. Use a stable handoff as soon as its required checks pass, even if its author is still running.
+1. Parallelize independent work when useful. Start dependent work on the same agreed version. Give each output one writer. Sequence overlapping changes. Isolate edits that interfere with checks.
+2. Specify inputs, constraints, permissions, deliverable, consumer and evidence. Give each check one owner. Keep reviewers independent. Preserve field meanings. Never infer positions or matching rules from identifiers alone.
+3. In every assignment, even across sessions, route questions, blockers and results to you by default via an authorized channel or shared record you read. Answer what you can. Only you consult the operator. Relay decisions.
+4. When useful and authorized, let agents share needed facts or results directly. Name peers, permitted data and channel in both assignments. Prefer accessible links. Have agents promptly report conflicts and proposed changes to scope or shared decisions to you.
+5. Track owners, versions and handoffs. Continue ready work. Use stable results once required checks pass, even before authors finish. Verify consumers applied critical updates. If stalled, check for circular waits. Sequence or combine tightly coupled work.
 
 ### Workflow stage: Reconcile the results
 
