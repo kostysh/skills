@@ -6,9 +6,9 @@ description: Use for TypeScript language and type-system work, compiler
   installed-version evidence; pair with runtime, framework, testing, validation,
   and domain owners.
 metadata:
-  source-version: 0.2.3
+  source-version: 0.2.4
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: f67115e5fda3e72e67b911cedb4c59763b34cf33873e8a0e10b647c09b063766
+  skillforge-source-hash: da7ebfb24af0bf80e89ceb8b02ce70062581f3270c58fa33314499548c20273c
 ---
 
 # typescript-engineer

@@ -5,9 +5,9 @@ description: Perform read-only review of PRs, diffs, and local branch changes.
   or lightweight intent alignment, and provide evidence-backed merge guidance
   with stable scope, severity, and findings; pair with relevant domain skills.
 metadata:
-  source-version: 0.4.14
+  source-version: 0.4.15
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: f577f7b8db3a80d79aa6df84deb0af876c45aa2790031e3c900eec521299cb12
+  skillforge-source-hash: aff3dd33adb89e23d50ffd1910548bfb3b4d7ff80f566f8caaedecb3d6a91ac2
 ---
 
 # code-reviewer
@@ -96,7 +96,7 @@ The mode determines which passes apply; common snapshot, read-only, evidence, an
 9. Review in four passes:
    - correctness and regressions
    - design and maintainability
-   - tests and operability
+   - tests and operability. For changes to test selection, execution or cost, use “Test and CI changes” in `references/methodology.md`.
    - performance and compatibility
 10. For each candidate finding, confirm:
    - the changed behavior is real
@@ -208,7 +208,7 @@ Every review states the target, applicable base, snapshot, scope accounting, act
 - [Findings Format](references/findings-format.md) — Always read this before reporting findings, evidence limits, or a merge recommendation.
 - [Severity Confidence](references/severity-confidence.md) — Always read this before promoting a candidate concern to a finding or assigning severity.
 - [Domain Routing](references/domain-routing.md) — Read this when changed code needs specialized framework, platform, security, privacy, financial, skill-package, or other domain authority.
-- [Methodology](references/methodology.md) — Read this for a broad, formal, high-risk, or large review that needs the full pass order and completeness audit.
+- [Methodology](references/methodology.md) — Read for broad, formal, high-risk or large reviews. Use the test and CI section for changes to test selection, execution or cost.
 - [Policy Admission Merge Risk](references/policy-admission-merge-risk.md) — Read this when changed files or linked review intent touch policy gates, admission-before-side-effect flow, decision or audit persistence, active scope, idempotency, replay, or freshness checks.
 - [Runtime Gate Deployed Path](references/runtime-gate-deployed-path.md) — Read this when changed behavior depends on external-contract states, types, identity, or transitions, or touches runtime gates through a shipped lifecycle, production construction, deployed wiring, invocation boundary, idempotency locks, or deployment/cell identity binding.
 - [Spec Pass](references/spec-pass.md) — Read when a normative source exists or an adopted solo decision policy applies to the diff.

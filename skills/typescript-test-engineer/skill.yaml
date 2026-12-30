@@ -2,8 +2,8 @@ apiVersion: "skillforge/v1alpha1"
 kind: "SkillSource"
 skill:
   name: "typescript-test-engineer"
-  source-version: "0.1.13"
-  description: "Design, implement, review, and diagnose TypeScript tests for Node, React, and edge projects. Use for E2E suites, node:test, Vitest, fixtures, mocks, coverage, CI failures, hangs, and evidence quality. Review and diagnosis are read-only unless fixes are requested. Exclude one-off browser smoke."
+  source-version: "0.1.14"
+  description: "Design, implement, review, and diagnose TypeScript tests for Node, React and edge. Covers E2E, node:test, Vitest, fixtures, mocks, coverage, CI failures, test performance, hangs, and evidence quality. Review and diagnosis are read-only unless fixes are requested. Exclude one-off browser smoke."
 fragments:
   overview: "fragments/overview.md"
 references:
@@ -19,6 +19,12 @@ references:
     target: "references/e2e-suites.md"
     required: true
     trigger: "Read this when designing, changing, reviewing, or diagnosing formal end-to-end scenarios or suites."
+  - id: "ref-performance"
+    title: "Test performance"
+    source: "references/test-performance.md"
+    target: "references/test-performance.md"
+    required: true
+    trigger: "Read for slow suites, speedup claims, distributed tests or changes to parallelism, test runtimes or CI caches."
   - id: "ref-tdd"
     title: "Tdd"
     source: "references/tdd.md"
@@ -36,7 +42,7 @@ references:
     source: "references/testing.md"
     target: "references/testing.md"
     required: true
-    trigger: "Read the relevant section for Node, edge, integration, E2E, database, coverage, or hanging-test work; read Async completion, time, concurrency, and cleanup for any async, time, concurrency, polling, or cleanup decision."
+    trigger: "Read the relevant section for Node, edge, integration, E2E, database, coverage, hangs or run verification. Read the async section for async, time, concurrency, polling or cleanup decisions."
 assets: []
 copies:
   - id: "copy-agents-openai-yaml"
@@ -214,6 +220,7 @@ surfaces:
       - "ref-testing"
       - "ref-react-vitest"
       - "ref-e2e-suites"
+      - "ref-performance"
       - "ref-tdd"
       - "ref-testing-anti-patterns"
   supportingGlobs:
@@ -232,7 +239,7 @@ sections:
     - "Report mode-specific outputs, exact validation evidence, and any unverified production boundary before claiming completion."
   whenToUse:
     - "Designing, writing, reviewing, or fixing tests in TypeScript Node, edge, or React projects."
-    - "Debugging node:test, Vitest, mocks, hanging tests, open handles, deprecations, coverage, or CI test behavior."
+    - "Diagnosing runner failures, hangs, open handles, warnings or coverage, and optimizing suite or CI test performance."
     - "Designing, reviewing, or diagnosing a formal browser or other end-to-end suite, including intermittent time-limit failures."
     - "Applying TDD only when the user asks for it."
   whenNotToUse:
@@ -328,7 +335,7 @@ sections:
       text: "Without the owner's authorization, do not edit a test or its inputs that the repository freezes or assigns to another author, even to make a suite pass. When a protected assertion conflicts with the accepted specification, record the test, the clause, and the conflict where the repository requires, continue the independent work, and report the remaining failure to the owner."
     - id: "completion-evidence"
       title: "Completion evidence"
-      text: "When reporting completion, name the relevant test, coverage, or CI validation commands that ran; state whether warnings and stderr were clean or documented; and call out any check that could not run with the exact blocker and next-best evidence. Do not imply completion while required validation is missing or still failing."
+      text: "Report commands, warning and stderr status, and blockers with the best available evidence. Confirm the intended cases ran and preserve each failure. Missing or failing required checks preclude completion."
     - id: "structural-evidence-limit"
       title: "Structural evidence limit"
       text: "Test-file existence, regex contract tests, coverage percentages, mocks, fixtures, and green commands are substrate or bounded evidence. Claim the named behavior only when the corresponding scenario or real boundary was exercised; otherwise report the gap."

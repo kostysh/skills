@@ -2,7 +2,7 @@ apiVersion: skillforge/v1alpha1
 kind: SkillSource
 skill:
   name: react-spa-engineer
-  source-version: 0.1.15
+  source-version: 0.1.16
   recommended-skill-md-max-bytes: 20000
   description: >-
     Build, review, and diagnose React SPAs with TypeScript, Vite, TanStack Query,

@@ -217,7 +217,7 @@ test('end-to-end guidance is conditional and its internal links resolve', async 
   assert.doesNotMatch(skill.split('## Optional references')[1] ?? '', /references\/e2e-suites\.md/);
   assert.match(testing, /\[End-to-end suites\]\(e2e-suites\.md\)/);
 
-  const references = ['testing', 'e2e-suites', 'testing-anti-patterns', 'react-vitest'];
+  const references = ['testing', 'e2e-suites', 'test-performance', 'testing-anti-patterns', 'react-vitest'];
   const anchors = new Map();
   for (const name of references) {
     const headings = (await readSkillFile(`references/${name}.md`)).matchAll(/^#+ (.+)$/gm);

@@ -438,7 +438,7 @@ type WithLast = Append<[1, 2, 3], 4>;
 
 A variadic `pipe` or `compose` signature is sound only when it relates every function's output to the next function's input and returns the final function's result. `ReturnType<T[number]>` produces a union of every stage result and does not enforce adjacency. Prefer an existing, tested library type or a small set of sound overloads over a compact-looking variadic signature. Lock any custom composition API with positive cases and `@ts-expect-error` cases for incompatible adjacent functions. Run the exact published snippet with the supported compiler before presenting the signature as verified.
 
-On a multiline call, TypeScript may report tuple incompatibility on the first argument line rather than the `pipe(` line. Place the directive immediately before the actual diagnostic line and also run an unsuppressed copy to prove the expected error exists:
+On a multiline call, TypeScript may report tuple incompatibility on the first argument line rather than the `pipe(` line. Place the directive immediately before the actual diagnostic line and [check the unsuppressed copy](practices.md#suppression-directives) for the intended incompatibility.
 
 ```typescript
 pipe(

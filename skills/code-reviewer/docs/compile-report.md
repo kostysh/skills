@@ -2,7 +2,7 @@
 Generated from `skill.yaml`.
 
 ## Versions
-- Skill source version: `0.4.14`
+- Skill source version: `0.4.15`
 - CLI package version: `0.1.0`
 
 ## Source files

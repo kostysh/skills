@@ -1,6 +1,6 @@
 # Code Review Methodology
 
-Use this file when the review scope is broad, the diff is large, or you need a disciplined pass order.
+For a focused test or CI change, read [Test and CI changes](#test-and-ci-changes). Use the full pass order for broad, formal, high-risk or large reviews.
 
 ## Input Gathering
 
@@ -97,6 +97,20 @@ Ask:
 - For required audit or durable behavior, are fallback and write-failure paths tested instead of swallowed as silent best effort?
 - Are logs, metrics, retries, and rollout concerns handled?
 - Would a rollback or emergency fix be obvious?
+
+#### Test and CI changes
+
+Trace a required check from the triggering event through selection, execution
+and reporting to the final job status. Could a changed filter, shard split,
+skip, retry, timeout or shell wrapper hide a missing case or failed child?
+Check that a legitimate selection and an allowed retry still work.
+
+For a moved or cheaper test, name the defect the old check caught. Confirm
+the replacement exercises the same required boundary and still detects it.
+If a speedup is claimed, compare equivalent scope, resources and cache
+conditions through the required result. Distinguish an unsupported timing
+claim from a proven loss of coverage. Apply project policy to the merge
+decision. Use `typescript-test-engineer` for runner-specific evidence.
 
 ### Pass 4: Performance and Compatibility
 
