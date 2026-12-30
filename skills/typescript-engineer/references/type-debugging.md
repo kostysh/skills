@@ -135,6 +135,10 @@ For tricky type-level behavior, add compile-time checks.
 
 ### Negative assertions
 
+Use the [suppression checks](practices.md#suppression-directives) for the
+intended diagnostic. Compile against the actual API under test. The
+declaration below only illustrates its shape.
+
 ```typescript
 declare function setStatus(status: "draft" | "published"): void;
 

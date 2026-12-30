@@ -5,9 +5,9 @@ description: Build, review, and diagnose React SPAs with TypeScript, Vite,
   app integration and runtime correctness; route UX choices, visual direction,
   and formal UI audits to their owners. Excludes SSR/RSC/Next.js.
 metadata:
-  source-version: 0.1.15
+  source-version: 0.1.16
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: 5a486375392e3b7690dc51811a4831d05c67d0df418f1f39c622f1274c7ffad2
+  skillforge-source-hash: 5d30572c3b64c4534a969d77d406f8a8fd130b6c1518198f1da39dd5df92dc6c
 ---
 
 # react-spa-engineer

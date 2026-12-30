@@ -2,11 +2,11 @@
 
 ## Trial coverage
 
-**38 of 38 active skills** have at least one conclusive pair. Assigned pairs appear for 38 of 38 skills. The catalog totals cover 76 individual skill studies.
+**38 of 38 active skills** have at least one conclusive pair. Assigned pairs appear for 38 of 38 skills. The catalog totals cover 80 individual skill studies.
 
 | Assigned | Better | Worse | Both passed | Both failed | Insufficient |
 | --- | --- | --- | --- | --- | --- |
-| 394 | 50 | 14 | 266 | 33 | 31 |
+| 402 | 50 | 14 | 274 | 33 | 31 |
 
 <a name="current-skill-health"></a>
 
@@ -26,7 +26,7 @@ Select a skill for its comparison series or a linked health status for the suppo
 | 🟢 | [agent-browser](#agent-browser) | 0.2.7 | [In good shape](gpt-6-2/10/independent-audit.md) | 7 | 0 | 1 | 6 | 0 | 0 | [Study](gpt-6-2/10/assessment.md) |
 | 🟢 | [architecture-engineer](#architecture-engineer) | 0.1.13 | [In good shape](gpt-6-2/15/recovery/independent-audit.md) | 9 | 2 | 0 | 6 | 1 | 0 | [Study](gpt-6-2/15/assessment.md) |
 | 🟢 | [cli-engineer](#cli-engineer) | 0.2.2 | [In good shape](gpt-6-2/29/independent-audit.md) | 5 | 0 | 0 | 5 | 0 | 0 | [Study](gpt-6-2/29/assessment.md) |
-| 🟢 | [code-reviewer](#code-reviewer) | 0.4.14 | [In good shape](routing-trials-20261217/README.md#code-reviewer) | 21 | 4 | 2 | 13 | 2 | 0 | [Study 1](gpt-6-2/17/assessment.md) · [Study 2](routing-trials-20261217/raw.json) · [Study 3](reviewer-remediation-20261123-second/code-reviewer/results.md) · [Study 4](individual-trials-20261122/code-reviewer/results.md) · [Study 5](reviewer-remediation-20261123/code-reviewer/results.md) · [Study 6](reviewer-remediation-20261123-third/code-reviewer/results.md) · [Study 7](reviewer-remediation-20261123-fourth/code-reviewer/results.md) |
+| 🟢 | [code-reviewer](#code-reviewer) | 0.4.15 | [In good shape](test-evidence-20261230/audit.md) | 22 | 4 | 2 | 14 | 2 | 0 | [Study 1](gpt-6-2/17/assessment.md) · [Study 2](routing-trials-20261217/raw.json) · [Study 3](test-evidence-20261230/README.md) · [Study 4](reviewer-remediation-20261123-second/code-reviewer/results.md) · [Study 5](individual-trials-20261122/code-reviewer/results.md) · [Study 6](reviewer-remediation-20261123/code-reviewer/results.md) · [Study 7](reviewer-remediation-20261123-third/code-reviewer/results.md) · [Study 8](reviewer-remediation-20261123-fourth/code-reviewer/results.md) |
 | 🟢 | [compounding-reviewer](#compounding-reviewer) | 0.4.0 | [In good shape](../../skills/compounding-reviewer/docs/logs/implementation-log-20261216-4.md#%D0%BD%D0%B5%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D1%8B%D0%B9-%D0%B0%D1%83%D0%B4%D0%B8%D1%82) | 6 | 2 | 1 | 3 | 0 | 0 | [Study 1](../../skills/compounding-reviewer/docs/logs/trials-20261216-1.md) · [Study 2](../../skills/compounding-reviewer/docs/logs/trials-20261216-2.md) · [Study 3](../../skills/compounding-reviewer/docs/logs/trials-20261216-3.md) · [Study 4](../../skills/compounding-reviewer/docs/logs/trials-20261216-4.md) |
 | 🟢 | [concept-conformance-reviewer](#concept-conformance-reviewer) | 0.2.9 | [In good shape](individual-trials-20261122/concept-conformance-reviewer/results.md#decision) | 8 | 2 | 0 | 3 | 0 | 3 | [Study 1](gpt-6-2/24/assessment.md) · [Study 2](individual-trials-20261122/concept-conformance-reviewer/results.md) |
 | 🟢 | [delivery-planner](#delivery-planner) | 0.2.16 | [In good shape](gpt-6-2/32/independent-audit.md) | 5 | 0 | 0 | 5 | 0 | 0 | [Study](gpt-6-2/32/assessment.md) |
@@ -48,7 +48,7 @@ Select a skill for its comparison series or a linked health status for the suppo
 | 🟢 | [payload-migration](#payload-migration) | 0.1.4 | [In good shape](gpt-6-2/37/independent-audit.md) | 5 | 0 | 0 | 5 | 0 | 0 | [Study](gpt-6-2/37/assessment.md) |
 | 🟢 | [prd-engineer](#prd-engineer) | 0.1.9 | [In good shape](gpt-6-2/04/independent-audit.md) | 5 | 0 | 0 | 5 | 0 | 0 | [Study](gpt-6-2/04/assessment.md) |
 | 🟢 | [react-components-engineer](#react-components-engineer) | 0.2.4 | [In good shape](routing-trials-20261217/README.md#react-components-engineer) | 7 | 0 | 0 | 7 | 0 | 0 | [Study 1](gpt-6-2/18/assessment.md) · [Study 2](routing-trials-20261217/raw.json) |
-| 🟢 | [react-spa-engineer](#react-spa-engineer) | 0.1.15 | [In good shape](routing-trials-20261217/README.md#react-spa-engineer) | 7 | 0 | 0 | 7 | 0 | 0 | [Study 1](gpt-6-2/26/assessment.md) · [Study 2](routing-trials-20261217/raw.json) |
+| 🟢 | [react-spa-engineer](#react-spa-engineer) | 0.1.16 | [In good shape](test-evidence-20261230/audit.md) | 8 | 0 | 0 | 8 | 0 | 0 | [Study 1](gpt-6-2/26/assessment.md) · [Study 2](routing-trials-20261217/raw.json) · [Study 3](test-evidence-20261230/README.md) |
 | 🟢 | [requirements-approval](#requirements-approval) | 0.2.6 | [In good shape](v5-solo-independent-reaudit.md) | 6 | 0 | 0 | 6 | 0 | 0 | [Study](gpt-6-2/14/assessment.md) |
 | 🟢 | [retrospective-analysis](#retrospective-analysis) | 0.1.8 | [In good shape](individual-trials-20261122/retrospective-analysis/results.md#decision) | 18 | 6 | 0 | 7 | 3 | 2 | [Study 1](gpt-6-2/38/assessment.md) · [Study 2](evidence/v5-retrospective/README.md) · [Study 3](individual-trials-20261122/retrospective-analysis/results.md) |
 | 🟢 | [security-reviewer](#security-reviewer) | 0.1.16 | [In good shape](individual-trials-20261122/security-reviewer/results.md#decision) | 14 | 0 | 0 | 12 | 0 | 2 | [Study 1](gpt-6-2/11/assessment.md) · [Study 2](individual-trials-20261122/security-reviewer/results.md) |
@@ -58,8 +58,8 @@ Select a skill for its comparison series or a linked health status for the suppo
 | 🟢 | [spec-conformance-reviewer](#spec-conformance-reviewer) | 0.1.12 | [In good shape](reviewer-remediation-20261123/spec-conformance-reviewer/results.md#decision) | 10 | 1 | 2 | 7 | 0 | 0 | [Study 1](gpt-6-2/33/assessment.md) · [Study 2](individual-trials-20261122/spec-conformance-reviewer/results.md) · [Study 3](reviewer-remediation-20261123/spec-conformance-reviewer/results.md) |
 | 🟢 | [spec-engineer](#spec-engineer) | 0.2.16 | [In good shape](gpt-6-2/23/independent-audit.md) | 5 | 0 | 0 | 5 | 0 | 0 | [Study](gpt-6-2/23/assessment.md) |
 | 🟢 | [supabase-engineer](#supabase-engineer) | 0.1.8 | [In good shape](gpt-6-2/21/independent-audit.md) | 6 | 0 | 0 | 5 | 0 | 1 | [Study](gpt-6-2/21/assessment.md) |
-| 🟢 | [typescript-engineer](#typescript-engineer) | 0.2.3 | [In good shape](gpt-6-2/05/remediation/independent-audit.md) | 12 | 0 | 0 | 6 | 0 | 6 | [Study 1](gpt-6-2/05/assessment.md) · [Study 2](gpt-6-2/05/remediation/assessment.md) |
-| 🟢 | [typescript-test-engineer](#typescript-test-engineer) | 0.1.13 | [In good shape](../../skills/typescript-test-engineer/docs/logs/implementation-log-20261213-2.md) | 28 | 4 | 3 | 18 | 1 | 2 | [Study 1](gpt-6-2/16/assessment.md) · [Study 2](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/README.md) · [Study 3](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/original.json) |
+| 🟢 | [typescript-engineer](#typescript-engineer) | 0.2.4 | [In good shape](test-evidence-20261230/audit2.md) | 14 | 0 | 0 | 8 | 0 | 6 | [Study 1](gpt-6-2/05/assessment.md) · [Study 2](gpt-6-2/05/remediation/assessment.md) · [Study 3](test-evidence-20261230/README.md) |
+| 🟢 | [typescript-test-engineer](#typescript-test-engineer) | 0.1.14 | [In good shape](test-evidence-20261230/audit.md) | 32 | 4 | 3 | 22 | 1 | 2 | [Study 1](gpt-6-2/16/assessment.md) · [Study 2](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/README.md) · [Study 3](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/original.json) · [Study 4](test-evidence-20261230/README.md) |
 | 🟢 | [web-ux-engineer](#web-ux-engineer) | 0.1.3 | [In good shape](routing-trials-20261217/README.md#web-ux-engineer) | 11 | 0 | 1 | 10 | 0 | 0 | [Study 1](gpt-6-2/09/assessment.md) · [Study 2](routing-trials-20261217/README.md#web-ux-engineer) · [Study 3](routing-trials-20261217/fix/raw.json) |
 
 ## How to read the results
@@ -135,6 +135,12 @@ Read each series in the context of its tasks and variants. In instruction-remova
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [T01](routing-trials-20261217/README.md#code-reviewer) | 0.4.14/0.4.13 | primary | 1 | 0 | 0 | 1 | 0 | 0 |
 | [T02](routing-trials-20261217/README.md#code-reviewer) | 0.4.14/0.4.13 | primary | 1 | 1 | 0 | 0 | 0 | 0 |
+
+[Study record](test-evidence-20261230/study.json) · [Trial evidence](test-evidence-20261230/README.md) · Executor inherited / default
+
+| Series | Left / right | Phase | Assigned | Better | Worse | Both passed | Both failed | Insufficient |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [paired](test-evidence-20261230/assignment.json) | 0.4.15/0.4.14 | primary | 1 | 0 | 0 | 1 | 0 | 0 |
 
 [Study record](reviewer-remediation-20261123-second/code-reviewer/metrics.json) · [Trial evidence](reviewer-remediation-20261123-second/code-reviewer/results.md) · Executor gpt-6.2-sol / medium
 
@@ -535,6 +541,12 @@ This study records no assigned pairs.
 | [T07](routing-trials-20261217/README.md#react-spa-engineer) | 0.1.15/0.1.14 | primary | 1 | 0 | 0 | 1 | 0 | 0 |
 | [T08](routing-trials-20261217/README.md#react-spa-engineer) | 0.1.15/0.1.14 | primary | 1 | 0 | 0 | 1 | 0 | 0 |
 
+[Study record](test-evidence-20261230/study.json) · [Trial evidence](test-evidence-20261230/README.md) · Executor inherited / default
+
+| Series | Left / right | Phase | Assigned | Better | Worse | Both passed | Both failed | Insufficient |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [paired](test-evidence-20261230/assignment.json) | 0.1.16/0.1.15 | primary | 1 | 0 | 0 | 1 | 0 | 0 |
+
 ### requirements-approval
 
 [Study record](audit-metrics-20261119/history/14.json) · [Trial evidence](gpt-6-2/14/assessment.md) · Executor gpt-6.2-sol / medium
@@ -724,6 +736,13 @@ Version 0.2.9 lost one comparison with ambiguous column labels. Both variants re
 | [confirm-confirmation](gpt-6-2/05/remediation/assessment-confirm.md) | C/A | confirmation | 2 | 0 | 0 | 2 | 0 | 0 |
 | [confirm-holdout](gpt-6-2/05/remediation/assessment-confirm.md) | C/A | holdout | 1 | 0 | 0 | 1 | 0 | 0 |
 
+[Study record](test-evidence-20261230/study.json) · [Trial evidence](test-evidence-20261230/README.md) · Executor inherited / default
+
+| Series | Left / right | Phase | Assigned | Better | Worse | Both passed | Both failed | Insufficient |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [paired](test-evidence-20261230/assignment.json) | 749bbe6c/0.2.3 | primary | 1 | 0 | 0 | 1 | 0 | 0 |
+| [arity](test-evidence-20261230/arity/assignment.json) | 0.2.4/749bbe6c | diagnostic | 1 | 0 | 0 | 1 | 0 | 0 |
+
 ### typescript-test-engineer
 
 [Study record](audit-metrics-20261119/history/16.json) · [Trial evidence](gpt-6-2/16/assessment.md) · Executor gpt-6.2-sol / medium
@@ -750,6 +769,12 @@ Both candidates carried version 0.1.13. Reviewers found five defects after the f
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [round-1](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/original.json) | 8dfb6086/1b63d9bf | primary | 8 | 1 | 2 | 3 | 0 | 2 |
 | [round-2](../../skills/typescript-test-engineer/docs/forward-tests/20261213-2/original.json) | 300de3db/1b63d9bf | diagnostic | 6 | 1 | 1 | 3 | 1 | 0 |
+
+[Study record](test-evidence-20261230/study.json) · [Trial evidence](test-evidence-20261230/README.md) · Executor inherited / default
+
+| Series | Left / right | Phase | Assigned | Better | Worse | Both passed | Both failed | Insufficient |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [paired](test-evidence-20261230/assignment.json) | 0.1.14/0.1.13 | primary | 4 | 0 | 0 | 4 | 0 | 0 |
 
 ### web-ux-engineer
 

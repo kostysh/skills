@@ -1,0 +1,20 @@
+{
+  "base": "749bbe6c7cde2bc4f1344e95d0a6a78f0ea719a5",
+  "time": "2026-12-30T12:32:30.895159+00:00",
+  "settings": "inherited model, default effort; fresh context per packet; no history",
+  "versions": {
+    "elm": "before clarification",
+    "kestrel": "after clarification"
+  },
+  "order": [
+    "calls"
+  ],
+  "pairs": {
+    "calls": [
+      "calls-kestrel",
+      "calls-elm"
+    ]
+  },
+  "rubric": "r2",
+  "phase": "diagnostic"
+}

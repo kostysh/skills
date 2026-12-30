@@ -8,15 +8,24 @@ Repository policy and the intended public contract win over style preferences in
 
 Fix the type or boundary first. When a negative compile assertion or temporary upstream incompatibility genuinely needs a directive:
 
-- prefer `@ts-expect-error` because it fails when the expected diagnostic disappears;
+- prefer `@ts-expect-error` because it reports an unused directive when no diagnostic remains on the line. A different error can still satisfy it.
 - include a short description of the expected error and why it is intentional;
 - keep the directive on the narrowest line;
 - remove it when the condition no longer applies;
 - follow stricter repository policy when present.
 
+For a new or changed negative type test, violate only the rule under test.
+An extra argument can test arity but can hide a regression when testing a
+forbidden value. Compile a neighboring valid example as a control. Check
+a temporary copy without the directive under the same compiler, project
+options and declarations. Confirm the diagnostic rejects the example for the
+intended reason. If the check cannot run, report that limit. Keep the
+original file intact during review.
+
 ```ts
 declare function setMode(mode: "safe" | "fast"): void;
 
+setMode("safe");
 // @ts-expect-error - unsupported modes must remain rejected
 setMode("legacy");
 ```

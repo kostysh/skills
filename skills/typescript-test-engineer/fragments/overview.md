@@ -1,4 +1,4 @@
-Use this skill to turn an authoritative behavior contract into deterministic TypeScript test design, implemented tests, review findings, or a bounded diagnosis. The result must identify what was actually exercised and must not present green tooling, coverage, fixtures, or mocks as proof of a broader production capability.
+Translate an authoritative behavior contract into deterministic tests, a design, review findings or a bounded diagnosis. Identify what the checks actually exercised.
 
 ## Scope and capability boundary
 
@@ -39,8 +39,8 @@ This skill does not define framework, platform, security, money, persistence, or
 3. For specified or implied forbidden behavior, plan negative/fail-closed tests from `references/testing.md`; for security-sensitive code, treat missing negative tests as a test gap.
 4. For side-effecting/state-changing behavior, list applicable failure modes from the negative matrix in `references/testing.md`; mark irrelevant rows `N/A` with a reason.
 5. For replay/rate-limit regression tests, name the targeted risk or failure mode and make the exercised scenario or assertions prove that exact risk; a prose label alone is not coverage.
-6. Use Arrange-Act-Assert and deterministic time, random, IDs, ports, data, and cleanup where relevant.
-7. Run repository-native checks for the selected contour and inspect failures, warnings, stderr, skips, hangs, and coverage differences.
+6. Use Arrange-Act-Assert, control time and randomness, isolate resources and clean up.
+7. Run repository checks and apply “Verify the run” in `references/testing.md`, including warnings, hangs and coverage differences.
 
 ## Confidence contours
 

@@ -2,7 +2,7 @@ apiVersion: skillforge/v1alpha1
 kind: SkillSource
 skill:
   name: code-reviewer
-  source-version: 0.4.14
+  source-version: 0.4.15
   recommended-skill-md-max-bytes: 20000
   description: >-
     Perform read-only review of PRs, diffs, and local branch changes. Use to find
@@ -35,7 +35,7 @@ references:
     source: references/methodology.md
     target: references/methodology.md
     required: true
-    trigger: Read this for a broad, formal, high-risk, or large review that needs the full pass order and completeness audit.
+    trigger: Read for broad, formal, high-risk or large reviews. Use the test and CI section for changes to test selection, execution or cost.
   - id: ref-references-policy-admission-merge-risk
     title: Policy Admission Merge Risk
     source: references/policy-admission-merge-risk.md

@@ -1,0 +1,14 @@
+{
+  "SKILL.md": "65d759bde7d8715e209d4f0b29c7a4b45fc02555c9d2d62a19d0e22b34827358",
+  "agents/openai.yaml": "372a72c8d2943c55ba133bbda5e0ed8f46cdfd8f8d4940418beefcbaf62484ab",
+  "references/generics.md": "301fafa83e2783b8c05271b49361284ec74216b348a420285b413fe133da9cce",
+  "references/monorepo.md": "a725bf2737a1c0716b2c8f9f2a6d6d79cc0e14a401a06b7de5ed9744166fb5e4",
+  "references/overloads.md": "39494766556c8c7aa46c2aa16aa20718aedcaf7a4ec8cf0a28443324d3c5936b",
+  "references/patterns.md": "ad0135c65606afcaaaf97807020234dc7ab2cd570e9ad5e77eb3c8f3f9ff617e",
+  "references/practices.md": "24790b1ace712e40073990a82b023b2468703916f22d33d6137f55fb6f94e986",
+  "references/runtime-derived-types.md": "fec7e83b236187d5b0a4d6130d57ec87389b727ec6034d173e2af42b7640bcaa",
+  "references/toolchain.md": "3fc58bef11612eef5d35f6c25c05194b581f6ef66a01571c33e91831e8bcbe21",
+  "references/type-debugging.md": "d444e14f145933e017426ef5baa000b40a98a10ec93a2f7b533355e2d76ad8af",
+  "references/type-system.md": "6f0548c1cb2cf0133a2610d53037a1ccd6e8368c919af7ffd9c1449996c24c57",
+  "tasks.json": "7c8662186f6aee3b97864728779540d5308a1e5949893366f0a7680a70818530"
+}

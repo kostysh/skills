@@ -23,6 +23,18 @@ Apply test execution by contour. If repo policy differs, follow repo policy exac
 
 Optional stability/nightly contour exists only when the repository explicitly defines scheduled repeated/shuffled validation. Do not introduce nightly, telemetry, or soak runs from this guide alone.
 
+## Verify the run
+
+For a filtered or repeated run, check the reporter for the intended case
+identity and outcome on each attempt. A passing file or nonzero count can
+hide an unmatched name filter. If identity is unavailable, the selected
+case remains unverified. In automation, fail on missing required cases.
+
+Preserve each command's status, including timeouts and forced termination.
+When starting checks together, collect every exit even if one fails. A
+later success must not erase a failure. Record skips and retries separately
+under the repository policy. For shards, [check the entire selection](test-performance.md#verify-distributed-results).
+
 ## Changed-scope review for test adequacy
 
 Use this when reviewing a diff, not only when writing new tests.
@@ -162,7 +174,7 @@ Notes:
 - Stub unrelated external IO via DI or module mocks; use authorized test instances/sandboxes for an external boundary under test.
 - If the project uses a standard error contract (Problem Details or similar), assert key fields (status, type, title, requestId).
 - Keep data setup minimal and local; reset in-memory state between tests.
-- Assume tests run in parallel; avoid shared global state and order dependencies.
+- Assume parallel execution and [isolate resources](#isolate-resources).
 - Prefer deterministic inputs (control the relevant time source as below, seed RNG, and stabilize IDs when needed).
 - For larger synthetic data sets, prefer `@faker-js/faker` over hand-rolled random object generation, and seed it when reproducibility matters.
 
@@ -170,7 +182,7 @@ Notes:
 - Scope: runtime or deployed behavior in the repository's formal harness.
 - Read [End-to-end suites](e2e-suites.md) for scenario scope, state preparation, browser readiness, time-limit failures and suite cost.
 - Assert through public surfaces: HTTP responses, the screen and fresh reads. This limits assertions; it does not require preparing state through the product.
-- Isolate ports/resources and keep concurrency within what the shared environment supports; clean up processes and temp data.
+- Apply [resource isolation](#isolate-resources) and keep concurrency within the available capacity.
 - Use test-only bindings/secrets; avoid production credentials.
 - Avoid mocks in E2E; use real external systems or dedicated test instances/sandboxes with deterministic data.
 - For edge runtimes, distinguish local dev harness behavior from deployed runtime; verify both when it matters.
@@ -430,10 +442,26 @@ the runner or inventing compatibility.
 - Keep auto-fix commands local.
 - If CI still runs auto-fix, treat it as a migration candidate and document rationale.
 
+## Isolate resources
+
+Check that the case works alone and alongside its peers, regardless of
+order. Scope writable data, sessions, directories and global overrides to
+one test, or to an exclusive worker with a verified reset between cases.
+A reset must never clear another running test's data. Share immutable
+outputs only for matching inputs. Serialize only conflicting users of a
+resource that cannot be isolated. Preserve [deliberate races](#select-reachable-concurrent-phases)
+inside the scenario.
+
+For a local server, let the actual listener bind port zero when supported.
+Read its assigned address after it starts and pass that address to clients.
+Checking a free port and releasing it before launch leaves a race. If the
+server needs a fixed port, use an exclusive allocation or fail on conflict.
+Check readiness and ownership before use. On every exit, [stop and join owned work](#bound-waiting-and-clean-up-on-every-exit) before removing state.
+
 ## Test hooks (before/after)
 Use hooks for shared setup/cleanup; avoid hiding behavior in hooks. Hooks can be async, so always `await` setup/teardown work.
 
-- `before`: one-time setup for a suite (start a test server, seed shared fixtures).
+- `before`: one-time setup for a suite (start an isolated server, seed read-only fixtures).
 - `after`: one-time teardown (stop server, close connections).
 - `beforeEach`: per-test reset for mutable state (reset in-memory stores, clean temp dirs).
 - `afterEach`: per-test cleanup if reset is easier after the test runs (remove files, reset mocks).
@@ -520,12 +548,24 @@ node --test --test-timeout=15000 --test-name-pattern="should close resources" pa
 node --import why-is-node-running/include --test path/to/file.test.ts
 # then send SIGUSR1 to the printed PID from another shell
 kill -SIGUSR1 <pid>
+```
 
-# 4) Stress-rerun isolated repro
-TIMEOUT_BIN="$(command -v timeout || command -v gtimeout)"
-for i in {1..30}; do
-  "$TIMEOUT_BIN" 30s node --test path/to/file.test.ts || { echo "failed on run $i"; break; }
-done
+Repeat the isolated reproduction only for the authorized stability check.
+This Bash example propagates process failure. Adapt the file, repeat count
+and deadline to the reproduction. For a specific case, retain its filter
+and [verify its result](#verify-the-run) in each report before counting a pass.
+
+```bash
+(
+  TIMEOUT_BIN="$(command -v timeout || command -v gtimeout)" || exit 127
+  for i in {1..30}; do
+    "$TIMEOUT_BIN" 30s node --test path/to/file.test.ts || {
+      status=$?
+      echo "failed on run $i" >&2
+      exit "$status"
+    }
+  done
+)
 ```
 
 Install note for diagnostics:

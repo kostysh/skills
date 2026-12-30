@@ -54,7 +54,7 @@ The mode determines which passes apply; common snapshot, read-only, evidence, an
 9. Review in four passes:
    - correctness and regressions
    - design and maintainability
-   - tests and operability
+   - tests and operability. For changes to test selection, execution or cost, use “Test and CI changes” in `references/methodology.md`.
    - performance and compatibility
 10. For each candidate finding, confirm:
    - the changed behavior is real

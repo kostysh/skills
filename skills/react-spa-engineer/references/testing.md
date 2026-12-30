@@ -101,27 +101,37 @@ approved Playwright browser-install command in the appropriate development or CI
 environment. Installing dependencies or browsers is a side effect and requires
 the task's implementation authority.
 
+An answering URL proves availability only. Before reusing a server, verify
+its ownership, the build or source revision under test, effective settings
+and isolation from other work. If any of these are unknown, start your own
+instance on an exclusive address or fail on conflict. Leave unrelated
+processes alone. Use the same actual origin for readiness and the client.
+
 An illustrative Vite config must still be adapted to repository commands,
 ports, workers, retries, trace retention, authentication fixtures, and CI
 resources:
 
 ```ts
+const origin = 'http://127.0.0.1:5173';
 export default defineConfig({
   testDir: './e2e',
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL: origin,
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'pnpm dev',
-    url: 'http://127.0.0.1:5173',
-    reuseExistingServer: !process.env.CI,
+    command: 'pnpm dev --host 127.0.0.1 --port 5173 --strictPort',
+    url: origin,
+    reuseExistingServer: false,
   },
 });
 ```
 
-This is conceptual: it does not define the project's CI parallelism, environment,
-secrets, database isolation, or service readiness.
+This conceptual example assumes `pnpm dev` forwards the flags to Vite.
+Use a distinct allocation per concurrent instance. When changing startup,
+try an occupied address and a clean start. Only the intended build may
+supply a passing result. CI parallelism, environment, secrets, database
+isolation and application readiness still depend on the project.
 
 ## Material interactive flow gate
 

@@ -128,7 +128,4 @@ failures return as the suite grows.
 - Without a budget, recommend a pilot for a suite that approaches its limits:
   count operations and duration before and after moving setup, with the
   assertions unchanged.
-- In a sharded run, compare the executed tests with the full list. Apply the
-  project's rules for missing, repeated, skipped and retried tests.
-- When a test command moves to another CI job, move its preconditions too, and
-  verify it on a route that runs that job.
+- For sharding or moving checks across jobs, use the [suite and CI checks](test-performance.md).
