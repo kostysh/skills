@@ -1,0 +1,50 @@
+{
+  "base": "7765d9492430830407346ba09ef6cf60bfac71e5",
+  "time": "2026-12-30T12:23:05.574049+00:00",
+  "settings": "inherited model, default effort; fresh context per packet; no history",
+  "versions": {
+    "cove": "before",
+    "mira": "after"
+  },
+  "order": [
+    "route",
+    "run",
+    "split",
+    "time",
+    "types",
+    "spa",
+    "review"
+  ],
+  "pairs": {
+    "route": [
+      "route-mira",
+      "route-cove"
+    ],
+    "run": [
+      "run-mira",
+      "run-cove"
+    ],
+    "split": [
+      "split-mira",
+      "split-cove"
+    ],
+    "time": [
+      "time-mira",
+      "time-cove"
+    ],
+    "types": [
+      "types-mira",
+      "types-cove"
+    ],
+    "spa": [
+      "spa-mira",
+      "spa-cove"
+    ],
+    "review": [
+      "review-mira",
+      "review-cove"
+    ]
+  },
+  "rubric": "r1",
+  "phase": "primary"
+}

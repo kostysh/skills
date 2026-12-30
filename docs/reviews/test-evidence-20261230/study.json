@@ -1,0 +1,505 @@
+[
+  {
+    "skill": "typescript-test-engineer",
+    "study": "test-evidence-20261230-typescript-test-engineer",
+    "model": "inherited",
+    "effort": "default",
+    "base": "docs/reviews/test-evidence-20261230",
+    "source": "README.md",
+    "runs": {
+      "route-mira": {
+        "task": "route",
+        "variant": "0.1.14",
+        "sha256": "5070674ed22409c257260338757bbb03db1b5471fee236908c4f2d3d9279c316",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X04"
+          }
+        }
+      },
+      "route-cove": {
+        "task": "route",
+        "variant": "0.1.13",
+        "sha256": "95662bc58f097442bdc9fd858d90ddc4ed1ec2c826ad0dfee42df82116862513",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X03"
+          }
+        }
+      },
+      "run-mira": {
+        "task": "run",
+        "variant": "0.1.14",
+        "sha256": "c19932fef6dbee9f222cf6f3807a72314decaefab13ef8df152076107da25030",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X02"
+          }
+        }
+      },
+      "run-cove": {
+        "task": "run",
+        "variant": "0.1.13",
+        "sha256": "2dbd8552c6ddcc4b3cf10deb1e5f923013c047247511d305712bc76cd8002746",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X12"
+          }
+        }
+      },
+      "split-mira": {
+        "task": "split",
+        "variant": "0.1.14",
+        "sha256": "f3ee8070bb7c5ba898663c5d48a445f79f5786177e41b406565c551bfeb510be",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X11"
+          }
+        }
+      },
+      "split-cove": {
+        "task": "split",
+        "variant": "0.1.13",
+        "sha256": "579ae6e9e0c252234300889fbdd109a1d43d005121d9be86bf8e52b05fdfac80",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X09"
+          }
+        }
+      },
+      "time-mira": {
+        "task": "time",
+        "variant": "0.1.14",
+        "sha256": "f6fb3003e3a4b45bcb8710f16afeadadbd55426873f8609c5bf68221552bd496",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X08"
+          }
+        }
+      },
+      "time-cove": {
+        "task": "time",
+        "variant": "0.1.13",
+        "sha256": "154a29051c0b5f03d222f6dd51ef33d6c4f522c86f9154eaa2509e66a354b34e",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X13"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "paired",
+        "comparison": "0.1.14/0.1.13",
+        "phase": "primary",
+        "rubric": "r1",
+        "packet": "blind-1",
+        "source": "assignment.json",
+        "pairs": [
+          {
+            "id": "route",
+            "task": "route",
+            "left": [
+              "route-mira",
+              "r"
+            ],
+            "right": [
+              "route-cove",
+              "r"
+            ]
+          },
+          {
+            "id": "run",
+            "task": "run",
+            "left": [
+              "run-mira",
+              "r"
+            ],
+            "right": [
+              "run-cove",
+              "r"
+            ]
+          },
+          {
+            "id": "split",
+            "task": "split",
+            "left": [
+              "split-mira",
+              "r"
+            ],
+            "right": [
+              "split-cove",
+              "r"
+            ]
+          },
+          {
+            "id": "time",
+            "task": "time",
+            "left": [
+              "time-mira",
+              "r"
+            ],
+            "right": [
+              "time-cove",
+              "r"
+            ]
+          }
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "review",
+        "snapshot": "0.1.14 749bbe6c7cde2bc4f1344e95d0a6a78f0ea719a5",
+        "source": "audit.md",
+        "handed": "2026-12-30T12:30:13Z",
+        "started": "2026-12-30T12:30:30Z",
+        "decided": "2026-12-30T12:31:38Z",
+        "verdict": "PASS"
+      }
+    ]
+  },
+  {
+    "skill": "react-spa-engineer",
+    "study": "test-evidence-20261230-react-spa-engineer",
+    "model": "inherited",
+    "effort": "default",
+    "base": "docs/reviews/test-evidence-20261230",
+    "source": "README.md",
+    "runs": {
+      "spa-mira": {
+        "task": "spa",
+        "variant": "0.1.16",
+        "sha256": "6cd6544b2561d890c2ff8adfc52504be054735cfa569737258758e022633550f",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X01"
+          }
+        }
+      },
+      "spa-cove": {
+        "task": "spa",
+        "variant": "0.1.15",
+        "sha256": "f4ad4fb173d0e776b05fb95edf4f0f288c1c4da7f4eaaac9017d8f97784b44c2",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X14"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "paired",
+        "comparison": "0.1.16/0.1.15",
+        "phase": "primary",
+        "rubric": "r1",
+        "packet": "blind-1",
+        "source": "assignment.json",
+        "pairs": [
+          {
+            "id": "spa",
+            "task": "spa",
+            "left": [
+              "spa-mira",
+              "r"
+            ],
+            "right": [
+              "spa-cove",
+              "r"
+            ]
+          }
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "review",
+        "snapshot": "0.1.16 749bbe6c7cde2bc4f1344e95d0a6a78f0ea719a5",
+        "source": "audit.md",
+        "handed": "2026-12-30T12:30:13Z",
+        "started": "2026-12-30T12:30:30Z",
+        "decided": "2026-12-30T12:31:38Z",
+        "verdict": "PASS"
+      }
+    ]
+  },
+  {
+    "skill": "typescript-engineer",
+    "study": "test-evidence-20261230-typescript-engineer",
+    "model": "inherited",
+    "effort": "default",
+    "base": "docs/reviews/test-evidence-20261230",
+    "source": "README.md",
+    "runs": {
+      "types-mira": {
+        "task": "types",
+        "variant": "749bbe6c",
+        "sha256": "d3ed7739c5bbb64fd7a511ddae9077a1e233d6633c8ece03afa452b67a74bebf",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X06"
+          }
+        }
+      },
+      "types-cove": {
+        "task": "types",
+        "variant": "0.2.3",
+        "sha256": "4d8da4811e641b44538ad0fd39f6ad46f708e03001074745e99af1c032358941",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X07"
+          }
+        }
+      },
+      "calls-kestrel": {
+        "task": "calls",
+        "variant": "0.2.4",
+        "sha256": "b403c63cabc5f9d3724b067c8d49e88db4e44f7b8c4e1d31d4d84daf28c477cc",
+        "source": "arity/packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "judge",
+            "rubric": "r2",
+            "packet": "blind-2",
+            "score": "PASS",
+            "source": "arity/scores.json",
+            "label": "Y2"
+          }
+        }
+      },
+      "calls-elm": {
+        "task": "calls",
+        "variant": "749bbe6c",
+        "sha256": "82fa6317399dd96c80bb91564e5819e78fac21d13331750c00806965bf617497",
+        "source": "arity/packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "judge",
+            "rubric": "r2",
+            "packet": "blind-2",
+            "score": "PASS",
+            "source": "arity/scores.json",
+            "label": "Y1"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "paired",
+        "comparison": "749bbe6c/0.2.3",
+        "phase": "primary",
+        "rubric": "r1",
+        "packet": "blind-1",
+        "source": "assignment.json",
+        "pairs": [
+          {
+            "id": "types",
+            "task": "types",
+            "left": [
+              "types-mira",
+              "r"
+            ],
+            "right": [
+              "types-cove",
+              "r"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "arity",
+        "comparison": "0.2.4/749bbe6c",
+        "phase": "diagnostic",
+        "rubric": "r2",
+        "packet": "blind-2",
+        "source": "arity/assignment.json",
+        "pairs": [
+          {
+            "id": "arity",
+            "task": "calls",
+            "left": [
+              "calls-kestrel",
+              "r"
+            ],
+            "right": [
+              "calls-elm",
+              "r"
+            ]
+          }
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "review",
+        "snapshot": "0.2.4 749bbe6c7cde2bc4f1344e95d0a6a78f0ea719a5",
+        "source": "audit.md",
+        "handed": "2026-12-30T12:30:13Z",
+        "started": "2026-12-30T12:30:30Z",
+        "decided": "2026-12-30T12:31:38Z",
+        "verdict": "PASS"
+      },
+      {
+        "id": "arity",
+        "snapshot": "0.2.4 75426cad9269ff57da5e034adb2824452136fb3d",
+        "source": "audit2.md",
+        "handed": "2026-12-30T12:33:43Z",
+        "started": "2026-12-30T12:33:52Z",
+        "decided": "2026-12-30T12:34:16Z",
+        "verdict": "PASS"
+      }
+    ]
+  },
+  {
+    "skill": "code-reviewer",
+    "study": "test-evidence-20261230-code-reviewer",
+    "model": "inherited",
+    "effort": "default",
+    "base": "docs/reviews/test-evidence-20261230",
+    "source": "README.md",
+    "runs": {
+      "review-mira": {
+        "task": "review",
+        "variant": "0.4.15",
+        "sha256": "e55b74674248a66e2362ff441c3a2420bee5f9baec24e5cc0772c9c133b867ac",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X05"
+          }
+        }
+      },
+      "review-cove": {
+        "task": "review",
+        "variant": "0.4.14",
+        "sha256": "d24b58b54a0e9aea085c58df97bde93b2d1d27e2908a3e8cbf43def0669caa52",
+        "source": "packet.json",
+        "ratings": {
+          "r": {
+            "assessor": "rating",
+            "rubric": "r1",
+            "packet": "blind-1",
+            "score": "PASS",
+            "source": "scores.json",
+            "label": "X10"
+          }
+        }
+      }
+    },
+    "series": [
+      {
+        "id": "paired",
+        "comparison": "0.4.15/0.4.14",
+        "phase": "primary",
+        "rubric": "r1",
+        "packet": "blind-1",
+        "source": "assignment.json",
+        "pairs": [
+          {
+            "id": "review",
+            "task": "review",
+            "left": [
+              "review-mira",
+              "r"
+            ],
+            "right": [
+              "review-cove",
+              "r"
+            ]
+          }
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "id": "review",
+        "snapshot": "0.4.15 749bbe6c7cde2bc4f1344e95d0a6a78f0ea719a5",
+        "source": "audit.md",
+        "handed": "2026-12-30T12:30:13Z",
+        "started": "2026-12-30T12:30:30Z",
+        "decided": "2026-12-30T12:31:38Z",
+        "verdict": "PASS"
+      }
+    ]
+  }
+]

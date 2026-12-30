@@ -1,0 +1,11 @@
+TypeScript 5.9.3
+"fast"|"safe" "fast",true suppressed []
+"fast"|"safe" "fast",true unsuppressed [ 2554 ]
+"fast"|"safe" "legacy",true suppressed []
+"fast"|"safe" "legacy",true unsuppressed [ 2554 ]
+"fast"|"safe" "legacy" suppressed []
+"fast"|"safe" "legacy" unsuppressed [ 2345 ]
+"fast"|"safe"|"legacy" "legacy" suppressed [ 2578 ]
+"fast"|"safe"|"legacy" "legacy" unsuppressed []
+"fast"|"safe",b?:boolean "fast",true suppressed [ 2578 ]
+"fast"|"safe",b?:boolean "fast",true unsuppressed []
