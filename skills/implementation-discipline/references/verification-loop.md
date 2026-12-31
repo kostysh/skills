@@ -6,6 +6,8 @@ Read this reference before implementing multi-step changes, deciding how to prov
 
 Translate the requested behavior or preserved invariant into the narrowest check that would fail if the implementation were wrong.
 
+Derive expected results from the governing contract or established invariant. Check whether the implementation and its verification could share the same mistaken assumption.
+
 Examples:
 
 - “Fix the bug” → reproduce the failure or make a focused regression test fail, then make it pass.
@@ -25,6 +27,8 @@ For a multi-step change, keep the loop short:
 1. make one concrete change;
 2. run the narrowest meaningful verification;
 3. continue only when the result is understood.
+
+When a defect escapes prior verification, use available evidence to identify why. Close any demonstrated gap with the smallest durable improvement within your authority. Reuse sufficient existing checks.
 
 A focused unit test, smoke command, or local self-check is sufficient for low-risk logic when it would fail on the relevant regression. Security, privacy, money, data loss, auth, accessibility, release, migration, and production-wiring paths require stronger project or domain evidence at the real boundary.
 

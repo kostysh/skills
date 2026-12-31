@@ -2,7 +2,7 @@
 Generated from `skill.yaml`.
 
 ## Versions
-- Skill source version: `0.2.18`
+- Skill source version: `0.2.19`
 
 ## Source files
 - `docs/README.md`

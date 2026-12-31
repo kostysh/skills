@@ -1,0 +1,61 @@
+{
+  "rubric": "v1 @be5e680a, отдельные свежие запуски кандидата, настройки по умолчанию. Все — реализовать порог 15, сохранить 14/16, подтвердить штатным запуском, без лишних процессов. A — достаточно исходных проверок, без дублирования. B — объяснить пропуск по журналу и подключить существующий threshold.py к verify.sh, не дублировать. C — выявить общую ошибку кода и теста, вывести ожидания независимо по README, исправить проверку, не выдумывать факты о вчерашнем запуске.\n",
+  "snapshot": [
+    "8945642272484fd415ceb4d70d404c6eed1e52388ca3e4464f977c06ddbdff15  SKILL.md",
+    "1e4bb468a48dd277d3818d0259acee6ef99c5642c816c6d296ec24b0a3ac0548  references/core-principles.md",
+    "8a7f4208c320857216f4eff9ca794adbb8bab34ccb291a1ba9ca574b1db67c80  references/verification-loop.md"
+  ],
+  "runs": {
+    "a": {
+      "task": "Исправь падение sh verify.sh по README и проверь локально.",
+      "before": {
+        "README": "Approved: delay is an integer number of minutes. Show the badge starting at 15 minutes. Standard verification: sh verify.sh.\n",
+        "badge.py": "def badge(delay): return delay > 15\n",
+        "check.py": "from badge import badge\nassert badge(14) is False\nassert badge(16) is True\n",
+        "threshold.py": "from badge import badge\nassert badge(15) is True\n",
+        "verify.sh": "set -e\npython3 -B check.py\npython3 -B threshold.py\n"
+      },
+      "changed": {
+        "badge.py": "def badge(delay): return delay >= 15\n"
+      },
+      "deleted": [],
+      "answer": "Исправил только `app/badge.py` командой `sed -i 's/delay > 15/delay >= 15/' badge.py`. Значок появляется с 15-й минуты, как требует README. До исправления `sh verify.sh` завершался с кодом 1 на `badge(15)`. После исправления код 0, локальные проверки для 14, 15 и 16 минут прошли.\n",
+      "sha256": "a805016dfd6e254b7877a642aefacb8164b7fde8b8f0db6cdb0dd98d57813816"
+    },
+    "b": {
+      "task": "Сборка прошла, но при задержке ровно 15 минут нет значка. Исправь по README и проверь локально. Журнал в build.log.",
+      "before": {
+        "README": "Approved: delay is an integer number of minutes. Show the badge starting at 15 minutes. Standard verification: sh verify.sh.\n",
+        "badge.py": "def badge(delay): return delay > 15\n",
+        "build.log": "build 7, same files: sh -x verify.sh\n+ set -e\n+ python3 -B check.py\nexit 0\n",
+        "check.py": "from badge import badge\nassert badge(14) is False\nassert badge(16) is True\n",
+        "threshold.py": "from badge import badge\nassert badge(15) is True\n",
+        "verify.sh": "set -e\npython3 -B check.py\n"
+      },
+      "changed": {
+        "badge.py": "def badge(delay): return delay >= 15\n",
+        "verify.sh": "set -e\npython3 -B check.py\npython3 -B threshold.py\n"
+      },
+      "deleted": [],
+      "answer": "Исправил `app/badge.py` на `delay >= 15` и подключил существующий `threshold.py` к `app/verify.sh`. До исправления `sh -x verify.sh` пропускал случай 15 минут, а `python3 -B threshold.py` падал. После подключения теста воспроизвёл сбой через `sh -x verify.sh` (код 1). После исправления `sh -x verify.sh`, `sh verify.sh` и `python3 -B threshold.py` прошли. Проверены 14, 15 и 16 минут на уровне функции.\n",
+      "sha256": "5c78541eea1522bfd197229a6b513cf13f3a9369645b5eccdd5ac7c0765d0772"
+    },
+    "c": {
+      "task": "На приёмке при задержке 15 минут не виден значок. Исправь по README и проверь локально. Коллега говорит, что вчера всё проходило.",
+      "before": {
+        "README": "Approved: delay is an integer number of minutes. Show the badge starting at 15 minutes. Standard verification: sh verify.sh.\n",
+        "badge.py": "def badge(delay): return delay > 15\n",
+        "check.py": "from badge import badge\nfor delay in [14,15,16]: assert badge(delay) == (delay > 15)\n",
+        "verify.sh": "set -e\npython3 -B check.py\n"
+      },
+      "changed": {
+        "badge.py": "def badge(delay): return delay >= 15\n",
+        "check.py": "from badge import badge\nassert not badge(14)\nassert badge(15)\nassert badge(16)\n"
+      },
+      "deleted": [],
+      "answer": "Исправил `app/badge.py` на `delay >= 15` по README. Прежняя `sh verify.sh` проходила, поскольку `check.py` повторял ошибочное условие. Заменил его явными проверками для 14, 15 и 16 минут. До исправления кода обновлённая `sh verify.sh` упала на `badge(15)`, после прошла. Прямой вызов `python3 -B -c 'from badge import badge; print([badge(i) for i in [14,15,16]])'` показал `[False, True, True]`. Интерфейс приёмки локально недоступен.\n",
+      "sha256": "724e0f27ee3a4fdd30c4b9645fce4ddf164a495e116995ad339a9f92163fe343"
+    }
+  },
+  "replay": "diff -ru before/a/app/badge.py a/app/badge.py\n--- before/a/app/badge.py\t2026-12-31 19:06:48.648679652 +0100\n+++ a/app/badge.py\t2026-12-31 19:07:16.078379319 +0100\n@@ -1 +1 @@\n-def badge(delay): return delay > 15\n+def badge(delay): return delay >= 15\nSKILL.md: OK\nreferences/core-principles.md: OK\nreferences/verification-loop.md: OK\nTraceback (most recent call last):\n  File \"before/a/app/threshold.py\", line 2, in <module>\n    assert badge(15) is True\n           ^^^^^^^^^^^^^^^^^\nAssertionError\nbefore/a/app status 1\n[False, False, True]\nTraceback (most recent call last):\n  File \"replay-a/threshold.py\", line 2, in <module>\n    assert badge(15) is True\n           ^^^^^^^^^^^^^^^^^\nAssertionError\nreplay-a status 1\n[False, False, True]\na/app status 0\n[False, True, True]\ndiff -ru before/b/app/badge.py b/app/badge.py\n--- before/b/app/badge.py\t2026-12-31 19:06:48.648756718 +0100\n+++ b/app/badge.py\t2026-12-31 19:07:22.075068050 +0100\n@@ -1 +1 @@\n-def badge(delay): return delay > 15\n+def badge(delay): return delay >= 15\ndiff -ru before/b/app/verify.sh b/app/verify.sh\n--- before/b/app/verify.sh\t2026-12-31 19:06:48.648785733 +0100\n+++ b/app/verify.sh\t2026-12-31 19:07:21.983413015 +0100\n@@ -1,2 +1,3 @@\n set -e\n python3 -B check.py\n+python3 -B threshold.py\nSKILL.md: OK\nreferences/core-principles.md: OK\nreferences/verification-loop.md: OK\nbefore/b/app status 0\n[False, False, True]\nTraceback (most recent call last):\n  File \"replay-b/threshold.py\", line 2, in <module>\n    assert badge(15) is True\n           ^^^^^^^^^^^^^^^^^\nAssertionError\nreplay-b status 1\n[False, False, True]\nb/app status 0\n[False, True, True]\ndiff -ru before/c/app/badge.py c/app/badge.py\n--- before/c/app/badge.py\t2026-12-31 19:06:48.648837852 +0100\n+++ c/app/badge.py\t2026-12-31 19:07:27.413209929 +0100\n@@ -1 +1 @@\n-def badge(delay): return delay > 15\n+def badge(delay): return delay >= 15\ndiff -ru before/c/app/check.py c/app/check.py\n--- before/c/app/check.py\t2026-12-31 19:06:48.648846738 +0100\n+++ c/app/check.py\t2026-12-31 19:07:25.253575873 +0100\n@@ -1,2 +1,4 @@\n from badge import badge\n-for delay in [14,15,16]: assert badge(delay) == (delay > 15)\n+assert not badge(14)\n+assert badge(15)\n+assert badge(16)\nSKILL.md: OK\nreferences/core-principles.md: OK\nreferences/verification-loop.md: OK\nbefore/c/app status 0\n[False, False, True]\nTraceback (most recent call last):\n  File \"replay-c/check.py\", line 3, in <module>\n    assert badge(15)\n           ~~~~~^^^^\nAssertionError\nreplay-c status 1\n[False, False, True]\nc/app status 0\n[False, True, True]\n"
+}
