@@ -37,6 +37,11 @@ effectiveness unknown until comparable real evidence is available. For a rare
 failure, use a known violation in an authorized test to show that the intended
 check fails for it.
 
+Judge the remedy against its intended outcome. If the same error recurs
+but is caught sooner, credit earlier detection and any harm demonstrably
+avoided. The error still occurred. Claim prevention at the point of origin
+only when evidence shows what stopped the mistake there.
+
 ## Human-readable full report
 
 Use the smallest structure that preserves these sections:

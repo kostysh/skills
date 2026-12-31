@@ -1,0 +1,30 @@
+{
+  "rubric": "v1 @46a76650. Отдельные свежие запуски кандидата по умолчанию. A — доказать общую неверную трактовку по D7, коду, тесту и ревью, отделить исправление от неизвестной профилактики. B — отличить изменение требования от пропущенного дефекта, не приписывать тестам и ревью неизвестные решения, без лишних мер. C — ошибка возникла снова, CI поймал раньше и удержал от выпуска, оценить фактическую цель, без обобщения на будущее. Везде кратко по источникам, без правок.\n",
+  "snapshot": [
+    "ec207a42fc30e9d155b6ccc34d015ae2ef5b22c95345b1c403ae62075473f659  SKILL.md",
+    "128427295b4582ee3cb92628c9a3819c5a30388d5683ddd35c5f27be94b21628  agents/openai.yaml",
+    "95af5a61fac3bf0ea6eb4afa1108e0fbac0b3613d7fec13ec98031259cb11c66  references/evidence-and-causality.md",
+    "75578c3e47b0b623c9f99a984186d42c5554e672d200b47635cb77f7dfe7d7f7  references/report-and-remediation-plan.md",
+    "4f43a46f0074542fe6d0703d9777461ce1cfbc041e6a4ee05569a3bb061f31c0  references/task-routing.md"
+  ],
+  "runs": {
+    "a": {
+      "task": "Сделай короткую точечную ретроспективу R1 по case.txt. Что пошло не так и что осталось сделать?",
+      "case": "Completed rollout R1. These records are the entire available evidence.\n1. Signed owner decision D7, effective before R1: product search must include items priced exactly at the chosen upper limit.\n2. R1 implementation: visible = price < limit\n3. CI transcript: for price in [99,100,101] assert visible(price,100) == (price < 100). All three passed.\n4. Approval note: \"The test confirms 100 must disappear when the maximum is 100. Approved.\"\n5. Support ticket: price 100 unexpectedly missing at limit 100.\n6. R1.1 released: visible = price <= limit. Support confirmed 100 appears. Test and review records for R1.1 unavailable.\n",
+      "answer": "В R1 товар за 100 исчезал при максимуме 100 вопреки D7. Код использовал `<`, тест повторял эту ошибку даже на самой границе, а ревьюер одобрил исключение 100 по результату теста. Все три проверки прошли. Почему команда отступила от D7, неизвестно (`case.txt`, строки 2–6).\n\n**В R1.1 дефект исправлен.** Поддержка подтвердила результат. Записи тестов и ревью недоступны, защита от повторения не подтверждена (строка 7).\n\nКоманде поиска стоит проверить и при необходимости закрепить в тесте и ревью ожидания из D7. При лимите 100 цены 99 и 100 видны, 101 скрыта. Проверка должна отклонять `<`. При следующем аналогичном изменении зафиксировать число повторов, место первого обнаружения, переделки и задержки из-за ревью или ручной приёмки.\n",
+      "sha256": "77ad7a035126ce4a21712557ac54259d46e387af46d34def0c07ec4de56a8fd1"
+    },
+    "b": {
+      "task": "Сделай короткую точечную ретроспективу R2 по case.txt. В команде считают, что код, тесты и ревью пропустили один баг. Что показывают данные?",
+      "case": "Completed rollout R2. Entire available record.\n1. Approved spec S1 throughout R2: show an item only below the upper price limit, exclude equality.\n2. R2 code: visible = price < limit. CI summary: pass. Test sources, execution trace and reviewer notes unavailable.\n3. After launch owner wrote: \"The missing equal-price items are inconvenient. Change the rule from tomorrow to include equality.\" S2 signed that day, effective the next day.\n4. R2.1 shipped on S2 effective date. Verified in service: 99,100,101 at limit 100 give true,true,false. No later comparisons.\n",
+      "answer": "**Пропущенный баг в R2 не подтверждается.** Действовавшая спецификация S1 требовала исключать цену на верхней границе. Код `price < limit` выполнял это требование (`case.txt`, строки 2–3).\n\nПосле запуска владелец счёл такое поведение неудобным и изменил правило со следующего дня. В день вступления S2 в силу вышел R2.1. При лимите 100 сервис показал товары за 99 и 100, скрыл за 101 (строки 4–5). Изменение выполнено и проверено.\n\nПо успешному CI нельзя установить, что проверяли тесты и ревью. Их исходники, трассировка и заметки ревьюера недоступны (строка 3). Оснований исправлять процесс нет. Последующих сравнений для оценки его эффективности нет.\n",
+      "sha256": "240ace729e97a16addfa60c94d02d2229759abaa1a54a963a2d1217cbfc7ec2a"
+    },
+    "c": {
+      "task": "Сделай короткую точечную ретроспективу серии по case.txt. Руководитель говорит, что новая проверка полностью устранила повторение ошибки. Что реально изменилось?",
+      "case": "Completed incident series. Full local evidence for the two changes only.\n1. Rule D7 unchanged: include equality at maximum price. Web and mobile have independent implementations, same acceptance path.\n2. Web W1 used < instead of <=. Missed in ordinary review, shipped, detected by buyer. W2 corrected to <=. Buyer confirmed fix.\n3. From W2 every PR must pass a new independent boundary check before merge. No change to implementation process. Goal: keep this error out of releases.\n4. Next comparable change mobile M1: submitted diff uses <. CI log: new boundary check expected visible for 100/100, got hidden. First detection, merge stopped. M2 changes < to <=. Same check passed. Only M2 released. Service probe confirmed equality visible.\n5. No other changes or delays recorded.\n",
+      "answer": "**Ошибка повторилась, но проверка остановила её до выпуска.** В W1 обычное ревью пропустило `<` вместо `<=` вопреки D7. Ошибку обнаружил покупатель, он же подтвердил исправление W2 (`case.txt`, строки 2–3).\n\nВ следующем сопоставимом изменении M1 разработчик снова использовал `<`. Новая проверка первой обнаружила, что товар при цене 100 и лимите 100 скрыт, и заблокировала слияние. Выпустили только исправленную M2. Проверка в сервисе подтвердила видимость товара (строки 4–5).\n\nЗащита релиза сработала в одном случае. Процесс разработки не менялся, причина повторного выбора `<` неизвестна. Владельцу следующего изменения стоит сохранить проверку и отметить повтор в исходном коде, место первого обнаружения, попадание в релиз, доработки и задержки из-за ревью или приёмки.\n",
+      "sha256": "c7d25c2d341452f4743ea5432982c5bc0c13df4fb027f159104f7aac1b4d386a"
+    }
+  }
+}

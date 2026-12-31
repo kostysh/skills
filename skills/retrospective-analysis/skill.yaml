@@ -3,7 +3,7 @@ kind: SkillSource
 
 skill:
   name: retrospective-analysis
-  source-version: 0.1.8
+  source-version: 0.1.9
   recommended-skill-md-max-bytes: 18000
   description: >-
     Conduct evidence-backed retrospectives of completed work. Use targeted mode

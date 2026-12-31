@@ -5,9 +5,9 @@ description: Conduct evidence-backed retrospectives of completed work. Use
   major sessions, or incidents; verify causality, deduplication, prior fixes,
   remediation plans, and approved task handoff.
 metadata:
-  source-version: 0.1.8
+  source-version: 0.1.9
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: c003db2f10360f694441a447de24cc0eeb84c746220c44e986e006eddc61a85b
+  skillforge-source-hash: 5554f9440855619649fa3db392103ecac0d17580f1d765fcb6d0bc2b93ae635a
 ---
 
 # retrospective-analysis
