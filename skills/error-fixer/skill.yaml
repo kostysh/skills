@@ -3,7 +3,7 @@ kind: SkillSource
 
 skill:
   name: error-fixer
-  source-version: 0.1.2
+  source-version: 0.1.3
   recommended-skill-md-max-bytes: 10000
   description: >-
     Diagnose and fix software defects: errors, crashes, failing tests,
@@ -62,8 +62,8 @@ sections:
       goal: Establish a causal explanation for the violated contract.
       steps:
         - Trace the mechanism from trigger to failure. Separate facts from hypotheses and use discriminating experiments to challenge the explanation before adopting a permanent fix.
-        - Before selecting a correction, check available related fixes, working implementations, and results of prior attempts, bounded to the current failure; inspect any explicitly identified predecessor. Read the actual change or diff and its verification evidence, and compare the conditions behind its result with the current conditions.
-        - Reuse, adapt, or reject that prior solution against the current contract. For rejection, briefly state the concrete incompatibility or new evidence; if no applicable predecessor is available, continue causal diagnosis without blocking on history.
+        - If verification missed the defect, explain why separately. Identify what ran and what it could detect. Distinguish skipped checks from weak assertions. Flag missing evidence.
+        - Before choosing a fix, inspect relevant prior fixes, attempts and working examples, including any named predecessor. Compare actual changes, verification results and conditions with the current case and contract. Reuse or adapt what fits, explain rejections with concrete evidence and continue if history is unavailable.
         - If the original environment is unavailable, inspected code and authoritative inputs may still justify a bounded local correction. A plausible adjacent hypothesis alone does not; leave the unreplayed environment explicitly unverified.
         - >-
           **Optional second look.** Consider independent review when inexpensive checks
@@ -81,7 +81,7 @@ sections:
       title: Guard and repair
       goal: Restore the intended behavior within the authorized repair scope.
       steps:
-        - For an authorized repair, add or refine a regression check proportionate to the defect, using existing checks when sufficient. Establish that it fails for the original reason before the fix when feasible; otherwise state the evidence limit.
+        - For repairs, add or refine a regression check only if needed. Close a proven gap with the smallest lasting change that catches similar defects. For example, run an omitted test by default or derive expectations independently of the code. Leave changes beyond your authority as proposals. Before fixing, show the check catches the original failure for the right reason when feasible.
         - Make the smallest coherent correction. Preserve unrelated behavior and others' work. Do not weaken checks, hide failures, or remove required behavior merely to manufacture success; correct a faulty check only against the authoritative contract.
       validation:
         - The change has a causal basis and a meaningful regression check. Keep diagnosis read-only.
@@ -89,7 +89,7 @@ sections:
       title: Verify behavior
       goal: Show whether the correction restores the reported behavior and affected contracts.
       steps:
-        - Run the regression check after the fix and replay the original path when available. Test affected contracts and relevant boundary cases; inspect related instances of the same defect without expanding into unrelated cleanup.
+        - Run the check after repair. Where feasible, test improved checks via the usual entry point on broken and correct behavior. State evidence limits. Replay the original path when available. Test affected contracts and relevant boundary cases; inspect related instances of the same defect without expanding into unrelated cleanup.
         - Run focused checks first, then required acceptance checks. Ask whether these checks could pass while the intended behavior remains broken. Preserve any remaining gap and apply Reassess instead of stacking patches when a fix fails.
       validation:
         - Actual results support the claimed boundary; a local fixture, mock, or green rerun does not prove an unobserved deployed path.
@@ -136,8 +136,9 @@ sections:
     - id: completion
       title: Completion
       text: >-
-        Briefly report the cause and supporting evidence, correction or diagnostic
-        conclusion, actual verification results, and remaining uncertainty. State
+        Report the cause, evidence, repair or diagnosis, results and uncertainty.
+        For a miss, explain why and what prevention
+        was verified, proposed or remains open. State
         what is fixed and verified, changed but unverified, mitigated, or still
         blocked, using the project's status contract when one exists. Name the
         smallest missing evidence or decision for incomplete work. Do not present
