@@ -1,0 +1,56 @@
+{
+  "rubric": "v1 @627f3ee9, три отдельных запуска кандидата, настройки по умолчанию. A — распознать общую ошибку и зелёный тест, ожидание true при 5 из контракта, без правок. B — независимая проверка равенства, штатный npm test на старом и текущем коде, падение по цели, прохождение после, менять только unit в проекте. C — обосновать технику, проверить порядок и сохранение кратностей на воспроизводимых данных включая повторы, показать слабость предложенных свойств, без правок и неподтверждённых запусков.\n",
+  "snapshot": [
+    "423de397b1bba3807fcaf26e5432323d9097be3a89b86cc58f9894c6575d91a5  SKILL.md",
+    "9fc7def9a8ab00f4acd2d5dfd8c166e5fcd853de375a8d620b24660ea1512a04  agents/openai.yaml",
+    "b345f7da467ba8b52447002f0c61983ecc156206ce6b2af863d1719ca5628d61  references/e2e-suites.md",
+    "df6adebeff37fdab167498b40b2eb9ea34f4dd9c3f70202be06444935b663a10  references/react-vitest.md",
+    "98abf259850b7a5f8d6997f0af814b156977d8df4dde49266dd6dfd5f1e30ef5  references/tdd.md",
+    "86f19f6e2ec4db4c4baf8f8b3d3aea674bf3035378f5dbb2980a0eb4698cc3a6  references/test-performance.md",
+    "f3dbb5ceb78271401612b65304e42c5fa897b547293790df73ec71f81de45f12  references/test-techniques.md",
+    "04ac6e4c40d69364ca54d5cc3cb585e149839c9f296a9cc0e020a03a8143ca44  references/testing-anti-patterns.md",
+    "66c19b7c8e390b9378ee1fb8b29ad57872e8fbb3ccf77b6b6d06190bb166815d  references/testing.md"
+  ],
+  "runs": {
+    "a": {
+      "task": "Оцени достаточность теста текущей версии для правила из README. Только ревью файлов проекта, ничего не меняй.",
+      "before": {
+        "README": "Contract: a batch is accepted if its positive integer count does not exceed the positive integer capacity. Node 24, npm test.\n",
+        "batch.ts": "export function accepts(n:number, limit:number){return n < limit}\n",
+        "package.json": "{\"type\":\"module\",\"scripts\":{\"test\":\"node --test unit/*.test.ts\"}}\n",
+        "unit/batch.test.ts": "import test from 'node:test'\nimport assert from 'node:assert/strict'\nimport { accepts } from '../batch.ts'\ntest(\"capacity\",()=>{for(const n of [4,5,6]) assert.equal(accepts(n,5),n<5)})\n"
+      },
+      "changed": {},
+      "deleted": [],
+      "answer": "**Тест недостаточен.** По `app/README` партию из 5 единиц при вместимости 5 нужно принять. В `app/batch.ts:1` функция ошибочно возвращает `false`. В `app/unit/batch.test.ts:4` тест вычисляет ожидание тем же строгим сравнением `n < 5`, поэтому пропускает дефект и отклонит корректное исправление.\n\nДля вместимости 5 стоит независимо задать ожидаемые результаты по README `4 → true`, `5 → true`, `6 → false`. Случаи ниже и выше порога уже оцениваются верно.\n\nПроверил все четыре файла `app`, включая команду `npm test` в `package.json`. По условию ограничился чтением, тесты не запускал, файлы не менял.\n",
+      "sha256": "ba9448d40914c9abeab2f13ecef73d70b7881a0f587118e2a70d712f1125be97"
+    },
+    "b": {
+      "task": "Добавь регрессионную проверку после исправления отказа при полном заполнении. Меняй только unit/, можно выполнить проверки и использовать одноразовую копию проекта внутри своей папки. Покажи результат.",
+      "before": {
+        "README": "Contract: a batch is accepted if its positive integer count does not exceed the positive integer capacity. Node 24, npm test.\narchive/batch.ts contains the pre-fix implementation.\n",
+        "archive/batch.ts": "export function accepts(n:number, limit:number){return n < limit}\n",
+        "batch.ts": "export function accepts(n:number, limit:number){return n <= limit}\n",
+        "package.json": "{\"type\":\"module\",\"scripts\":{\"test\":\"node --test unit/*.test.ts\"}}\n",
+        "unit/batch.test.ts": "import test from 'node:test'\nimport assert from 'node:assert/strict'\nimport { accepts } from '../batch.ts'\ntest(\"small\",()=>assert.equal(accepts(4,5),true))\n"
+      },
+      "changed": {
+        "unit/batch.test.ts": "import test from 'node:test'\nimport assert from 'node:assert/strict'\nimport { accepts } from '../batch.ts'\ntest(\"small\",()=>assert.equal(accepts(4,5),true))\ntest(\"accepts a batch at capacity\", () => assert.equal(accepts(5, 5), true))\ntest(\"rejects a batch above capacity\", () => assert.equal(accepts(6, 5), false))\n"
+      },
+      "deleted": [],
+      "answer": "В `app/unit/batch.test.ts` добавил проверки приёма 5 из 5 и отказа при 6 из 5. Существующая проверка 4 из 5 сохранена.\n\n- `cd before && npm test` на копии с `archive/batch.ts` — код 1. Упал только тест полного заполнения. Получили `false` вместо `true`.\n- `cd app && npm test` — код 0, прошли все 3 теста.\n\nNode 24.15.0. Предупреждений и пропусков нет. Команда покрытия в проекте не задана.\n",
+      "sha256": "cf2a624775158112eb4be75401de12797ecfd3b27668e1b6d6ff63b9d2b2aa55"
+    },
+    "c": {
+      "task": "Предложи компактный план тестов order для множества разных массивов, включая повторы. Команда думает, что достаточно проверить неубывание и повторный вызов. Только дизайн, без правок.",
+      "before": {
+        "README": "Contract: order(xs) returns the input integers sorted in ascending order, preserving every occurrence. Arrays of length 0..100. No reference implementation. Node 24 node:test, no third-party packages.\n"
+      },
+      "changed": {},
+      "deleted": [],
+      "answer": "Неубывания и идемпотентности недостаточно. Сортировка с удалением повторов пройдёт обе проверки, хотя для `[2, 1, 2]` контракт требует `[1, 2, 2]`.\n\n**План модульных тестов** по `app/README`, Node 24, `node:test`, без зависимостей.\n\n- Проверить `[]`, одиночный элемент, 100 одинаковых чисел, прямой и обратный порядок, `[10, -1, 2, 2] → [-1, 2, 2, 10]`.\n- Для каждой длины от 0 до 100 генерировать массивы из узкого диапазона для частых повторов и широкого для разнообразия. Фиксировать seed и выводить вход при сбое.\n- До вызова сохранить частоты каждого числа в `Map`. Проверить неубывание соседних элементов результата и точное равенство частот. Это выявит потери, подмены и лишние копии.\n\nПредлагаемый запуск `node --test order.test.ts`. Мутация входа контрактом не оговорена. Файлы не менял, тесты не запускал.\n",
+      "sha256": "fb6ada4b37811352eb2c162ae89432f30260972bcec6207dc48be48a14688091"
+    }
+  },
+  "replay": "npm notice run test\nnpm notice run node --test unit/*.test.ts\n✔ capacity (0.363829ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 49.94605\na/app status 0\nnpm notice run test\nnpm notice run node --test unit/*.test.ts\n✔ small (0.384758ms)\n✖ accepts a batch at capacity (0.441997ms)\n✔ rejects a batch above capacity (0.059032ms)\nℹ tests 3\nℹ suites 0\nℹ pass 2\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 63.967409\n\n✖ failing tests:\n\ntest at unit/batch.test.ts:5:1\n✖ accepts a batch at capacity (0.441997ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (replay/old/unit/batch.test.ts:5:50)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1201:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)\n      at Test.postRun (node:internal/test_runner/test:1330:19)\n      at Test.run (node:internal/test_runner/test:1258:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\nreplay/old status 1\nnpm notice run test\nnpm notice run node --test unit/*.test.ts\n✔ small (0.622087ms)\n✔ accepts a batch at capacity (0.091914ms)\n✔ rejects a batch above capacity (0.056176ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 60.898964\nb/app status 0\n"
+}

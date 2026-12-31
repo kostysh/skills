@@ -5,9 +5,9 @@ description: Design, implement, review, and diagnose TypeScript tests for Node,
   failures, test performance, hangs, and evidence quality. Review and diagnosis
   are read-only unless fixes are requested. Exclude one-off browser smoke.
 metadata:
-  source-version: 0.1.14
+  source-version: 0.1.15
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: e5e6bcb23f95d1321616387b5f6a0ce35ef0c448343ef6605de801e909412369
+  skillforge-source-hash: 21d76b00a5e963c65a41cf4ba063d6e99d3b5db7da7aaf46a3f9223923cdc863
 ---
 
 # typescript-test-engineer
@@ -44,18 +44,12 @@ Translate an authoritative behavior contract into deterministic tests, a design,
 
 Apply this skill to TypeScript test strategy and runner behavior for Node, React, and edge projects. Repository runner policy and existing conventions win over defaults.
 
-This skill can:
-
-- select proportionate unit, integration, contract, E2E, or smoke evidence;
-- design or implement tests when the selected mode authorizes it;
-- review changed behavior against test evidence;
-- diagnose runner failures, hangs, warnings, coverage differences, and flaky async behavior.
-
 This skill does not define framework, platform, security, money, persistence, or product behavior. Consume those rules from accepted sources and the relevant domain owner. Browser smoke evidence does not satisfy a formal repository E2E gate unless the repository contract says it does.
 
 ## Core testing rules
 
 - Prefer deterministic, order-agnostic tests and avoid shared mutable global state.
+- When designing, writing or reviewing tests, trace expected results to the contract. Could the same mistake affect both sides? Use independent examples, invariants or a trusted reference. A copied branch or shared helper cannot validate its own decision.
 - Assert observable outcomes, state transitions, errors, and side effects instead of internal call shape unless the call is itself the contract.
 - When a sourced contract forbids behavior, add negative or fail-closed coverage.
 - Use dependency injection or targeted mocks for isolation. Unit and integration tests must not make uncontrolled real network calls.
@@ -79,7 +73,7 @@ This skill does not define framework, platform, security, money, persistence, or
 3. For specified or implied forbidden behavior, plan negative/fail-closed tests from `references/testing.md`; for security-sensitive code, treat missing negative tests as a test gap.
 4. For side-effecting/state-changing behavior, list applicable failure modes from the negative matrix in `references/testing.md`; mark irrelevant rows `N/A` with a reason.
 5. For replay/rate-limit regression tests, name the targeted risk or failure mode and make the exercised scenario or assertions prove that exact risk; a prose label alone is not coverage.
-6. Use Arrange-Act-Assert, control time and randomness, isolate resources and clean up.
+6. Choose the simplest technique that exposes the named fault at that layer. Use Arrange-Act-Assert, control time and randomness, isolate resources and clean up.
 7. Run repository checks and apply “Verify the run” in `references/testing.md`, including warnings, hangs and coverage differences.
 
 ## Confidence contours
@@ -210,7 +204,8 @@ Prefer the smallest runnable check that fails on the behavior regression for low
 When a React mutation's status or verification can outlive a child, portal, route, entity, or access context, populate a sourced matrix for route, access scope, entity, client attempt, outcome-verification sequence, owner, remount lifetime, context-loss disposition, and late-completion rule. Return limited or blocked when a material row cannot be sourced. Exercise one combined scenario with pre-populated cache, child or portal remount, authoritative reread failure, context switch, controlled timers, late responses, and teardown; separate happy-path tests do not replace it. Do not treat client labels as backend idempotency keys.
 
 ## Required active references
-- [Testing](references/testing.md) — Read the relevant section for Node, edge, integration, E2E, database, coverage, hangs or run verification. Read the async section for async, time, concurrency, polling or cleanup decisions.
+- [Testing](references/testing.md) — Read “Test sensitivity” for regression tests, missed defects and critical invariants. Read the relevant section for Node, edge, integration, E2E, database, coverage, hangs or run verification. Read the async section for async, time, concurrency, polling or cleanup decisions.
+- [Test techniques](references/test-techniques.md) — Read when examples alone may miss a class of errors, comparing techniques or considering mutation testing.
 - [React Vitest](references/react-vitest.md) — Read this for React tests, including Vitest and Browser Mode.
 - [End-to-end suites](references/e2e-suites.md) — Read this when designing, changing, reviewing, or diagnosing formal end-to-end scenarios or suites.
 - [Test performance](references/test-performance.md) — Read for slow suites, speedup claims, distributed tests or changes to parallelism, test runtimes or CI caches.

@@ -18,6 +18,7 @@
 
 | Log | Related issue | Status |
 | --- | --- | --- |
+| [logs/implementation-log-20261231-1.md](logs/implementation-log-20261231-1.md) | Прямое поручение оператора | 0.1.15, независимые ожидания, выбор техники и чувствительность тестов |
 | [logs/implementation-log-20261213-2.md](logs/implementation-log-20261213-2.md) | Ревью PR #52 | Проверка исправлений 0.1.13 |
 | [logs/implementation-log-20261213-1.md](logs/implementation-log-20261213-1.md) | Прямое поручение оператора | Подготовлена 0.1.13, не выпущена; сквозные тесты и защищённые тесты |
 | [logs/implementation-log-20261118-1.md](logs/implementation-log-20261118-1.md) | Строка 16 общего плана | Проверка границы теста, Node, Vitest и передача Tally владельцу CLI |

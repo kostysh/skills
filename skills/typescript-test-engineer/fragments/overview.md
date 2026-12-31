@@ -4,18 +4,12 @@ Translate an authoritative behavior contract into deterministic tests, a design,
 
 Apply this skill to TypeScript test strategy and runner behavior for Node, React, and edge projects. Repository runner policy and existing conventions win over defaults.
 
-This skill can:
-
-- select proportionate unit, integration, contract, E2E, or smoke evidence;
-- design or implement tests when the selected mode authorizes it;
-- review changed behavior against test evidence;
-- diagnose runner failures, hangs, warnings, coverage differences, and flaky async behavior.
-
 This skill does not define framework, platform, security, money, persistence, or product behavior. Consume those rules from accepted sources and the relevant domain owner. Browser smoke evidence does not satisfy a formal repository E2E gate unless the repository contract says it does.
 
 ## Core testing rules
 
 - Prefer deterministic, order-agnostic tests and avoid shared mutable global state.
+- When designing, writing or reviewing tests, trace expected results to the contract. Could the same mistake affect both sides? Use independent examples, invariants or a trusted reference. A copied branch or shared helper cannot validate its own decision.
 - Assert observable outcomes, state transitions, errors, and side effects instead of internal call shape unless the call is itself the contract.
 - When a sourced contract forbids behavior, add negative or fail-closed coverage.
 - Use dependency injection or targeted mocks for isolation. Unit and integration tests must not make uncontrolled real network calls.
@@ -39,7 +33,7 @@ This skill does not define framework, platform, security, money, persistence, or
 3. For specified or implied forbidden behavior, plan negative/fail-closed tests from `references/testing.md`; for security-sensitive code, treat missing negative tests as a test gap.
 4. For side-effecting/state-changing behavior, list applicable failure modes from the negative matrix in `references/testing.md`; mark irrelevant rows `N/A` with a reason.
 5. For replay/rate-limit regression tests, name the targeted risk or failure mode and make the exercised scenario or assertions prove that exact risk; a prose label alone is not coverage.
-6. Use Arrange-Act-Assert, control time and randomness, isolate resources and clean up.
+6. Choose the simplest technique that exposes the named fault at that layer. Use Arrange-Act-Assert, control time and randomness, isolate resources and clean up.
 7. Run repository checks and apply “Verify the run” in `references/testing.md`, including warnings, hangs and coverage differences.
 
 ## Confidence contours

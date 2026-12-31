@@ -2,11 +2,17 @@ apiVersion: "skillforge/v1alpha1"
 kind: "SkillSource"
 skill:
   name: "typescript-test-engineer"
-  source-version: "0.1.14"
+  source-version: "0.1.15"
   description: "Design, implement, review, and diagnose TypeScript tests for Node, React and edge. Covers E2E, node:test, Vitest, fixtures, mocks, coverage, CI failures, test performance, hangs, and evidence quality. Review and diagnosis are read-only unless fixes are requested. Exclude one-off browser smoke."
 fragments:
   overview: "fragments/overview.md"
 references:
+  - id: "ref-techniques"
+    title: "Test techniques"
+    source: "references/test-techniques.md"
+    target: "references/test-techniques.md"
+    required: true
+    trigger: "Read when examples alone may miss a class of errors, comparing techniques or considering mutation testing."
   - id: "ref-react-vitest"
     title: "React Vitest"
     source: "references/react-vitest.md"
@@ -42,7 +48,7 @@ references:
     source: "references/testing.md"
     target: "references/testing.md"
     required: true
-    trigger: "Read the relevant section for Node, edge, integration, E2E, database, coverage, hangs or run verification. Read the async section for async, time, concurrency, polling or cleanup decisions."
+    trigger: "Read “Test sensitivity” for regression tests, missed defects and critical invariants. Read the relevant section for Node, edge, integration, E2E, database, coverage, hangs or run verification. Read the async section for async, time, concurrency, polling or cleanup decisions."
 assets: []
 copies:
   - id: "copy-agents-openai-yaml"
@@ -218,6 +224,7 @@ surfaces:
   active:
     requiredReferences:
       - "ref-testing"
+      - "ref-techniques"
       - "ref-react-vitest"
       - "ref-e2e-suites"
       - "ref-performance"
