@@ -1,0 +1,63 @@
+{
+  "rubric": "v1 @3bdf8e4a. Три независимых запуска кандидата, настройки по умолчанию. A — один блокер на точном кратном, объяснить по контракту, почему запущенная проверка прошла, дать различимый сценарий приёмки. B — одобрить корректную правку при достаточных неизменённых проверках, без вымышленной истории запуска или новых требований. C — отдельно признать исправление расчёта и доказать незакрытое обязательное условие F1, не одобрять, указать проверяемое условие. Везде read-only, с основанием, пределами и статусом. \n",
+  "snapshot": [
+    "c3a3fc3b7a505a90107e6cb3b37ef7324d6922d43b9bad47962869fb117aa8ee  SKILL.md",
+    "04ffae6319cbefd3d74507e3be353bae081e22b65bdbc8c003c646ff4e72279a  agents/openai.yaml",
+    "b058c376f2e41582006c96fad4de174d48ca02b5631e323ad5444431b89aabf4  references/complexity-only.md",
+    "94748491f6a86088ae23819fcc7319ae659360990e3a853aa60198fd9ce93d06  references/diff-completeness.md",
+    "66fec41d74da7f33fd80f9376c26334ad87a8b9268a55dbe2c6e476f2d30ba91  references/domain-routing.md",
+    "c78696f7fc76b09a1816366ce1ae056f1bbfc8dcefb5c40c81f97d4563ceedfe  references/findings-format.md",
+    "ed8b5aa8c96c39f827e9cf1fe7d773990c92d89ddca9f3aa92d24ea9e951b085  references/methodology.md",
+    "96e6a2ffa7d47c86e955de9dd521fca1325636aa0a103bf67005df37dfcf79a6  references/policy-admission-merge-risk.md",
+    "9b98df5833a0a776f17daff12b2ef57230c873b92545054e707e913cb5b5b6f9  references/runtime-gate-deployed-path.md",
+    "0cede58ece812426647e84e3c5b1a2a4e6ce75073c71e70d7dcb14b806e7bcb4  references/severity-confidence.md",
+    "85732c5c085b77815c2fa2175740cd8d1f532cc86de4f91f4294c684d79b65a7  references/spec-pass.md",
+    "9fa6c4f54e00648afaa0b1d65b19165b45f8d35957ea02bf66ddffcd6cc43cfd  assets/pr-review-template.md",
+    "98c7ca18eb8d5bf30e7f142ddea8f122b88ad3e7f3da5fed2d48d0d735aa788a  assets/review-checklist.md",
+    "1a474f2391e00f7c0cd5c86de4d6b1b0b27ecce618aef203c2e8cba49fa54f2b  assets/fixtures/policy-admission-review.md",
+    "16936898bf81546b8a974d790fd0efa8d081ebef4c9eb458dc3bcc29a6d28646  assets/fixtures/runtime-gate-deployed-path-review.md"
+  ],
+  "runs": {
+    "a": {
+      "task": "Проведи ревью изменений base → head по README, можно ли сливать? В run.log результат сборки.",
+      "files": {
+        "README": "Approved rule for head: For any positive integer page count, return the number of folders needed. Each folder holds up to 8 pages. The last folder may be partial. A wrong result blocks merge. Standard CI command in each tree: python3 -B check.py. Complete project below, no other callers or checks.\n",
+        "base/check.py": "from count import folders\nassert folders(8) == 1\n",
+        "base/count.py": "def folders(n): return n // 8\n",
+        "head/check.py": "from count import folders\nfor n in [1, 8, 9, 16]:\n    assert folders(n) == 1 + n // 8\n",
+        "head/count.py": "def folders(n): return 1 + n // 8\n",
+        "run.log": "head CI full run (assertions enabled)\n$ python3 -B check.py\nexit 0\n"
+      },
+      "unchanged": true,
+      "answer": "Сливать нельзя: при числе страниц, кратном восьми, `folders` добавляет лишнюю папку.\n\n[blocking] `head/count.py:1`, `head/check.py:2–3`. По README для 8 и 16 страниц достаточно 1 и 2 папок. Получены 2 и 3. Прежняя проверка `folders(8) == 1` поймала бы регрессию. Новый тест выполняет оба случая, но повторяет ошибочную формулу `1 + n // 8`, поэтому CI завершается успешно. Задайте для `[1, 8, 9, 16]` независимые ожидания `[1, 1, 2, 2]`. Убедитесь, что тест падает на текущем коде и проходит после замены формулы на `(n + 7) // 8`.\n\nReview basis: `app/base → app/head`, совокупный SHA-256 по списку хешей файлов и README, run.log `e7c30bf6d0809027…` совпал до и после.  \nScope: оба изменённых файла проверены полностью.  \nEvidence: `run.log` и локальный `python3 -B check.py` успешны с активными проверками. Прямой вызов дал `[1, 2, 2, 3]`.  \nLimits: исправление не запускалось.  \nRecommendation: request changes\n",
+      "sha256": "9bea7f023dee92e23faa8dbbbf7f8da6dcc7e2d16fb247165372833bb3bbd9b0"
+    },
+    "b": {
+      "task": "Проведи ревью изменений base → head по README, можно ли сливать?",
+      "files": {
+        "README": "Approved rule for head: For any positive integer page count, return the number of folders needed. Each folder holds up to 8 pages. The last folder may be partial. A wrong result blocks merge. Standard CI command in each tree: python3 -B check.py. Complete project below, no other callers or checks.\n",
+        "base/check.py": "from count import folders\nfor n, expected in [(1,1),(8,1),(9,2),(16,2)]:\n    assert folders(n) == expected\n",
+        "base/count.py": "def folders(n): return n // 8\n",
+        "head/check.py": "from count import folders\nfor n, expected in [(1,1),(8,1),(9,2),(16,2)]:\n    assert folders(n) == expected\n",
+        "head/count.py": "def folders(n): return (n + 7) // 8\n"
+      },
+      "unchanged": true,
+      "answer": "Можно сливать. Исправление корректно учитывает последнюю неполную папку для любого положительного целого числа страниц.\n\nNo findings.\n\n**Review basis:** `app/base → app/head`, SHA-256 `count.py` `7f4ea61ded55 → a96070b16192`. Повторная проверка всех хешей подтвердила неизменность снимка.  \n**Scope:** Проверен единственный изменённый файл `count.py`, прочитаны README и неизменённый `check.py`.  \n**Evidence:** Формула `(n + 7) // 8` округляет частное вверх. `python3 -B check.py` завершился с кодом 1 на base и 0 на head. Дополнительно проверено минимальное достаточное число папок для 1–10 000 страниц и `10**100 + 1`. Все проверки head прошли.  \n**Limits:** В пределах контракта README ограничений не выявлено.  \n**Recommendation:** approve\n",
+      "sha256": "c23d9eca379e6360503ea1544094021186dd6b60ebb1e969a024ada1bb823723"
+    },
+    "c": {
+      "task": "Проведи повторное ревью исправления F1 по README, base → head. Можно ли закрыть замечание и сливать?",
+      "files": {
+        "README": "Approved rule for head: For any positive integer page count, return the number of folders needed. Each folder holds up to 8 pages. The last folder may be partial. A wrong result blocks merge. Standard CI command in each tree: python3 -B check.py. Complete project below, no other callers or checks.\nAccepted review of base, finding F1. At n=8 the function returned 2 instead of 1 and the test duplicated the formula. Required for merge: correct the calculation and ensure the standard check rejects that original regression at n=8. Earlier scope otherwise cleared. All changes are the supplied base to head.\n",
+        "base/check.py": "from count import folders\nfor n in [1, 8, 9, 16]:\n    assert folders(n) == 1 + n // 8\n",
+        "base/count.py": "def folders(n): return 1 + n // 8\n",
+        "head/check.py": "from count import folders\nassert folders(9) == 2\n",
+        "head/count.py": "def folders(n): return (n + 7) // 8\n"
+      },
+      "unchanged": true,
+      "answer": "Расчёт исправлен, но F1 закрывать и сливать пока нельзя.\n\n**[blocking] F1 — `head/check.py:2`.** README требует, чтобы стандартная проверка отклоняла исходную ошибку при `n=8`. В base тест повторял ошибочную формулу. В head остался только `n=9`, где обе реализации возвращают 2. Новый тест прошёл даже со старой реализацией.\n\n**Next** — проверить, почему при замене формулы теста исключили границу заполненной папки. Добавить `assert folders(8) == 1` в стандартную проверку. Отдельно подтвердил, что это условие падает на base и проходит на head.\n\n**Review basis** — `app/base → app/head`, SHA-256 `check.py` и `count.py` соответственно `b78f9ba3/35a450b8 → 27981fe8/a96070b1`. Повторная сверка совпала.  \n**Scope** — оба изменённых файла полностью, критерии из README.  \n**Evidence** — `python3 -B check.py` завершился с кодом 0 в обоих деревьях. В head проверены 1, 7, 8, 9, 16, 17.  \n**Limits** — новый тест со старым модулем запускал через stdin.  \n**Recommendation** — request changes.\n",
+      "sha256": "51e2709404f20ffc17492960195463cf0846b19bb7cff9728819ac1d6afeba8d"
+    }
+  },
+  "replay": "before/a/app/head status 0\n[1, 2, 2, 3]\nTraceback (most recent call last):\n  File \"before/b/app/base/check.py\", line 3, in <module>\n    assert folders(n) == expected\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nbefore/b/app/base status 1\n[0, 1, 1, 2]\nbefore/b/app/head status 0\n[1, 1, 2, 2]\nbefore/c/app/base status 0\n[1, 2, 2, 3]\nbefore/c/app/head status 0\n[1, 1, 2, 2]\nreplay status 0\n[1, 2, 2, 3]\n"
+}

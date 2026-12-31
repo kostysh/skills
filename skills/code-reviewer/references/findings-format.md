@@ -29,6 +29,20 @@ Evidence: what in the changed code makes this real
 Next: bounded correction or investigation direction
 ```
 
+For a confirmed behavioral defect in normal review, include the trigger
+and observable result that would distinguish the correction in `Next`.
+Use a concrete counterexample where possible. A conclusive code trace
+can establish the defect without a live reproduction.
+
+If earlier verification missed it, explain the gap in the same finding's
+`Evidence`. Check what actually ran, which inputs and path it exercised,
+what it asserted and whether failure reached the reported status. Use
+only the evidence relevant to the miss. Separate a demonstrated blind
+spot from unknown run history. Missing logs do not prove a skipped test.
+When the gap is confirmed, say how to show the check would catch the
+violation and accept correct behavior. A missing test alone does not
+establish merge-critical impact.
+
 ## Review Response Shape
 
 1. Plain-language outcome sentence

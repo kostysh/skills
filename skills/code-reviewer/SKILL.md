@@ -5,9 +5,9 @@ description: Perform read-only review of PRs, diffs, and local branch changes.
   or lightweight intent alignment, and provide evidence-backed merge guidance
   with stable scope, severity, and findings; pair with relevant domain skills.
 metadata:
-  source-version: 0.4.15
+  source-version: 0.4.16
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: aff3dd33adb89e23d50ffd1910548bfb3b4d7ff80f566f8caaedecb3d6a91ac2
+  skillforge-source-hash: 4d1463484255abc2faddd5667f00bdd2cef17d4bd70e3ad665ea8de095f3c562
 ---
 
 # code-reviewer
@@ -94,9 +94,9 @@ The mode determines which passes apply; common snapshot, read-only, evidence, an
 7. If runtime-gate deployed-path triggers are present, run the pass from `references/runtime-gate-deployed-path.md`.
 8. If backend auth/RBAC/session/context, direct data access, long-lived protected streams, or audit durability changed, include a production-path evidence pass: route/service path, real store/RLS/RPC/provider path, fixtures, negative tests, and audit fallback/error paths.
 9. Review in four passes:
-   - correctness and regressions
+   - correctness and regressions. For material changes, derive expectations from the contract or established invariant before relying on the author's model.
    - design and maintainability
-   - tests and operability. For changes to test selection, execution or cost, use “Test and CI changes” in `references/methodology.md`.
+   - tests and operability. What concrete violation could pass, including through a mistaken assumption shared by code and tests? For changes to test selection, execution or cost, use “Test and CI changes” in `references/methodology.md`.
    - performance and compatibility
 10. For each candidate finding, confirm:
    - the changed behavior is real

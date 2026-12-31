@@ -52,9 +52,9 @@ The mode determines which passes apply; common snapshot, read-only, evidence, an
 7. If runtime-gate deployed-path triggers are present, run the pass from `references/runtime-gate-deployed-path.md`.
 8. If backend auth/RBAC/session/context, direct data access, long-lived protected streams, or audit durability changed, include a production-path evidence pass: route/service path, real store/RLS/RPC/provider path, fixtures, negative tests, and audit fallback/error paths.
 9. Review in four passes:
-   - correctness and regressions
+   - correctness and regressions. For material changes, derive expectations from the contract or established invariant before relying on the author's model.
    - design and maintainability
-   - tests and operability. For changes to test selection, execution or cost, use “Test and CI changes” in `references/methodology.md`.
+   - tests and operability. What concrete violation could pass, including through a mistaken assumption shared by code and tests? For changes to test selection, execution or cost, use “Test and CI changes” in `references/methodology.md`.
    - performance and compatibility
 10. For each candidate finding, confirm:
    - the changed behavior is real
