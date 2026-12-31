@@ -4,9 +4,9 @@ description: "Diagnose and fix software defects: errors, crashes, failing tests,
   regressions, unexpected behavior, or unsuccessful fixes. Preserve
   diagnosis-only scope. Not for feature work or general code review."
 metadata:
-  source-version: 0.1.2
+  source-version: 0.1.3
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: eb749fba8450169463ccc1908d8f9e78734a58cb13531958fe285a080ea1d140
+  skillforge-source-hash: cd5e671dcaa76e3254695063be3c21cd7683b585ef5d35bd752ed69a9232c0dc
 ---
 
 # error-fixer
@@ -71,8 +71,8 @@ Validation:
 Establish a causal explanation for the violated contract.
 
 1. Trace the mechanism from trigger to failure. Separate facts from hypotheses and use discriminating experiments to challenge the explanation before adopting a permanent fix.
-2. Before selecting a correction, check available related fixes, working implementations, and results of prior attempts, bounded to the current failure; inspect any explicitly identified predecessor. Read the actual change or diff and its verification evidence, and compare the conditions behind its result with the current conditions.
-3. Reuse, adapt, or reject that prior solution against the current contract. For rejection, briefly state the concrete incompatibility or new evidence; if no applicable predecessor is available, continue causal diagnosis without blocking on history.
+2. If verification missed the defect, explain why separately. Identify what ran and what it could detect. Distinguish skipped checks from weak assertions. Flag missing evidence.
+3. Before choosing a fix, inspect relevant prior fixes, attempts and working examples, including any named predecessor. Compare actual changes, verification results and conditions with the current case and contract. Reuse or adapt what fits, explain rejections with concrete evidence and continue if history is unavailable.
 4. If the original environment is unavailable, inspected code and authoritative inputs may still justify a bounded local correction. A plausible adjacent hypothesis alone does not; leave the unreplayed environment explicitly unverified.
 5. **Optional second look.** Consider independent review when inexpensive checks leave competing causes or conflicting observations and choosing the wrong repair would be costly or hard to reverse. Under [Authority](#authority), give an independent person or fresh agent the symptom, proposed cause, primary evidence and pending decision. Ask what could disprove the cause and which observation would distinguish the alternatives. Use the cited evidence to retain, revise or qualify the diagnosis. If review is unavailable or unauthorized, continue diagnosis within scope and state what remains uncertain.
 
@@ -85,7 +85,7 @@ Validation:
 
 Restore the intended behavior within the authorized repair scope.
 
-1. For an authorized repair, add or refine a regression check proportionate to the defect, using existing checks when sufficient. Establish that it fails for the original reason before the fix when feasible; otherwise state the evidence limit.
+1. For repairs, add or refine a regression check only if needed. Close a proven gap with the smallest lasting change that catches similar defects. For example, run an omitted test by default or derive expectations independently of the code. Leave changes beyond your authority as proposals. Before fixing, show the check catches the original failure for the right reason when feasible.
 2. Make the smallest coherent correction. Preserve unrelated behavior and others' work. Do not weaken checks, hide failures, or remove required behavior merely to manufacture success; correct a faulty check only against the authoritative contract.
 
 Validation:
@@ -96,7 +96,7 @@ Validation:
 
 Show whether the correction restores the reported behavior and affected contracts.
 
-1. Run the regression check after the fix and replay the original path when available. Test affected contracts and relevant boundary cases; inspect related instances of the same defect without expanding into unrelated cleanup.
+1. Run the check after repair. Where feasible, test improved checks via the usual entry point on broken and correct behavior. State evidence limits. Replay the original path when available. Test affected contracts and relevant boundary cases; inspect related instances of the same defect without expanding into unrelated cleanup.
 2. Run focused checks first, then required acceptance checks. Ask whether these checks could pass while the intended behavior remains broken. Preserve any remaining gap and apply Reassess instead of stacking patches when a fix fails.
 
 Validation:
@@ -117,7 +117,7 @@ Apply the operator's request and project rules within host instructions. Diagnos
 When a fix fails or another error appears, classify its relationship to the original defect before further edits. Revise contradicted hypotheses. If the same or a materially related blocker survives remediation, stop speculative patching and investigate the full failure path, assumptions, and adjacent contracts before another correction. Keep temporary mitigation distinct from a confirmed fix; do not blindly repeat a failed or externally mutating operation when its effect is unknown.
 
 ### Completion
-Briefly report the cause and supporting evidence, correction or diagnostic conclusion, actual verification results, and remaining uncertainty. State what is fixed and verified, changed but unverified, mitigated, or still blocked, using the project's status contract when one exists. Name the smallest missing evidence or decision for incomplete work. Do not present an untested change as a confirmed fix or successful checks as proof of a broader unobserved outcome.
+Report the cause, evidence, repair or diagnosis, results and uncertainty. For a miss, explain why and what prevention was verified, proposed or remains open. State what is fixed and verified, changed but unverified, mitigated, or still blocked, using the project's status contract when one exists. Name the smallest missing evidence or decision for incomplete work. Do not present an untested change as a confirmed fix or successful checks as proof of a broader unobserved outcome.
 
 ## Portability rules
 
