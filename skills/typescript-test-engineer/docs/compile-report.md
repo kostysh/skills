@@ -2,7 +2,7 @@
 Generated from `skill.yaml`.
 
 ## Versions
-- Skill source version: `0.1.14`
+- Skill source version: `0.1.15`
 - CLI package version: `0.1.0`
 
 ## Source files
@@ -52,12 +52,14 @@ Generated from `skill.yaml`.
 - `references/react-vitest.md`
 - `references/tdd.md`
 - `references/test-performance.md`
+- `references/test-techniques.md`
 - `references/testing-anti-patterns.md`
 - `references/testing.md`
 - `skill.yaml`
 - `test/docs-contract.test.mjs`
 
 ## Required references
+- `references/test-techniques.md`
 - `references/react-vitest.md`
 - `references/e2e-suites.md`
 - `references/test-performance.md`

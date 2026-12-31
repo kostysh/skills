@@ -35,6 +35,27 @@ When starting checks together, collect every exit even if one fails. A
 later success must not erase a failure. Record skips and retries separately
 under the repository policy. For shards, [check the entire selection](test-performance.md#verify-distributed-results).
 
+## Test sensitivity
+
+For a regression, missed defect or critical invariant, name a concrete
+violation and the observation that should expose it. In design, specify
+the comparison. In review or diagnosis, assess available evidence within
+read-only limits and recommend how to close any gap.
+
+In authorized implementation, demonstrate where feasible that the same
+test fails for that violation and passes on correct behavior. Prefer the
+actual failing version or a faithful reproducer. Preserve the test and
+relevant conditions across runs. A setup error or unrelated failure
+proves nothing about the assertion. If the original is unavailable, an
+authorized isolated mutation can demonstrate sensitivity to that fault
+only. It cannot establish historical reproduction or replace required
+evidence from the earlier version.
+
+For implementation, apply [Verify the run](#verify-the-run) to the normal project command.
+Where feasible, confirm it runs the case and propagates failure. A direct run
+alone leaves suite inclusion unverified. Report the observed difference
+and any missing evidence, including when a safe comparison is unavailable.
+
 ## Changed-scope review for test adequacy
 
 Use this when reviewing a diff, not only when writing new tests.
