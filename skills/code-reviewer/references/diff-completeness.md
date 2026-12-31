@@ -33,6 +33,12 @@ An explicit snippet or repository scope can be reviewed without a comparison bas
 
 For a remediation re-audit, record the prior reviewed snapshot, fixed findings, current stable snapshot, and exact remediation delta. Re-run each original failure path and inspect the adjacent regression surface identified by the change's blast radius. Do not re-read or re-audit unchanged full scope that the prior review already verified.
 
+In a normal re-review, if closing a verification gap was part of the
+agreed fix, assess it separately within the original finding. Check
+whether the intended verification now detects the original violation
+and accepts the correction. Distinguish repaired behavior from an open
+or unverified check. Do not turn optional prevention into a merge gate.
+
 An accepted behavioral correction stays within re-audit when it changes only the agreed failure path and bounded adjacent contracts. Widen only when the delta leaves that accepted boundary, changes dependent contracts outside it, introduces unrelated behavior affecting the conclusion, or has an unbounded blast radius. Name the extra surface and obtain missing scope authority before reviewing it. A cosmetic or text-only diff does not close a behavioral finding without evidence against its original failure path.
 
 ## Minimum Sequence
