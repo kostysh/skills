@@ -5,9 +5,9 @@ description: Use when implementing, refactoring, reviewing code, or authoring,
   to keep scope source-authorized, minimize conceptual surface, and require
   proportional evidence.
 metadata:
-  source-version: 0.2.18
+  source-version: 0.2.19
   skillforge-source-manifest: skill.yaml
-  skillforge-source-hash: c3db30c3b6913f9364eabd3521784216f5557c0afbcbd89f56bbec20a3a37982
+  skillforge-source-hash: fe0367aac35abae842982d659ab5b1304c31dbaee1bb03c85d32ac96913bf34e
 ---
 
 # implementation-discipline
