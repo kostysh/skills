@@ -137,6 +137,11 @@ For each accepted problem answer in order:
 5. Which expected check failed to detect it earlier, and why?
 6. What consequence followed or could plausibly follow?
 
+When a defect escaped verification, compare the implementation, test
+expectations and review reasoning with the requirement in force at the
+time. Check for a shared mistaken assumption. Distinguish it from a flaw
+in the requirement itself and leave unsupported attributions unknown.
+
 The systemic root must explain the occurrences and point to a preventive control.
 “Agent error”, “missed requirement”, “test failed”, and “audit found it” are
 usually symptoms or immediate causes, not sufficient roots.
